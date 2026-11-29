@@ -24,21 +24,24 @@
   border-bottom: 6px solid #1a120a;
 }
 .court-person { display: grid; justify-items: center; align-content: end; gap: 6px; padding-bottom: 12px; height: 100%; }
-.cp-ico { font-size: clamp(2.2rem, 7vh, 4.4rem); line-height: 1; filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .5)); transition: transform .3s, filter .3s; }
+/* Tokoh: siluet kertas SVG (bukan emoji) */
+.cp-ico { display: block; width: clamp(52px, 9vh, 88px); filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .45)); transition: transform .3s cubic-bezier(.22, 1, .36, 1); }
+.cp-ico svg { display: block; width: 100%; height: auto; }
 .cp-name {
-  font-family: var(--font-type); font-size: .8rem; color: var(--shell); letter-spacing: .08em;
+  font-family: var(--font-type); font-size: .8rem; color: var(--shell); letter-spacing: .02em;
   padding: 3px 10px; border-radius: 999px; background: rgba(0, 0, 0, .25); transition: background .3s, color .3s;
 }
-/* Yang sedang bicara menyala */
-.court-person.speaking .cp-ico { transform: scale(1.1); filter: drop-shadow(0 0 18px rgba(255, 183, 3, .75)); }
+/* Yang sedang bicara: sedikit maju, papan namanya kuning (tanpa glow) */
+.court-person.speaking .cp-ico { transform: translateY(-4px) scale(1.06); }
 .court-person.speaking .cp-name { background: var(--yolk); color: var(--bg); }
 /* Meja hakim lebih tinggi */
 .court-person.hakim {
   position: relative; padding: 10px 18px 16px; border-radius: 12px 12px 0 0;
   background: linear-gradient(180deg, #6b4524, #4a2f17); box-shadow: inset 0 2px 0 rgba(255, 255, 255, .08);
 }
-.court-person.hakim .cp-ico { font-size: clamp(2.6rem, 8.5vh, 5.2rem); }
-.gavel { position: absolute; right: 10px; top: 8px; font-size: 1.4rem; transform-origin: 80% 80%; }
+.court-person.hakim .cp-ico { width: clamp(60px, 11vh, 104px); }
+.gavel { position: absolute; right: 10px; top: 8px; font-size: 22px; color: var(--shell); transform-origin: 80% 80%; }
+.gavel .ic { display: block; stroke-width: 1.8; }
 .sidang.gavel-hit .gavel { animation: gavel .9s ease; }
 @keyframes gavel { 0%, 100% { rotate: 0deg; } 20%, 60% { rotate: -40deg; } 40%, 80% { rotate: 10deg; } }
 
@@ -54,7 +57,7 @@
   min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 14px;
   padding: 22px 20px; background: rgba(0, 0, 0, .22); border-left: 1px solid rgba(255, 183, 3, .15);
 }
-.cf-title { font-family: var(--font-type); color: var(--yolk); letter-spacing: .1em; text-transform: uppercase; font-size: .8rem; }
+.cf-title { font-family: var(--font-type); color: var(--yolk); font-size: .9rem; }
 .cf-case { font-weight: 700; font-size: 1.02rem; margin-top: -6px; }
 .cf-list { list-style: none; display: grid; gap: 8px; }
 .cf-list li {
@@ -63,6 +66,11 @@
 }
 .cf-list li small { grid-column: 2; color: var(--muted); font-size: .76rem; }
 .cf-list li.cur { border-color: var(--yolk); }
+.cf-mark { display: grid; place-items: center; font-size: 16px; color: var(--muted); }
+.cf-mark .ic { stroke-width: 2.2; }
+.cf-list li.ok .cf-mark { color: #57cc99; }
+.cf-list li.no .cf-mark { color: #ff6b6e; }
+.cf-list li.cur .cf-mark { color: var(--yolk); }
 .cf-list li.ok { border-color: rgba(87, 204, 153, .5); }
 .cf-list li.no { border-color: rgba(255, 107, 110, .5); }
 .cf-evidence { display: grid; gap: 6px; padding: 14px; border-radius: 12px; background: var(--paper); color: var(--ink); }
@@ -70,6 +78,7 @@
 .cf-evidence b { font-family: var(--font-type); font-size: .92rem; line-height: 1.4; }
 .cf-evidence small { color: var(--ink-soft); font-size: .76rem; }
 .cf-legend { display: grid; gap: 4px; font-size: .78rem; color: var(--muted); margin-top: auto; }
+.cf-legend b { font-family: var(--font-type); font-weight: 400; color: var(--text); margin-right: 4px; font-variant-numeric: tabular-nums; }
 .court-body > :first-child { margin-top: auto; }
 .court-body > :last-child { margin-bottom: auto; }
 /* Saat tanya-jawab: rata atas sejak awal, jadi hasil yang muncul di bawah tidak menggeser pertanyaan */
@@ -134,10 +143,14 @@
   animation: court-in .4s;
 }
 .court-verdict .eyebrow { color: #a34700; margin: 0; }
+.sidang .eyebrow { text-transform: none; letter-spacing: 0; }
 .court-verdict h2 { font-size: clamp(1.6rem, 3.4vw, 2.3rem); letter-spacing: -0.03em; }
 .court-verdict h2:focus { outline: none; }
 .court-verdict p { color: var(--ink-soft); }
-.verdict-icon { font-size: 3rem; animation: stamp .5s cubic-bezier(.3, 1.6, .5, 1); }
+.verdict-icon {
+  width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; font-size: 32px;
+  color: var(--ink); border: 2px solid rgba(42, 36, 28, .25); animation: stamp .5s cubic-bezier(.3, 1.6, .5, 1);
+}
 .verdict-score { font-size: 1.05rem; }
 .verdict-score b { color: var(--ink); font-size: 1.3rem; }
 .court-verdict .court-actions { justify-content: center; margin-top: 8px; }
@@ -157,11 +170,11 @@
   .cc-key { width: 24px; height: 24px; font-size: .75rem; }
   .court-scene { padding: 10px 12px 0; gap: 6px; }
   .court-person { padding-bottom: 8px; }
-  .cp-ico { font-size: 1.8rem; }
+  .cp-ico { width: 44px; }
   .court-person.hakim { padding: 6px 10px 10px; }
-  .court-person.hakim .cp-ico { font-size: 2.2rem; }
+  .court-person.hakim .cp-ico { width: 52px; }
   .cp-name { font-size: .66rem; }
-  .gavel { font-size: 1rem; right: 4px; top: 4px; }
+  .gavel { font-size: 16px; right: 4px; top: 4px; }
   .court-body { padding: 14px 14px 14px; gap: 10px; }
   .court-bubble { padding: 12px 14px; font-size: .95rem; }
   .court-choices { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }

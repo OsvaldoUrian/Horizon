@@ -29,7 +29,7 @@
     id: "gelombang",
     outro: "Di TKP, tiru sinyal misterius satu huruf demi satu huruf: <b>baca tinggi puncaknya</b> untuk A, <b>ukur jarak antarpuncaknya</b> untuk B, lalu <b>geser dengan C</b> sampai puncaknya tepat menumpuk.",
     formula: `
-      <p class="bf-title">🗂️ Kartu Rumus · y = A · sin(Bx + C)</p>
+      <p class="bf-title">Kartu Rumus · y = A · sin(Bx + C)</p>
       <dl>
         <div><dt>A</dt><dd><b>Tinggi.</b> Puncak di A, lembah di −A.</dd></div>
         <div><dt>B</dt><dd><b>Kerapatan.</b> Periode T = 2π / B. Makin besar B, makin rapat.</dd></div>
@@ -38,7 +38,6 @@
     evidence: [
       /* ---------- A: amplitudo ---------- */
       {
-        icon: "↕️",
         title: "Tinggi Sinyal: Huruf A",
         text:
           "<p><b>sin(x)</b> adalah tinggi sebuah titik yang berputar di lingkaran berjari-jari 1. Karena itu nilainya selalu di antara <b>−1 dan 1</b>.</p>" +
@@ -101,7 +100,6 @@
 
       /* ---------- B: periode ---------- */
       {
-        icon: "🔁",
         title: "Kerapatan Sinyal: Huruf B",
         text:
           "<p>Satu gelombang penuh y = sin(x) panjangnya <b>2π</b>, sama dengan satu putaran lingkaran (360°). Panjang satu gelombang ini disebut <b>periode</b>.</p>" +
@@ -158,7 +156,6 @@
 
       /* ---------- C: fase ---------- */
       {
-        icon: "↔️",
         title: "Pergeseran Sinyal: Huruf C",
         text:
           "<p>Pada <b>y = sin(x + C)</b>, bentuk gelombangnya sama, hanya <b>bergeser ke samping</b>.</p>" +

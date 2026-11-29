@@ -5,7 +5,7 @@
    Setiap barang bukti: penjelasan singkat + interaksi kecil + 1 pertanyaan
    cek pemahaman. Jawaban benar membuka bukti berikutnya.
    Pertama kali wajib; setelah selesai, pemain bisa langsung ke TKP dan
-   membuka briefing lagi lewat tombol "🔍 Briefing".
+   membuka briefing lagi lewat tombol "Briefing".
 
    Isi tiap kasus ada di js/briefing-<kasus>.js, yang mengisi
    window.ClueggBriefingData = { id, evidence: [...], outro }.
@@ -19,6 +19,14 @@
   const KEY = "cluegg-briefing-v2";
   const read = (k) => { try { return JSON.parse(localStorage.getItem(k)) || {}; } catch (e) { return {}; } };
   const write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+  // Ikon garis (bukan emoji), warnanya mengikuti teks
+  const ICON = {
+    file: '<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/>',
+    lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+    go: '<path d="M5 12h13M13 6l6 6-6 6"/>',
+    check: '<path d="m5 12.5 4.5 4.5L19 7.5"/>'
+  };
+  const icon = (k) => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${ICON[k]}</svg>`;
   const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
 
   // Briefing dianggap selesai HANYA jika pernah dibaca sampai akhir di browser ini.
@@ -61,9 +69,9 @@
   const mysteryHtml = mysteryEl ? mysteryEl.innerHTML : "";
 
   const steps = [
-    { icon: "📜", label: "Laporan misteri" },
-    ...ev.map((e, i) => ({ icon: e.icon, label: `Bukti ${i + 1}: ${e.title}` })),
-    { icon: "🔦", label: "Menuju TKP" }
+    { icon: icon("file"), label: "Laporan misteri" },
+    ...ev.map((e, i) => ({ icon: `<span class="bs-num">${i + 1}</span>`, label: `Bukti ${i + 1}: ${e.title}` })),
+    { icon: icon("go"), label: "Menuju TKP" }
   ];
   // Langkah bisa dibuka jika semua bukti sebelumnya sudah terjawab benar
   function frontier() { let n = 0; while (n < ev.length && answered.has(n)) n++; return n; }
@@ -83,7 +91,7 @@
       b.classList.toggle("current", i === idx);
       b.disabled = locked;
       if (i === idx) b.setAttribute("aria-current", "step");
-      b.innerHTML = `<span class="bs-ico" aria-hidden="true">${locked ? "🔒" : s.icon}</span><span class="bs-label">${s.label}</span>${done ? '<span class="bs-check" aria-label="selesai">✓</span>' : ""}`;
+      b.innerHTML = `<span class="bs-ico" aria-hidden="true">${locked ? icon("lock") : s.icon}</span><span class="bs-label">${s.label}</span>${done ? `<span class="bs-check" aria-label="selesai">${icon("check")}</span>` : ""}`;
       b.addEventListener("click", () => go(i));
       li.append(b);
       ol.append(li);
@@ -137,7 +145,7 @@
     card.append(
       el("p", "eyebrow", "Ruang Briefing"),
       el("h2", "", titleText),
-      el("div", "brief-report", `<strong>LAPORAN MISTERI</strong>${mysteryHtml.replace(/<strong>[\s\S]*?<\/strong>/, "")}`),
+      el("div", "brief-report", `<strong>Laporan misteri</strong>${mysteryHtml.replace(/<strong>[\s\S]*?<\/strong>/, "")}`),
       el("p", "brief-lead", `Sebelum turun ke TKP, kumpulkan <b>${ev.length} barang bukti</b> di ruang briefing. Setiap bukti berisi satu konsep penting, satu percobaan kecil, dan satu pertanyaan. Jawab dengan benar untuk membuka bukti berikutnya.`)
     );
     card.querySelector("h2").tabIndex = -1;
@@ -148,7 +156,7 @@
     const e = ev[k];
     const card = el("div", "brief-card evidence");
     const head = el("div", "brief-head");
-    head.append(el("p", "eyebrow", `Barang Bukti #${k + 1} dari ${ev.length}`), el("h2", "", `${e.icon} ${e.title}`));
+    head.append(el("p", "eyebrow", `Barang Bukti #${k + 1} dari ${ev.length}`), el("h2", "", e.title));
     head.querySelector("h2").tabIndex = -1;
 
     const body = el("div", "brief-body");
@@ -157,13 +165,13 @@
 
     // Pertanyaan cek pemahaman
     const q = el("div", "brief-q");
-    q.append(el("p", "brief-q-prompt", `<b>❓ Cek pemahaman:</b> ${e.question.prompt}`));
+    q.append(el("p", "brief-q-prompt", `<b>Cek pemahaman.</b> ${e.question.prompt}`));
     const choices = el("div", "brief-choices");
     choices.setAttribute("role", "group");
     choices.setAttribute("aria-label", "Pilihan jawaban");
     const fb = el("p", "brief-feedback");
     fb.setAttribute("aria-live", "polite");
-    const take = el("div", "brief-takeaway", `<b>🧩 Bukti tercatat:</b> ${e.takeaway}`);
+    const take = el("div", "brief-takeaway", `<b>Bukti tercatat.</b> ${e.takeaway}`);
     take.hidden = !answered.has(k);
 
     // Urutan pilihan diacak agar jawaban benar tidak selalu di posisi yang sama
@@ -179,7 +187,7 @@
           b.classList.add("right");
           answered.add(k);
           saveSteps();
-          fb.textContent = "✔ Tepat!";
+          fb.textContent = "Tepat. Bukti ini tercatat.";
           fb.className = "brief-feedback ok";
           take.hidden = false;
           nextBtn.disabled = false;
@@ -190,7 +198,7 @@
           b.classList.remove("wrong");
           void b.offsetWidth;
           b.classList.add("wrong");
-          fb.textContent = "✘ " + (c.why || "Belum tepat. Coba amati percobaannya lagi.");
+          fb.textContent = c.why || "Belum tepat. Coba amati percobaannya lagi.";
           fb.className = "brief-feedback no";
         }
       });
@@ -211,7 +219,7 @@
   function renderOutro() {
     const card = el("div", "brief-card outro");
     const list = el("ul", "brief-summary");
-    ev.forEach((e) => list.append(el("li", "", `<span aria-hidden="true">${e.icon}</span> <span><b>${e.title}.</b> ${e.takeaway}</span>`)));
+    ev.forEach((e) => list.append(el("li", "", `<span class="bs-num" aria-hidden="true">${ev.indexOf(e) + 1}</span> <span><b>${e.title}.</b> ${e.takeaway}</span>`)));
     card.append(
       el("p", "eyebrow", "Briefing selesai"),
       el("h2", "", "Semua barang bukti terkumpul."),
@@ -220,7 +228,7 @@
       data.formula ? el("div", "brief-formula", data.formula) : list
     );
     card.querySelector("h2").tabIndex = -1;
-    stage.append(card, nav("🔦 Menuju TKP", true, finish));
+    stage.append(card, nav("Menuju TKP →", true, finish));
   }
 
   /* ---------- Pindah tahap ---------- */
@@ -247,7 +255,7 @@
     document.dispatchEvent(new Event("cluegg:stage"));
     const h = document.querySelector(".game-title h1");
     if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); }
-    if (window.Cluegg) Cluegg.toast("🔦 Selamat datang di TKP. Kumpulkan 3 petunjuk!");
+    if (window.Cluegg) Cluegg.toast("Selamat datang di TKP. Kumpulkan 3 petunjuk.");
   }
 
   /* ---------- Navigasi tahap di bar atas ----------

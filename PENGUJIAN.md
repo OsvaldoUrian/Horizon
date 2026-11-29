@@ -129,6 +129,7 @@ bonus tanpa salah deduksi +20, kesaksian sidang +10 (hanya jika melampaui nilai 
 | Dashboard | ✅ Total & rincian cocok dengan tabel (contoh: Briefing 50 + Petunjuk 40 + Kasus 70 + Sidang 20 = 180/480); rincian 2 kolom di HP tanpa luber |
 
 | Tokoh saksi | ✅ Orang acak (pelajar/mahasiswa) setiap masuk sidang, ukuran sama dengan jaksa |
+| Briefing & Sidang tanpa emoji (unslop) | ✅ Tidak ada emoji yang tampil di briefing, sidang, maupun penanda tahap (diperiksa otomatis di 1366 & 375 px); rail memakai ikon garis & nomor bukti; tokoh sidang berupa siluet kertas SVG (jaksa, hakim, saksi acak); tidak ada glow; tidak meluber, halaman pas satu layar |
 
 ### Navigasi tahap (Briefing · TKP · Deduksi · Sidang)
 
