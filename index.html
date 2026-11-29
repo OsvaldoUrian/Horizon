@@ -5,6 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Cluegg — Crack the Egg</title>
   <meta name="description" content="Cluegg: platform belajar interaktif bergaya investigasi. Pecahkan cangkang konsep abstrak lewat visualisasi dan simulasi.">
+  <!-- Pratinjau tautan (WhatsApp, LINE, media sosial). Setelah hosting, ganti og:image dengan alamat lengkap (https://...) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Cluegg">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:title" content="Cluegg — Crack the Egg">
+  <meta property="og:description" content="Cluegg: platform belajar interaktif bergaya investigasi. Pecahkan cangkang konsep abstrak lewat visualisasi dan simulasi.">
+  <meta property="og:image" content="img/og-cluegg.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Cluegg: belajar Fisika, Matematika, dan Informatika lewat kasus detektif interaktif">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="img/logo.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,12 +23,15 @@
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/dampak.css">
   <link rel="stylesheet" href="css/akun.css">
+  <link rel="stylesheet" href="css/tata-letak.css">
+  <link rel="stylesheet" href="css/aksesibilitas.css">
   <script src="js/config.js"></script>
   <script src="js/akun.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js" defer></script>
   <script src="js/main.js" defer></script>
 </head>
 <body data-page="home">
+  <a class="skip-link" href="#konten">Lewati ke konten utama</a>
 
   <header class="site-header">
     <nav class="nav container">
@@ -33,7 +47,7 @@
     </nav>
   </header>
 
-  <main>
+  <main id="konten">
     <!-- ============ HERO ============ -->
     <section class="hero">
       <div class="container hero-grid">
@@ -217,7 +231,7 @@
           <div class="step">
             <div class="step-icon">🥚</div>
             <h3>Pecahkan Cangkang</h3>
-            <p>Lakukan deduksi akhir. Jika benar, cangkang pecah dan konsep utamanya terungkap.</p>
+            <p>Lakukan deduksi akhir. Jika benar, cangkang pecah dan konsep utamanya terungkap. Lalu buktikan pemahamanmu sebagai saksi ahli di Sidang.</p>
           </div>
         </div>
       </div>
@@ -347,33 +361,35 @@
         <h2 class="section-title">Orang-orang di balik Cluegg</h2>
         <p class="section-lead">Kami percaya setiap siswa bisa memahami konsep sesulit apa pun, asalkan diberi cara yang tepat untuk melihatnya.</p>
 
-        <!-- CARA MENAMBAH FOTO:
-             Simpan foto di folder img/ dengan nama anggota-1.jpg, anggota-2.jpg, anggota-3.jpg.
-             Foto akan otomatis muncul. Ganti juga nama & peran di bawah ini. -->
+        <!-- Foto anggota: img/anggota-1.jpg (Nevan), anggota-2.jpg (Osvaldo), anggota-3.jpg (Ferdinand).
+             Ukuran 600x660 px (rasio 4:4,4). Jika file hilang, kotak "Foto menyusul" yang tampil. -->
         <div class="team">
           <div class="member">
             <div class="photo">
-              <span><b>?</b>Foto Anggota 1</span>
-              <img src="img/anggota-1.jpg" alt="Foto Anggota 1" onerror="this.remove()">
+              <span><b>?</b>Foto menyusul</span>
+              <img src="img/anggota-1.jpg" alt="Foto Nevan Anderton Lie" width="600" height="660" loading="lazy" onerror="this.remove()">
             </div>
-            <h3>Nama Anggota 1</h3>
-            <p>Ketua Tim · Konsep & Desain</p>
+            <h3>Nevan Anderton Lie</h3>
+            <p>NIM 00000106618</p>
+            <p class="member-uni">Universitas Multimedia Nusantara</p>
           </div>
           <div class="member">
             <div class="photo">
-              <span><b>?</b>Foto Anggota 2</span>
-              <img src="img/anggota-2.jpg" alt="Foto Anggota 2" onerror="this.remove()">
+              <span><b>?</b>Foto menyusul</span>
+              <img src="img/anggota-2.jpg" alt="Foto Osvaldo Urian" width="600" height="660" loading="lazy" onerror="this.remove()">
             </div>
-            <h3>Nama Anggota 2</h3>
-            <p>Pengembang Simulasi</p>
+            <h3>Osvaldo Urian</h3>
+            <p>NIM 00000107564</p>
+            <p class="member-uni">Universitas Multimedia Nusantara</p>
           </div>
           <div class="member">
             <div class="photo">
-              <span><b>?</b>Foto Anggota 3</span>
-              <img src="img/anggota-3.jpg" alt="Foto Anggota 3" onerror="this.remove()">
+              <span><b>?</b>Foto menyusul</span>
+              <img src="img/anggota-3.jpg" alt="Foto Ferdinand Verlandy" width="600" height="660" loading="lazy" onerror="this.remove()">
             </div>
-            <h3>Nama Anggota 3</h3>
-            <p>Materi & Pedagogi</p>
+            <h3>Ferdinand Verlandy</h3>
+            <p>NIM 00000123504</p>
+            <p class="member-uni">Universitas Multimedia Nusantara</p>
           </div>
         </div>
       </div>

@@ -5,12 +5,25 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Masuk atau Daftar · Cluegg</title>
   <meta name="description" content="Masuk atau daftar gratis ke Cluegg untuk membuka semua kasus dan menyimpan progres belajarmu.">
+  <!-- Pratinjau tautan (WhatsApp, LINE, media sosial). Setelah hosting, ganti og:image dengan alamat lengkap (https://...) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Cluegg">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:title" content="Masuk atau Daftar · Cluegg">
+  <meta property="og:description" content="Masuk atau daftar gratis ke Cluegg untuk membuka semua kasus dan menyimpan progres belajarmu.">
+  <meta property="og:image" content="img/og-cluegg.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Cluegg: belajar Fisika, Matematika, dan Informatika lewat kasus detektif interaktif">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="img/logo.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Special+Elite&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/akun.css">
+  <link rel="stylesheet" href="css/tata-letak.css">
+  <link rel="stylesheet" href="css/aksesibilitas.css">
   <script src="js/config.js"></script>
   <script src="js/akun.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js" defer></script>
@@ -18,6 +31,7 @@
   <script src="js/masuk.js" defer></script>
 </head>
 <body data-page="masuk">
+  <a class="skip-link" href="#konten">Lewati ke konten utama</a>
 
   <header class="site-header">
     <nav class="nav container">
@@ -31,7 +45,7 @@
     </nav>
   </header>
 
-  <main class="container auth">
+  <main id="konten" class="container auth">
     <div class="auth-grid">
       <section class="auth-intro">
         <div class="egg auth-egg" data-stage="2"></div>

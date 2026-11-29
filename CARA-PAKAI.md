@@ -22,6 +22,9 @@ js/dashboard.js       Isi dashboard
 js/masuk.js           Form masuk / daftar
 js/*.js               Simulasi tiap kasus
 supabase/schema.sql   Tabel database + aturan keamanan (RLS)
+supabase/migrasi-sidang.sql  Tambahan kolom nilai sidang (jalankan sekali di database lama)
+404.html              Halaman "berkas tidak ditemukan" (GitHub Pages)
+img/og-cluegg.png     Gambar pratinjau tautan (Open Graph)
 img/logo.svg          Logo Cluegg
 ```
 
@@ -54,6 +57,11 @@ Kasus baru otomatis ikut asalkan:
 - Bagian simulasi yang harus selalu terlihat memakai `.canvas-box` / `.lockers`, atau diberi
   atribut `data-game="visual"`. Sisanya di dalam `.lab` otomatis masuk ke panel Kontrol.
 - Simulasi canvas membaca ukuran dari `getBoundingClientRect()` dan mendengarkan event `resize`.
+- Ruang Briefing: isi `js/briefing-<kasus>.js`, lalu muat `css/briefing.css`, `js/briefing-<kasus>.js`,
+  dan `js/briefing.js` setelah `js/permainan.js`.
+- Sidang (tes akhir): isi 3 soal di `js/sidang-<kasus>.js` (tandai jawaban benar dengan `ok: true`; urutan
+  diacak otomatis), lalu muat `css/sidang.css`, `js/sidang-<kasus>.js`, dan `js/sidang.js` setelah briefing.
+  Hasil tersimpan di `cluegg-quiz-v1` dan tampil di dashboard.
 - Jangan beri menu atau tombol ke kasus/bidang lain di halaman kasus. Pemain fokus pada satu bidang;
   jalan keluar hanya "Kembali ke papan kasus" (otomatis ke dashboard untuk member).
 

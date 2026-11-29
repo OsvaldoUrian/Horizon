@@ -1,0 +1,279 @@
+/* =========================================================
+   CLUEGG — Ruang Briefing (dipakai bersama js/briefing.js)
+   Tetap satu layar tanpa scroll halaman, seperti layar permainan.
+   ========================================================= */
+
+/* Saat briefing, hanya bar atas + ruang briefing yang tampil */
+.briefing { display: none; }
+.game-shell.stage-briefing > :not(.game-bar):not(.briefing) { display: none !important; }
+.game-shell.stage-briefing .briefing {
+  display: grid; grid-row: 2 / -1; grid-column: 1 / -1; min-height: 0;
+  grid-template-columns: 250px minmax(0, 1fr); gap: 16px;
+  animation: brief-in .45s cubic-bezier(.2, .8, .2, 1);
+}
+.game-shell.entering-tkp .game-visual,
+.game-shell.entering-tkp #panel-kontrol,
+.game-shell.entering-tkp .game-side { animation: brief-in .5s cubic-bezier(.2, .8, .2, 1); }
+@keyframes brief-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+/* ---------- Navigasi tahap di bar atas ----------
+   Penanda tahap sekaligus tombol pindah tahap. Tombol lama (Briefing/Misteri/
+   Rahasia/Sidang) disembunyikan agar tidak ada duplikat. */
+.game-bar:has(.game-stepper) .game-actions { display: none; }
+.game-stepper { display: flex; gap: 6px; list-style: none; flex: none; }
+.step-btn {
+  display: flex; align-items: center; gap: 7px; padding: 6px 14px 6px 6px; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--bg-2); color: var(--muted);
+  font-size: .85rem; font-weight: 600; white-space: nowrap; transition: border-color .2s, background .2s, color .2s, transform .15s;
+}
+.step-btn:hover:not(:disabled) { border-color: var(--yolk); color: var(--text); transform: translateY(-1px); }
+.step-n { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; background: var(--bg-3); font-weight: 700; font-size: .75rem; }
+.game-stepper li.current .step-btn { color: var(--bg); background: var(--yolk); border-color: var(--yolk); box-shadow: 0 6px 18px -8px rgba(255, 183, 3, .8); }
+.game-stepper li.current .step-n { background: var(--bg); color: var(--yolk); }
+.game-stepper li.done .step-btn { color: #57cc99; border-color: rgba(87, 204, 153, .35); }
+.game-stepper li.done .step-n { background: rgba(87, 204, 153, .18); color: #57cc99; font-size: 0; }
+.game-stepper li.done .step-n::before { content: "✓"; font-size: .8rem; }
+.step-btn:disabled { opacity: .5; cursor: not-allowed; }
+.step-btn:disabled .step-n { font-size: 0; }
+.step-btn:disabled .step-n::before { content: "🔒"; font-size: .7rem; }
+.game-actions [hidden] { display: none; }
+
+/* ---------- Daftar langkah (kiri) ---------- */
+.brief-rail {
+  background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 16px; overflow-y: auto; min-height: 0;
+}
+.brief-rail-title { font-family: var(--font-type); color: var(--yolk); text-transform: uppercase; letter-spacing: .12em; font-size: .78rem; margin-bottom: 12px; }
+.brief-steps-list { list-style: none; display: grid; gap: 6px; }
+.brief-step {
+  width: 100%; display: grid; grid-template-columns: 30px minmax(0, 1fr) 16px; align-items: center; gap: 8px;
+  text-align: left; border: 1px solid transparent; background: transparent; color: var(--muted);
+  border-radius: 12px; padding: 9px 10px; font-size: .88rem; line-height: 1.3; transition: background .2s, border-color .2s, color .2s;
+}
+.brief-step:not(:disabled):hover { background: var(--bg-3); color: var(--text); }
+.brief-step.current { background: var(--bg-3); border-color: var(--yolk); color: var(--text); }
+.brief-step.done { color: var(--text); }
+.brief-step:disabled { opacity: .5; cursor: not-allowed; }
+.bs-ico { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--bg-3); font-size: .95rem; }
+.brief-step.current .bs-ico { background: rgba(255, 183, 3, .18); }
+.bs-label { min-width: 0; overflow-wrap: anywhere; }
+.bs-check { color: #57cc99; font-weight: 700; text-align: center; }
+
+/* ---------- Kartu bukti (kanan) ---------- */
+.brief-stage {
+  min-height: 0; display: grid; grid-template-rows: minmax(0, 1fr) auto;
+  background: var(--paper); color: var(--ink); border-radius: 16px; box-shadow: var(--shadow); overflow: hidden;
+}
+.brief-card { min-height: 0; overflow-y: auto; padding: 24px 28px 12px; display: flex; flex-direction: column; gap: 14px; animation: brief-in .35s cubic-bezier(.2, .8, .2, 1); }
+.brief-card .eyebrow { color: var(--yolk-deep); margin: 0; }
+.brief-card h2 { font-size: clamp(1.3rem, 2.4vw, 1.8rem); letter-spacing: -0.03em; line-height: 1.15; }
+.brief-card h2:focus { outline: none; }
+.brief-head { display: grid; gap: 4px; }
+.brief-report { font-family: var(--font-type); background: #fff9ea; border: 1.5px dashed rgba(42, 36, 28, .3); border-radius: 10px; padding: 14px 16px; font-size: .95rem; }
+.brief-report strong { display: block; font-family: var(--font); font-size: .78rem; letter-spacing: .12em; color: var(--red); margin-bottom: 4px; }
+.brief-lead { color: var(--ink-soft); max-width: 680px; }
+.brief-lead b { color: var(--ink); }
+
+.brief-body { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 22px; align-items: start; }
+.brief-explain p { color: var(--ink-soft); font-size: .95rem; }
+.brief-explain p + p { margin-top: 8px; }
+.brief-explain b { color: var(--ink); }
+.brief-q { margin-top: 14px; padding-top: 14px; border-top: 2px solid var(--ink); }
+.brief-q-prompt { font-size: .93rem; margin-bottom: 10px; }
+.brief-choices { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.brief-choice {
+  padding: 10px 12px; border-radius: 10px; border: 2px solid var(--ink); background: transparent; color: var(--ink);
+  font-weight: 600; font-size: .9rem; text-align: left; line-height: 1.3; transition: background .15s;
+}
+.brief-choice:hover { background: var(--paper-2); }
+.brief-choice.right { background: var(--green); border-color: var(--green); color: #fff; }
+.brief-choice.wrong { border-color: var(--red); color: var(--red); animation: shake .4s; }
+.brief-feedback { min-height: 1.4em; margin-top: 8px; font-family: var(--font-type); font-size: .86rem; }
+.brief-feedback.ok { color: var(--green); }
+.brief-feedback.no { color: var(--red); }
+.brief-takeaway { margin-top: 6px; background: #fff9ea; border-left: 4px solid var(--yolk); border-radius: 8px; padding: 10px 12px; font-size: .9rem; animation: brief-in .35s; }
+.brief-takeaway[hidden] { display: none; }
+
+/* Kartu Rumus di akhir briefing (opsional, lewat data.formula) */
+.brief-formula {
+  max-width: 680px; background: var(--bg); color: var(--text); border-radius: 14px; padding: 16px 18px;
+  box-shadow: 0 10px 24px -14px rgba(0, 0, 0, .6);
+}
+.bf-title { font-family: var(--font-type); color: var(--yolk); font-size: .95rem; margin-bottom: 10px; }
+.brief-formula dl { display: grid; gap: 8px; }
+.brief-formula dl > div { display: grid; grid-template-columns: 36px 1fr; align-items: center; gap: 12px; }
+.brief-formula dt {
+  width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center;
+  background: var(--yolk); color: var(--bg); font-family: var(--font-type); font-size: 1.15rem; font-weight: 700;
+}
+.brief-formula dd { font-size: .93rem; color: var(--muted); line-height: 1.4; }
+.brief-formula dd b { color: var(--text); }
+
+/* Panel percobaan (interaksi) */
+.brief-widget {
+  background: var(--bg); color: var(--text); border-radius: 14px; padding: 14px;
+  display: grid; gap: 10px; align-content: start;
+}
+.bw-svg { width: 100%; height: auto; display: block; background: #0f0d0a; border-radius: 10px; border: 1px solid var(--line); }
+.bw-control { display: grid; gap: 4px; font-size: .85rem; color: var(--muted); }
+.bw-control > span { display: flex; justify-content: space-between; }
+.bw-control output { color: var(--yolk); font-weight: 700; font-variant-numeric: tabular-nums; }
+.bw-control input[type="range"] { width: 100%; accent-color: var(--yolk); }
+.bw-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.bw-btn {
+  border: 1px solid var(--line); background: var(--bg-3); color: var(--text); border-radius: 999px;
+  padding: 8px 14px; font-size: .85rem; font-weight: 600;
+}
+.bw-btn:hover:not(:disabled) { border-color: var(--yolk); }
+.bw-btn.primary { background: var(--yolk); color: var(--bg); border-color: var(--yolk); }
+.bw-btn:disabled { opacity: .45; cursor: not-allowed; }
+.bw-readout { font-size: .85rem; color: var(--muted); font-variant-numeric: tabular-nums; min-height: 1.4em; }
+.bw-readout b { color: var(--text); }
+.bw-hint { font-size: .78rem; color: var(--muted); font-family: var(--font-type); }
+
+/* Warna di dalam gambar SVG */
+.bw-svg text { font-family: var(--font); font-size: 12px; fill: var(--muted); }
+.bw-svg .t-strong { fill: var(--text); font-weight: 700; }
+.bw-svg .ln-grid { stroke: rgba(255, 247, 232, .08); stroke-width: 1; }
+.bw-svg .ln-axis { stroke: rgba(255, 247, 232, .3); stroke-width: 1.2; }
+.bw-svg .ln-yolk { stroke: var(--yolk); stroke-width: 3; fill: none; stroke-linecap: round; }
+.bw-svg .ln-cyan { stroke: var(--cyan); stroke-width: 3; fill: none; stroke-linecap: round; }
+.bw-svg .ln-shell { stroke: var(--shell); stroke-width: 3.5; fill: none; stroke-linecap: round; }
+.bw-svg .ln-dash { stroke-dasharray: 5 5; }
+.bw-svg .fill-yolk { fill: var(--yolk); }
+.bw-svg .fill-cyan { fill: var(--cyan); }
+.bw-svg .fill-shell { fill: var(--shell); }
+.bw-svg .band { fill: rgba(255, 183, 3, .14); }
+
+/* Kotak laci/berkas kecil (kasus arsip) */
+.bw-shelf { display: grid; gap: 6px; }
+.bw-shelf-label { font-size: .8rem; color: var(--muted); }
+.bw-boxes { display: grid; grid-template-columns: repeat(var(--n, 8), minmax(0, 1fr)); gap: 5px; }
+.bw-box {
+  aspect-ratio: 1; border-radius: 6px; border: 1px solid var(--line); background: var(--bg-3); color: var(--text);
+  display: grid; place-items: center; font-size: .8rem; font-weight: 700; font-variant-numeric: tabular-nums;
+  transition: background .25s, opacity .3s, transform .3s; min-width: 0; padding: 0;
+}
+button.bw-box:hover:not(:disabled) { border-color: var(--yolk); }
+.bw-box.open { background: #2a231a; color: var(--muted); }
+.bw-box.hit { background: var(--green); color: #fff; }
+.bw-box.out { opacity: .2; }
+.bw-box.keep { background: rgba(255, 183, 3, .2); border-color: var(--yolk); }
+
+/* ---------- Navigasi bawah ---------- */
+.brief-nav {
+  display: flex; align-items: center; gap: 12px; padding: 12px 28px 16px; border-top: 1px solid rgba(42, 36, 28, .12);
+  flex-wrap: wrap;
+}
+.brief-nav .btn { box-shadow: none; }
+.brief-nav .btn-ghost { border-color: rgba(42, 36, 28, .3); color: var(--ink); }
+.brief-nav .btn-ghost:disabled { opacity: .35; }
+.brief-nav .btn-primary { background: var(--ink); color: var(--paper); margin-left: auto; }
+.brief-nav .btn-primary:hover:not(:disabled) { background: #000; }
+.brief-dots { display: flex; gap: 6px; }
+.brief-dots i { width: 9px; height: 9px; border-radius: 50%; background: rgba(42, 36, 28, .2); }
+.brief-dots i.cur { background: var(--yolk-deep); }
+.brief-dots i.on { background: var(--green); }
+.brief-skip { border: 0; background: none; color: var(--ink-soft); text-decoration: underline; font-size: .85rem; }
+.brief-summary { list-style: none; display: grid; gap: 10px; }
+.brief-summary li { display: grid; grid-template-columns: 28px 1fr; gap: 8px; background: #fff9ea; border-radius: 10px; padding: 10px 12px; font-size: .92rem; }
+
+/* =========================================================
+   Mengisi ruang kartu (desktop)
+   Isi kartu tidak lagi menempel di atas dengan ruang kosong di bawah:
+   panel percobaan mengisi tinggi kartu, teks & pertanyaan di tengah,
+   dan di layar tinggi ukuran huruf/tombol ikut membesar.
+   Pemusatan memakai margin auto, jadi bila isi lebih panjang dari kartu,
+   bagian atas tidak terpotong (kartu tetap bisa digulir).
+   ========================================================= */
+@media (min-width: 900px) {
+  .brief-card.evidence .brief-body { flex: 1 0 auto; align-items: stretch; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); }
+  .brief-widget { align-content: center; padding: 18px; container-type: inline-size; }
+  /* Kotak laci/berkas ikut membesar mengisi panel (dibatasi agar tetap muat) */
+  .brief-widget .bw-boxes { width: min(100%, 560px); justify-self: center; gap: 8px; }
+  .brief-widget .bw-boxes[style*="--n:10"] { grid-template-columns: repeat(5, minmax(0, 1fr)); width: min(100%, 460px); }
+  .brief-widget .bw-box { font-size: clamp(.85rem, 3.2cqi, 1.5rem); border-radius: 10px; }
+  .brief-widget .bw-shelf { width: min(100%, 560px); justify-self: center; }
+  .brief-widget .bw-readout, .brief-widget .bw-row, .brief-widget .bw-hint { justify-self: center; text-align: center; }
+  .brief-text { display: flex; flex-direction: column; }
+  .brief-text > :first-child { margin-top: auto; }
+  .brief-text > :last-child { margin-bottom: auto; }
+  .brief-card.intro > :first-child, .brief-card.outro > :first-child { margin-top: auto; }
+  .brief-card.intro > :last-child, .brief-card.outro > :last-child { margin-bottom: auto; }
+  .brief-card.intro, .brief-card.outro { padding-left: clamp(28px, 6vw, 96px); padding-right: clamp(28px, 6vw, 96px); }
+}
+/* Layar pendek (mis. laptop 1280×720): kolom teks lebih lebar & jarak lebih rapat
+   supaya penjelasan + pertanyaan muat tanpa menggulir kartu */
+@media (min-width: 900px) and (max-height: 820px) {
+  .brief-card { padding: 16px 24px 8px; gap: 10px; }
+  .brief-card h2 { font-size: 1.35rem; }
+  .brief-card.evidence .brief-body { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 18px; }
+  .brief-widget { padding: 12px; gap: 8px; }
+  .brief-explain p { font-size: .88rem; line-height: 1.5; }
+  .brief-explain p + p { margin-top: 6px; }
+  .brief-q { margin-top: 10px; padding-top: 10px; }
+  .brief-q-prompt { font-size: .88rem; margin-bottom: 8px; }
+  .brief-choice { padding: 7px 10px; font-size: .85rem; }
+  .brief-feedback { margin-top: 4px; font-size: .82rem; }
+  .brief-takeaway { margin-top: 2px; padding: 8px 10px; font-size: .84rem; }
+  .bw-svg { max-height: 34vh; }
+  .brief-nav { padding: 8px 24px 10px; }
+}
+/* Layar tinggi: huruf & tombol lebih besar (batas tidak tumpang-tindih dengan aturan layar pendek di atas) */
+@media (min-width: 900px) and (min-height: 880px) {
+  .brief-card { padding: 30px 36px 16px; gap: 18px; }
+  .brief-card h2 { font-size: clamp(1.6rem, 2.6vw, 2.2rem); }
+  .brief-explain p { font-size: 1.05rem; line-height: 1.65; }
+  .brief-q-prompt { font-size: 1.02rem; }
+  .brief-choice { padding: 14px 16px; font-size: 1rem; }
+  .brief-feedback { font-size: .95rem; }
+  .brief-takeaway { font-size: 1rem; padding: 12px 14px; }
+  .brief-lead { font-size: 1.1rem; max-width: 760px; }
+  .brief-report { font-size: 1.05rem; padding: 18px 20px; }
+  .brief-summary li { font-size: 1rem; padding: 14px 16px; }
+  .bw-control, .bw-readout { font-size: .95rem; }
+  .bw-btn { padding: 10px 18px; font-size: .95rem; }
+  .bw-box { font-size: 1rem; }
+  .brief-widget { gap: 14px; }
+}
+
+/* =========================================================
+   HP & tablet
+   ========================================================= */
+@media (max-width: 899px) {
+  /* Navigasi tahap tetap tampil di HP sebagai baris ringkas */
+  .game-stepper { flex: 1 1 auto; min-width: 0; justify-content: flex-end; gap: 4px; }
+  .step-btn { padding: 4px 9px 4px 4px; font-size: .72rem; gap: 5px; }
+  .step-n { width: 20px; height: 20px; font-size: .68rem; }
+  .game-shell.stage-briefing .briefing { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); gap: 8px; }
+  /* Daftar langkah jadi barisan ikon kecil */
+  .brief-rail { padding: 6px; border-radius: 999px; overflow: visible; }
+  .brief-rail-title { display: none; }
+  .brief-steps-list { display: flex; justify-content: space-between; gap: 4px; }
+  .brief-steps-list li { flex: 1; }
+  .brief-step { grid-template-columns: 1fr; justify-items: center; padding: 4px; border-radius: 999px; }
+  .brief-step .bs-label, .brief-step .bs-check { display: none; }
+  .bs-ico { width: 30px; height: 30px; }
+  .brief-step.done .bs-ico { box-shadow: inset 0 0 0 2px #57cc99; }
+
+  .brief-card { padding: 16px 16px 10px; gap: 10px; }
+  .brief-body { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .brief-choices { grid-template-columns: minmax(0, 1fr); }
+  .brief-nav { padding: 10px 14px 12px; gap: 8px; }
+  .brief-nav .btn { padding: 8px 12px; }
+  .brief-dots { display: none; }
+  .brief-skip { order: 5; width: 100%; text-align: center; }
+}
+/* HP: judul kasus disembunyikan (sudah ada di layar briefing & sidang) agar navigasi
+   tahap muat sebaris dengan tombol kembali; label hanya untuk tahap yang aktif */
+@media (max-width: 600px) {
+  .game-bar:has(.game-stepper) .game-title { display: none; }
+  .game-stepper { justify-content: space-between; }
+}
+@media (max-width: 400px) {
+  .game-stepper li:not(.current) .step-lbl { display: none; }
+  .game-stepper li:not(.current) .step-btn { padding: 4px; }
+}
+@media (max-width: 899px) and (orientation: landscape) and (max-height: 520px) {
+  .brief-body { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+}

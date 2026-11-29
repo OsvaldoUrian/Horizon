@@ -1,7 +1,8 @@
 /* =========================================================
    CLUEGG — dashboard detektif
    Semua angka dihitung dari progres pengguna (tidak ada data contoh):
-   - XP: 10 per petunjuk, 50 per kasus terpecahkan, +20 jika tanpa salah deduksi
+   - XP: 10 per petunjuk, 50 per kasus terpecahkan, +20 jika tanpa salah deduksi,
+     +10 per kesaksian yang diterima di sidang (nilai terbaik)
    - Pangkat: sama dengan main.js, naik setiap satu kasus terpecahkan
    ========================================================= */
 (function () {
@@ -9,13 +10,15 @@
   const RANKS = Cluegg.RANKS;
   const $ = (s) => document.querySelector(s);
   const CASE_IDS = Object.keys(A.CASES);
-  const XP = { clue: 10, solve: 50, perfect: 20 };
-  const XP_MAX = CASE_IDS.length * (3 * XP.clue + XP.solve + XP.perfect);
+  // sidang: 10 XP per kesaksian yang diterima (nilai terbaik, maks 3 per kasus)
+  const XP = { clue: 10, solve: 50, perfect: 20, court: 10 };
+  const XP_MAX = CASE_IDS.length * (3 * XP.clue + XP.solve + XP.perfect + 3 * XP.court);
 
   const COURSES = [
-    { subject: "Fisika", id: "parabola", icon: '<path d="M3 20c4-14 14-14 18 0"/><circle cx="12" cy="9.5" r="2"/>' },
-    { subject: "Matematika", id: "gelombang", icon: '<path d="M2 12c2.5-6 5-6 7.5 0s5 6 7.5 0 3-4 5-2"/>' },
-    { subject: "Informatika", id: "arsip", icon: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>' }
+    // acc = warna aksen bidang (ikon, bar progres, garis atas kartu)
+    { subject: "Fisika", id: "parabola", acc: "#4cc9f0", icon: '<path d="M3 20c4-14 14-14 18 0"/><circle cx="12" cy="9.5" r="2"/>' },
+    { subject: "Matematika", id: "gelombang", acc: "#ffb703", icon: '<path d="M2 12c2.5-6 5-6 7.5 0s5 6 7.5 0 3-4 5-2"/>' },
+    { subject: "Informatika", id: "arsip", acc: "#c77dff", icon: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>' }
   ];
 
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -28,25 +31,27 @@
   };
 
   function compute() {
-    const p = A.readProgress(), m = A.readMeta();
+    const p = A.readProgress(), m = A.readMeta(), quiz = A.readQuiz();
     const cases = CASE_IDS.map((id) => {
       const st = p[id] || {}, meta = m[id] || {};
       const clues = (st.clues || []).length;
       const solved = !!st.solved, misses = st.misses || 0;
       const opened = !!meta.opened_at || clues > 0 || solved;
       const status = solved ? "solved" : clues > 0 || opened ? "active" : "new";
-      return { id, ...A.CASES[id], clues, solved, misses, opened, status, meta };
+      const court = (quiz[id] && quiz[id].total) ? quiz[id] : null; // hasil sidang (js/sidang.js)
+      return { id, ...A.CASES[id], clues, solved, misses, opened, status, meta, court };
     });
     const solvedCount = cases.filter((c) => c.solved).length;
     const clueCount = cases.reduce((s, c) => s + c.clues, 0);
-    const xp = cases.reduce((s, c) => s + c.clues * XP.clue + (c.solved ? XP.solve + (c.misses === 0 ? XP.perfect : 0) : 0), 0);
+    const xp = cases.reduce((s, c) => s + c.clues * XP.clue + (c.solved ? XP.solve + (c.misses === 0 ? XP.perfect : 0) : 0) + (c.court ? c.court.best * XP.court : 0), 0);
     const missions = [
-      { title: "Mata Elang", desc: "Temukan petunjuk pertamamu.", now: Math.min(1, clueCount), goal: 1, icon: "🔍" },
-      { title: "Cangkang Pertama", desc: "Pecahkan satu kasus.", now: Math.min(1, solvedCount), goal: 1, icon: "🥚" },
-      { title: "Deduksi Sempurna", desc: "Pecahkan kasus tanpa sekali pun salah deduksi.", now: cases.some((c) => c.solved && c.misses === 0) ? 1 : 0, goal: 1, icon: "🎯" },
-      { title: "Penjelajah Bidang", desc: "Buka kasus di ketiga bidang.", now: cases.filter((c) => c.opened).length, goal: 3, icon: "🧭" },
-      { title: "Pengumpul Bukti", desc: "Kumpulkan semua 9 petunjuk.", now: clueCount, goal: 9, icon: "🗂️" },
-      { title: "Master Detektif", desc: "Pecahkan semua kasus.", now: solvedCount, goal: 3, icon: "🏆" }
+      { title: "Mata Elang", desc: "Temukan petunjuk pertamamu.", now: Math.min(1, clueCount), goal: 1, icon: "magnifier" },
+      { title: "Cangkang Pertama", desc: "Pecahkan satu kasus.", now: Math.min(1, solvedCount), goal: 1, icon: "key" },
+      { title: "Deduksi Sempurna", desc: "Pecahkan kasus tanpa sekali pun salah deduksi.", now: cases.some((c) => c.solved && c.misses === 0) ? 1 : 0, goal: 1, icon: "fingerprint" },
+      { title: "Penjelajah Bidang", desc: "Buka kasus di ketiga bidang.", now: cases.filter((c) => c.opened).length, goal: 3, icon: "binoculars" },
+      { title: "Pengumpul Bukti", desc: "Kumpulkan semua 9 petunjuk.", now: clueCount, goal: 9, icon: "camera" },
+      { title: "Master Detektif", desc: "Pecahkan semua kasus.", now: solvedCount, goal: 3, icon: "badge" },
+      { title: "Saksi Ahli", desc: "Raih nilai sempurna 3/3 di sidang salah satu kasus.", now: cases.some((c) => c.court && c.court.best === c.court.total) ? 1 : 0, goal: 1, icon: "scale" }
     ];
     return { cases, solvedCount, clueCount, xp, missions };
   }
@@ -64,8 +69,19 @@
     const left = CASE_IDS.length - solvedCount;
     $("#xp-next").textContent = left
       ? `Pecahkan ${left === CASE_IDS.length ? "kasus pertamamu" : "1 kasus lagi"} untuk naik menjadi ${RANKS[solvedCount + 1]}.`
-      : "Semua kasus terpecahkan. Kasus baru akan segera hadir!";
+      : "Semua kasus terpecahkan. Kasus baru sedang disiapkan tim Cluegg.";
     Cluegg.setEgg(Cluegg.mountEgg($("#avatar-egg")), Math.min(3, solvedCount), solvedCount === CASE_IDS.length);
+
+    // Jalur pangkat di Kartu Detektif
+    document.querySelectorAll("#rank-track li").forEach((li, i) => {
+      li.className = i < solvedCount ? "done" : i === solvedCount ? "current" : "";
+    });
+
+    // Kartu pengguna kecil di sidebar (inisial, tanpa telur agar tidak dobel)
+    const shownName = name || $("#detective-name").textContent;
+    $("#side-name").textContent = shownName;
+    $("#side-avatar").textContent = (shownName.trim()[0] || "D").toUpperCase();
+    $("#side-rank").textContent = `Level ${solvedCount + 1} · ${RANKS[solvedCount]}`;
 
     // Tombol "lanjutkan": kasus yang sedang diselidiki, lalu yang belum dibuka
     const next = cases.find((c) => c.status === "active") || cases.find((c) => c.status === "new");
@@ -79,10 +95,15 @@
     }
 
     const earned = missions.filter((ms) => ms.now >= ms.goal).length;
-    $("#qs-clues").textContent = `${clueCount}/9`;
-    $("#qs-solved").textContent = `${solvedCount}/3`;
-    $("#qs-badges").textContent = `${earned}/${missions.length}`;
-    $("#qs-fields").textContent = `${cases.filter((c) => c.opened).length}/3`;
+    // Angka yang dicapai berwarna aksen, totalnya redup
+    const of = (n, max) => `${n}<span class="qs-of">/${max}</span>`;
+    $("#qs-clues").innerHTML = of(clueCount, 9);
+    $("#qs-solved").innerHTML = of(solvedCount, 3);
+    $("#qs-badges").innerHTML = of(earned, missions.length);
+    $("#qs-fields").innerHTML = of(cases.filter((c) => c.opened).length, 3);
+
+    // Ikon detektif dari sprite SVG di dashboard.html
+    const ic = (id) => `<svg class="ic"><use href="#i-${id}"/></svg>`;
 
     // Kursus
     const statusText = { solved: "Terpecahkan", active: "Sedang diselidiki", new: "Belum dibuka" };
@@ -90,10 +111,10 @@
     $("#courses").innerHTML = COURSES.map((co) => {
       const c = cases.find((x) => x.id === co.id);
       return `
-      <article class="course">
+      <article class="course" style="--acc:${co.acc}">
         <div class="course-head">
-          <span class="course-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${co.icon}</svg></span>
-          <div><h3>${co.subject}</h3><p>${c.solved ? 1 : 0} dari 1 kasus terpecahkan</p></div>
+          <span class="course-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${co.icon}</svg></span>
+          <div><h3><span class="field-dot" aria-hidden="true"></span>${co.subject}</h3><p>${c.solved ? 1 : 0} dari 1 kasus terpecahkan</p></div>
         </div>
         <div class="course-bar"><i style="width:${c.solved ? 100 : (c.clues / 3) * 75}%"></i></div>
         <a class="lesson is-${c.status}" href="${c.file}">
@@ -101,12 +122,13 @@
           <span class="lesson-body">
             <small>Kasus ${c.no}</small>
             <b>${esc(c.title)}</b>
-            <span class="lesson-status">${statusText[c.status]} · ${c.clues}/3 petunjuk</span>
+            <span class="lesson-status">${statusText[c.status]} · ${c.clues}/3 petunjuk${c.court ? ` · Sidang ${c.court.best}/${c.court.total}` : ""}</span>
           </span>
           <span class="lesson-go">${btnText[c.status]}</span>
+          ${c.solved ? '<span class="lesson-stamp" aria-hidden="true">Terpecahkan</span>' : ""}
         </a>
         <div class="lesson is-soon" aria-disabled="true">
-          <span class="soon-ico" aria-hidden="true">🔒</span>
+          <span class="soon-ico" aria-hidden="true">${ic("lock")}</span>
           <span class="lesson-body">
             <small>Kasus berikutnya</small>
             <b>Segera hadir</b>
@@ -125,13 +147,13 @@
       const done = ms.now >= ms.goal;
       return `
       <li class="mission${done ? " done" : ""}">
-        <span class="badge-ico" aria-hidden="true">${ms.icon}</span>
+        <span class="badge-ico" aria-hidden="true">${ic(ms.icon)}</span>
         <span class="mission-body">
           <b>${ms.title}</b>
           <span>${ms.desc}</span>
           <span class="mission-bar"><i style="width:${(Math.min(ms.now, ms.goal) / ms.goal) * 100}%"></i></span>
         </span>
-        <span class="mission-state">${done ? "✓ Lencana didapat" : `${Math.min(ms.now, ms.goal)}/${ms.goal}`}</span>
+        <span class="mission-state">${done ? '<span class="mission-stamp">Didapat</span>' : `${Math.min(ms.now, ms.goal)}/${ms.goal}`}</span>
       </li>`;
     }).join("");
 
@@ -143,23 +165,57 @@
         <span><b>${c.no}</b> ${c.subject}</span>
         <span>${c.clues}/3</span>
         <span>${c.misses}</span>
-        <span class="st-${c.status}">${statusText[c.status]}</span>
+        <span class="st-${c.status}">${statusText[c.status]}${c.court ? `<small class="ct-court">Sidang ${c.court.best}/${c.court.total}</small>` : ""}</span>
       </div>`).join("");
 
     // Riwayat: dari waktu membuka & memecahkan kasus
     const events = [];
     cases.forEach((c) => {
-      if (c.meta.solved_at) events.push({ t: c.meta.solved_at, txt: `Memecahkan <b>Kasus ${c.no}</b> · ${c.subject}`, kind: "solved" });
-      if (c.meta.opened_at) events.push({ t: c.meta.opened_at, txt: `Membuka <b>Kasus ${c.no}</b> · ${c.subject}`, kind: "opened" });
+      if (c.court && c.court.at) events.push({ t: c.court.at, txt: `Bersaksi di sidang <b>Kasus ${c.no}</b> · ${c.court.last}/${c.court.total}`, kind: "ev-court" });
+      if (c.meta.solved_at) events.push({ t: c.meta.solved_at, txt: `Memecahkan <b>Kasus ${c.no}</b> · ${c.subject}`, kind: "ev-solved" });
+      if (c.meta.opened_at) events.push({ t: c.meta.opened_at, txt: `Membuka <b>Kasus ${c.no}</b> · ${c.subject}`, kind: "ev-opened" });
     });
     events.sort((a, b) => (a.t < b.t ? 1 : -1));
     $("#timeline").innerHTML = events.length
       ? events.slice(0, 6).map((e) => `<li class="${e.kind}"><span>${e.txt}</span><time datetime="${e.t}">${fmtDate(e.t, true)}</time></li>`).join("")
-      : '<li class="empty">Belum ada aktivitas. Mulai kasus pertamamu!</li>';
+      : '<li class="empty">Belum ada aktivitas. Mulai dari kasus pertama di bagian Kursus.</li>';
   }
 
   // Tampilkan dulu dari data di browser, lalu perbarui setelah sinkron dengan cloud
   render(compute());
+
+  // Menu sidebar menyala sesuai bagian yang sedang terlihat di layar
+  const links = [...document.querySelectorAll('.nav-links a[href^="#"]')];
+  const sections = links.map((a) => document.querySelector(a.getAttribute("href"))).filter(Boolean);
+  function markActive(id) {
+    links.forEach((a) => (a.getAttribute("href") === "#" + id ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current")));
+  }
+  // Bagian terakhir (Akun) tidak bisa digulir sampai atas layar: saat halaman mentok di bawah, dialah yang aktif
+  const atBottom = () => window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+  const visible = new Map();
+  let clickedUntil = 0; // menu yang baru diklik tetap menyala sejenak (tidak tertimpa saat halaman bergulir)
+  function update() {
+    if (!sections.length || Date.now() < clickedUntil) return;
+    if (atBottom()) return markActive(sections[sections.length - 1].id);
+    // Bagian paling atas yang masih terlihat dianggap aktif
+    const top = sections.find((s) => (visible.get(s.id) || 0) > 0);
+    if (top) markActive(top.id);
+  }
+  if ("IntersectionObserver" in window && sections.length) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => visible.set(e.target.id, e.isIntersecting ? e.intersectionRatio : 0));
+      update();
+    }, { rootMargin: "-10% 0px -55% 0px", threshold: [0, 0.01, 0.5] });
+    sections.forEach((s) => io.observe(s));
+  }
+  window.addEventListener("scroll", () => { if (atBottom()) update(); }, { passive: true });
+  links.forEach((a) => a.addEventListener("click", () => {
+    clickedUntil = Date.now() + 1200;
+    markActive(a.getAttribute("href").slice(1));
+  }));
+  window.addEventListener("wheel", () => { clickedUntil = 0; }, { passive: true });
+  window.addEventListener("touchmove", () => { clickedUntil = 0; }, { passive: true });
+  markActive("ringkasan");
 
   // Di mode pratinjau tombol ini hanya kembali ke beranda (progres di browser tidak dihapus)
   $("#logout").addEventListener("click", () => (A.enabled ? A.signOut() : (location.href = "index.html")));
@@ -193,10 +249,11 @@
     $("#acc-since").textContent = fmtDate((prof && prof.created_at) || user.created_at);
     render(compute(), name);
     if (res && res.error) {
-      sync.textContent = "⚠ Belum bisa tersinkron dengan cloud. Progres tetap aman di browser ini dan akan dikirim lagi nanti.";
+      sync.textContent = "Belum bisa tersinkron dengan cloud. Progres tetap aman di browser ini dan akan dikirim lagi nanti.";
       sync.classList.add("warn");
     } else {
-      sync.textContent = "✓ Progres tersinkron dengan akunmu.";
+      sync.textContent = "Progres tersinkron dengan akunmu";
+      sync.classList.add("ok");
     }
   });
 })();

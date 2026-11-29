@@ -110,10 +110,16 @@
   const latest = (a, b) => (!a ? b || null : !b ? a : a > b ? a : b);
   const earliest = (a, b) => (!a ? b || null : !b ? a : a < b ? a : b);
 
+  // Kolom sidang (court_*) baru ada setelah supabase/migrasi-sidang.sql dijalankan.
+  // Jika belum ada, progres tetap dikirim tanpa data sidang (tidak ikut gagal).
+  let courtOk = true;
+  const isMissingCourtCol = (err) => !!err && /court_/.test(err.message || "") && /column|schema cache/i.test(err.message || "");
+
   function rowFor(id) {
     const p = read(PROGRESS_KEY)[id] || {};
     const m = read(META_KEY)[id] || {};
-    return {
+    const q = read(QUIZ_KEY)[id];
+    const row = {
       user_id: session.user.id,
       case_id: id,
       clues: (p.clues || []).slice().sort((a, b) => a - b),
@@ -123,11 +129,36 @@
       solved_at: m.solved_at || null,
       updated_at: m.updated_at || now()
     };
+    // Hasil sidang hanya dikirim jika ada di browser, supaya tidak menimpa data di cloud dengan kosong
+    if (courtOk && q && q.total) {
+      Object.assign(row, {
+        court_best: q.best || 0, court_last: q.last || 0, court_total: q.total,
+        court_attempts: q.attempts || 1, court_at: q.at || null
+      });
+    }
+    return row;
+  }
+  const stripCourt = (r) => { const c = { ...r }; Object.keys(c).forEach((k) => { if (k.startsWith("court_")) delete c[k]; }); return c; };
+
+  async function upsertRows(rows) {
+    // Baris dengan dan tanpa kolom sidang dikirim terpisah: upsert hanya mengubah kolom yang dikirim
+    const groups = [rows.filter((r) => "court_total" in r), rows.filter((r) => !("court_total" in r))].filter((g) => g.length);
+    for (const g of groups) {
+      const { error } = await client.from("progress").upsert(g);
+      if (error) return { error };
+    }
+    return { error: null };
   }
 
   async function push(ids) {
     if (!client || !session || !ids.length) return { error: null };
-    const { error } = await client.from("progress").upsert(ids.map(rowFor));
+    let rows = ids.map(rowFor);
+    let { error } = await upsertRows(rows);
+    if (isMissingCourtCol(error)) {
+      courtOk = false;
+      console.warn("Cluegg: kolom sidang belum ada di database (jalankan supabase/migrasi-sidang.sql). Progres tetap dikirim tanpa nilai sidang.");
+      ({ error } = await upsertRows(rows.map(stripCourt)));
+    }
     if (error) console.warn("Cluegg: progres belum tersinkron", error.message);
     return { error };
   }
@@ -138,8 +169,20 @@
     if (!client || !session) return { error: null };
     const { data, error } = await client.from("progress").select("*");
     if (error) return { error };
-    const p = read(PROGRESS_KEY), m = read(META_KEY);
+    const p = read(PROGRESS_KEY), m = read(META_KEY), quiz = read(QUIZ_KEY);
     (data || []).forEach((r) => {
+      // Hasil sidang: nilai terbaik & jumlah percobaan diambil yang terbesar, nilai terakhir dari yang terbaru
+      if (r.court_total) {
+        const lq = quiz[r.case_id] || {};
+        const cloudNewer = !lq.at || (r.court_at && r.court_at > lq.at);
+        quiz[r.case_id] = {
+          best: Math.max(lq.best || 0, r.court_best || 0),
+          last: cloudNewer ? r.court_last : lq.last,
+          total: r.court_total || lq.total,
+          attempts: Math.max(lq.attempts || 0, r.court_attempts || 0),
+          at: cloudNewer ? r.court_at : lq.at
+        };
+      }
       const l = p[r.case_id] || { clues: [], solved: false };
       p[r.case_id] = {
         clues: Array.from(new Set([...(l.clues || []), ...(r.clues || [])])).sort((a, b) => a - b),
@@ -155,7 +198,8 @@
     });
     write(PROGRESS_KEY, p);
     write(META_KEY, m);
-    return push(Object.keys(p).filter((id) => CASES[id]));
+    write(QUIZ_KEY, quiz);
+    return push([...new Set([...Object.keys(p), ...Object.keys(quiz)])].filter((id) => CASES[id]));
   }
 
   const timers = {};
@@ -203,7 +247,8 @@
 
   // Saat keluar, progres di browser dibersihkan (sudah aman di cloud),
   // supaya pengguna berikutnya di perangkat yang sama mulai sebagai tamu baru.
-  function clearLocal() { [PROGRESS_KEY, META_KEY, QUIZ_KEY].forEach(remove); }
+  // Status briefing juga dihapus agar pengguna berikutnya tidak bisa melewati briefing.
+  function clearLocal() { [PROGRESS_KEY, META_KEY, QUIZ_KEY, "cluegg-briefing-v1", "cluegg-briefing-v2"].forEach(remove); }
 
   async function signOut() {
     await ready;
@@ -241,6 +286,12 @@
     if (!member && state && state.solved) showTrialDone();
   });
 
+  /* ---------- Hasil sidang baru dari sidang.js ---------- */
+  document.addEventListener("cluegg:quiz", (e) => {
+    const { id } = e.detail || {};
+    if (CASES[id] && member && session) schedulePush(id);
+  });
+
   /* ---------- Tampilan untuk tamu / member ---------- */
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
@@ -267,7 +318,8 @@
     if (document.querySelector(".guest-bar")) return;
     const bar = document.createElement("div");
     bar.className = "guest-bar";
-    bar.innerHTML = '<div class="container"><span><b>Mode demo</b> · Sebagai tamu, kamu bisa memecahkan <b>satu</b> kasus. Progres demo ikut tersimpan saat kamu mendaftar.</span>'
+    bar.innerHTML = '<div class="container"><span class="gb-long"><b>Mode demo</b> · Sebagai tamu, kamu bisa memecahkan <b>satu</b> kasus. Progres demo ikut tersimpan saat kamu mendaftar.</span>'
+      + '<span class="gb-short"><b>Mode demo</b> · <b>1 kasus</b> gratis</span>'
       + '<a href="masuk.html#daftar">Daftar gratis →</a></div>';
     const header = document.querySelector(".site-header");
     if (header) header.after(bar);

@@ -5,6 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Dashboard Detektif · Cluegg</title>
   <meta name="description" content="Dashboard detektif Cluegg: level, kursus, misi, dan riwayat belajarmu.">
+  <!-- Pratinjau tautan (WhatsApp, LINE, media sosial). Setelah hosting, ganti og:image dengan alamat lengkap (https://...) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Cluegg">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:title" content="Dashboard Detektif · Cluegg">
+  <meta property="og:description" content="Dashboard detektif Cluegg: level, kursus, misi, dan riwayat belajarmu.">
+  <meta property="og:image" content="img/og-cluegg.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Cluegg: belajar Fisika, Matematika, dan Informatika lewat kasus detektif interaktif">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="robots" content="noindex">
   <link rel="icon" href="img/logo.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,6 +24,8 @@
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/akun.css">
   <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/tata-letak.css">
+  <link rel="stylesheet" href="css/aksesibilitas.css">
   <script src="js/config.js"></script>
   <script src="js/akun.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js" defer></script>
@@ -20,36 +33,73 @@
   <script src="js/dashboard.js" defer></script>
 </head>
 <body data-page="dashboard">
+  <!-- Ikon detektif buatan tim (garis SVG, warna mengikuti teks). Dipakai lewat <use href="#i-..."> -->
+  <svg class="ic-sprite" width="0" height="0" aria-hidden="true" focusable="false">
+    <symbol id="i-magnifier" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.4 15.4 21 21"/><path d="M7.6 9.2a3.4 3.4 0 0 1 2.6-2.4"/></symbol>
+    <symbol id="i-fingerprint" viewBox="0 0 24 24"><path d="M4.6 13.5V11a7.4 7.4 0 0 1 12.8-5"/><path d="M19.2 9a7.4 7.4 0 0 1 .2 2v2"/><path d="M8.3 20a14 14 0 0 1-.9-5v-4a4.6 4.6 0 0 1 9.2 0v1.5"/><path d="M12 11v3.5a13 13 0 0 0 1.6 6"/><path d="M16.6 16a15 15 0 0 1-.7 4"/><path d="M5 17a16 16 0 0 0 .8 2.4"/></symbol>
+    <symbol id="i-hat" viewBox="0 0 24 24"><path d="M2.5 16c2.2 1.9 5.6 2.6 9.5 2.6s7.3-.7 9.5-2.6"/><path d="m6 16.4 1.6-7.8C8 7 9.3 6.1 10.8 6.6L12 7l1.2-.4c1.5-.5 2.8.4 3.2 2l1.6 7.8"/><path d="M6.7 13.2c3.6 1 7 1 10.6 0"/></symbol>
+    <symbol id="i-badge" viewBox="0 0 24 24"><path d="M12 2.8 19 5.6v5.2c0 4.5-2.9 8-7 10.2-4.1-2.2-7-5.7-7-10.2V5.6z"/><path d="m12 7.8 1.2 2.5 2.7.3-2 1.9.5 2.7-2.4-1.3-2.4 1.3.5-2.7-2-1.9 2.7-.3z"/></symbol>
+    <symbol id="i-casefile" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M7 12.5h6M7 16h9"/></symbol>
+    <symbol id="i-notebook" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v18"/><path d="M12.5 8H16M12.5 11.5H16"/><path d="M3.5 7H6M3.5 11H6M3.5 15H6"/></symbol>
+    <symbol id="i-binoculars" viewBox="0 0 24 24"><circle cx="6.5" cy="16" r="3.5"/><circle cx="17.5" cy="16" r="3.5"/><path d="M10 15.5h4"/><path d="M3.3 14.5 5.6 5.5h3.2L10 15"/><path d="M20.7 14.5 18.4 5.5h-3.2L14 15"/></symbol>
+    <symbol id="i-watch" viewBox="0 0 24 24"><circle cx="12" cy="14" r="7"/><path d="M12 3v4M10 3h4"/><path d="M12 10.5V14l2.5 1.6"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3l1.5-2.2h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.2" r="3.4"/><path d="M6.2 10.8h.01"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><circle cx="7.5" cy="16.5" r="4"/><path d="m10.4 13.6 9.1-9.1"/><path d="m16.2 7.8 2.6 2.6M13.6 10.4l1.8 1.8"/></symbol>
+    <symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 4v16M7.5 20h9M5 7h14"/><path d="M5 7 2.5 13a2.5 2.5 0 0 0 5 0z"/><path d="m19 7-2.5 6a2.5 2.5 0 0 0 5 0z"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/><path d="M12 15v2"/></symbol>
+  </svg>
+  <a class="skip-link" href="#konten">Lewati ke konten utama</a>
 
   <header class="site-header">
     <nav class="nav container">
       <a class="brand" href="dashboard.html"><img src="img/logo.svg" alt=""><span>Clu<b>egg</b></span></a>
       <ul class="nav-links">
-        <li><a href="#ringkasan">Ringkasan</a></li>
-        <li><a href="#kursus">Kursus</a></li>
-        <li><a href="#misi">Misi</a></li>
-        <li><a href="#statistik">Statistik</a></li>
+        <li><a href="#ringkasan"><span class="nl-ico" aria-hidden="true"><svg class="ic"><use href="#i-hat"/></svg></span>Ringkasan</a></li>
+        <li><a href="#kursus"><span class="nl-ico" aria-hidden="true"><svg class="ic"><use href="#i-casefile"/></svg></span>Kursus</a></li>
+        <li><a href="#misi"><span class="nl-ico" aria-hidden="true"><svg class="ic"><use href="#i-badge"/></svg></span>Misi</a></li>
+        <li><a href="#statistik"><span class="nl-ico" aria-hidden="true"><svg class="ic"><use href="#i-notebook"/></svg></span>Statistik</a></li>
+        <li><a href="#akun"><span class="nl-ico" aria-hidden="true"><svg class="ic"><use href="#i-fingerprint"/></svg></span>Akun</a></li>
       </ul>
+      <!-- Kartu pengguna kecil di bawah sidebar (layar PC). Telur hanya ada di Kartu Detektif. -->
+      <div class="side-user">
+        <span class="side-avatar" id="side-avatar" aria-hidden="true">D</span>
+        <div><b id="side-name">Detektif</b><small id="side-rank">Level 1</small></div>
+      </div>
       <button class="btn btn-ghost btn-sm" type="button" id="logout">Keluar</button>
     </nav>
   </header>
 
-  <main class="container dash">
+  <main id="konten" class="container dash">
 
     <!-- ============ RINGKASAN ============ -->
-    <section class="dash-hero" id="ringkasan">
-      <div class="dash-id">
-        <div class="egg dash-avatar" id="avatar-egg"></div>
-        <div>
-          <p class="eyebrow" id="greet">Selamat datang kembali</p>
-          <h1 id="detective-name">Detektif</h1>
-          <p class="rank-chip"><span id="level-no">Level 1</span> · <b id="rank-title">Detektif Magang</b></p>
+    <!-- Kartu Detektif: objek kartu identitas kertas (satu-satunya tempat telur, nama, dan pangkat).
+         Pangkat ditampilkan sebagai cap tinta: cap hanya dipakai untuk hal yang sudah tercapai. -->
+    <section class="overview" id="ringkasan" aria-label="Ringkasan">
+      <article class="id-card">
+        <header class="idc-head">
+          <span id="greet">Kartu detektif</span>
+          <span class="idc-brand">Cluegg</span>
+        </header>
+        <div class="idc-body">
+          <div class="idc-photo"><div class="egg dash-avatar" id="avatar-egg"></div></div>
+          <div class="idc-fields">
+            <p class="idc-label">Nama</p>
+            <h1 id="detective-name">Detektif</h1>
+            <p class="idc-label">Tingkat</p>
+            <p class="idc-value" id="level-no">Level 1</p>
+          </div>
         </div>
-      </div>
+        <p class="idc-stamp" id="rank-title">Detektif Magang</p>
+        <svg class="ic idc-print" aria-hidden="true"><use href="#i-fingerprint"/></svg>
+      </article>
 
-      <div class="xp-card">
-        <div class="xp-top"><span>Poin detektif (XP)</span><b><span id="xp-now">0</span> / <span id="xp-max">300</span> XP</b></div>
+      <div class="progress-panel">
+        <p class="pp-label">Poin detektif</p>
+        <p class="pp-figure"><b id="xp-now">0</b> <span>/ <span id="xp-max">390</span> XP</span></p>
         <div class="xp-bar"><i id="xp-bar"></i></div>
+        <ol class="rank-track" id="rank-track" aria-label="Jalur pangkat">
+          <li>Magang</li><li>Penyelidik</li><li>Inspektur</li><li>Master</li>
+        </ol>
         <p class="xp-next" id="xp-next">Pecahkan kasus pertamamu untuk naik pangkat.</p>
         <a class="btn btn-primary" id="continue" href="kasus-parabola.html">Lanjutkan investigasi →</a>
       </div>
@@ -58,7 +108,7 @@
     <div class="quick-stats">
       <div class="qs"><small>Petunjuk ditemukan</small><b id="qs-clues">0/9</b></div>
       <div class="qs"><small>Kasus terpecahkan</small><b id="qs-solved">0/3</b></div>
-      <div class="qs"><small>Lencana</small><b id="qs-badges">0/6</b></div>
+      <div class="qs"><small>Lencana</small><b id="qs-badges">0/7</b></div>
       <div class="qs"><small>Bidang dicoba</small><b id="qs-fields">0/3</b></div>
     </div>
 
@@ -96,11 +146,11 @@
       </div>
       <div class="stats-grid">
         <div class="panel">
-          <h3>Per kasus</h3>
+          <h3><span class="h-ico" aria-hidden="true"><svg class="ic"><use href="#i-casefile"/></svg></span>Berkas per kasus</h3>
           <div class="case-table" id="case-table"></div>
         </div>
         <div class="panel">
-          <h3>Aktivitas terakhir</h3>
+          <h3><span class="h-ico" aria-hidden="true"><svg class="ic"><use href="#i-watch"/></svg></span>Aktivitas terakhir</h3>
           <ol class="timeline" id="timeline"></ol>
         </div>
       </div>
@@ -110,7 +160,7 @@
     <section class="dash-section account" id="akun">
       <div class="panel account-panel">
         <div>
-          <h3>Akun</h3>
+          <h3><span class="h-ico" aria-hidden="true"><svg class="ic"><use href="#i-fingerprint"/></svg></span>Akun</h3>
           <p><span id="acc-email">–</span> · Bergabung <span id="acc-since">–</span></p>
           <p class="sync" id="sync-status">Menyinkronkan progres…</p>
         </div>

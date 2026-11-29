@@ -5,6 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Berkas #03: Berkas Hilang di Lemari Arsip · Cluegg</title>
   <meta name="description" content="Simulasi binary search interaktif: temukan berkas di antara 100 laci dengan langkah paling sedikit.">
+  <!-- Pratinjau tautan (WhatsApp, LINE, media sosial). Setelah hosting, ganti og:image dengan alamat lengkap (https://...) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Cluegg">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:title" content="Berkas #03: Berkas Hilang di Lemari Arsip · Cluegg">
+  <meta property="og:description" content="Simulasi binary search interaktif: temukan berkas di antara 100 laci dengan langkah paling sedikit.">
+  <meta property="og:image" content="img/og-cluegg.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Cluegg: belajar Fisika, Matematika, dan Informatika lewat kasus detektif interaktif">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="img/logo.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,6 +23,10 @@
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/akun.css">
   <link rel="stylesheet" href="css/permainan.css">
+  <link rel="stylesheet" href="css/briefing.css">
+  <link rel="stylesheet" href="css/sidang.css">
+  <link rel="stylesheet" href="css/tata-letak.css">
+  <link rel="stylesheet" href="css/aksesibilitas.css">
   <script src="js/config.js"></script>
   <script src="js/akun.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js" defer></script>
@@ -19,6 +34,7 @@
   <script src="js/arsip.js" defer></script>
 </head>
 <body data-page="case">
+  <a class="skip-link" href="#konten">Lewati ke konten utama</a>
 
   <header class="site-header">
     <nav class="nav container">
@@ -27,7 +43,7 @@
     </nav>
   </header>
 
-  <main class="container">
+  <main id="konten" class="container">
     <section class="case-hero">
       <a class="back" href="index.html#kasus">← Kembali ke papan kasus</a>
       <div class="case-label"><span class="eyebrow" style="margin:0">Berkas #03</span><span class="tag">INFORMATIKA · ALGORITMA PENCARIAN</span></div>
@@ -122,5 +138,9 @@
     </div>
   </footer>
   <script src="js/permainan.js"></script>
+  <script src="js/briefing-arsip.js"></script>
+  <script src="js/briefing.js"></script>
+  <script src="js/sidang-arsip.js"></script>
+  <script src="js/sidang.js"></script>
 </body>
 </html>

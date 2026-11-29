@@ -5,6 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Berkas #02: Sinyal Gelombang Misterius · Cluegg</title>
   <meta name="description" content="Simulasi fungsi sinus interaktif: tiru sinyal misterius dengan amplitudo, frekuensi, dan fase.">
+  <!-- Pratinjau tautan (WhatsApp, LINE, media sosial). Setelah hosting, ganti og:image dengan alamat lengkap (https://...) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Cluegg">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:title" content="Berkas #02: Sinyal Gelombang Misterius · Cluegg">
+  <meta property="og:description" content="Simulasi fungsi sinus interaktif: tiru sinyal misterius dengan amplitudo, frekuensi, dan fase.">
+  <meta property="og:image" content="img/og-cluegg.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Cluegg: belajar Fisika, Matematika, dan Informatika lewat kasus detektif interaktif">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="img/logo.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,6 +24,10 @@
   <link rel="stylesheet" href="css/dampak.css">
   <link rel="stylesheet" href="css/akun.css">
   <link rel="stylesheet" href="css/permainan.css">
+  <link rel="stylesheet" href="css/briefing.css">
+  <link rel="stylesheet" href="css/sidang.css">
+  <link rel="stylesheet" href="css/tata-letak.css">
+  <link rel="stylesheet" href="css/aksesibilitas.css">
   <script src="js/config.js"></script>
   <script src="js/akun.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js" defer></script>
@@ -20,6 +35,7 @@
   <script src="js/gelombang.js" defer></script>
 </head>
 <body data-page="case">
+  <a class="skip-link" href="#konten">Lewati ke konten utama</a>
 
   <header class="site-header">
     <nav class="nav container">
@@ -28,7 +44,7 @@
     </nav>
   </header>
 
-  <main class="container">
+  <main id="konten" class="container">
     <section class="case-hero">
       <a class="back" href="index.html#kasus">← Kembali ke papan kasus</a>
       <div class="case-label"><span class="eyebrow" style="margin:0">Berkas #02</span><span class="tag">MATEMATIKA · FUNGSI SINUS</span></div>
@@ -42,7 +58,7 @@
     <section class="solved" id="solved">
       <p class="eyebrow">Rahasia di dalam cangkang</p>
       <h2>Tiga angka mengendalikan setiap gelombang sinus.</h2>
-      <p><b>A (amplitudo)</b> mengatur tinggi puncak. <b>B (frekuensi)</b> mengatur kerapatan gelombang, dengan periode = 2π / B. <b>C (fase)</b> menggeser gelombang ke kiri atau kanan sejauh C / B. Sinyal misterius itu adalah y = 2 · sin(1,5x + π/2). Gelombang suara, cahaya, dan arus listrik bolak-balik dijelaskan dengan pola yang sama.</p>
+      <p><b>A (amplitudo)</b> mengatur tinggi puncak. <b>B (frekuensi sudut)</b> mengatur kerapatan gelombang, dengan periode = 2π / B. <b>C (fase)</b> menggeser gelombang ke kiri atau kanan sejauh C / B. Sinyal misterius itu adalah y = 2 · sin(1,5x + π/2). Gelombang suara, cahaya, dan arus listrik bolak-balik dijelaskan dengan pola yang sama.</p>
       <span class="secret-formula">y = A · sin(Bx + C)   ·   T = 2π / B</span>
       <div class="solved-actions">
         <a class="btn btn-primary" href="index.html#kasus">Kembali ke Papan Kasus →</a>
@@ -65,7 +81,7 @@
             <p class="param-status" id="amp-status" aria-live="polite"></p>
           </div>
           <div class="control">
-            <label for="freq">B · Frekuensi <output id="freq-out">1</output></label>
+            <label for="freq">B · Frekuensi sudut <output id="freq-out">1</output></label>
             <input type="range" id="freq" min="0.5" max="3" step="0.5" value="1">
             <p class="param-status" id="freq-status" aria-live="polite"></p>
           </div>
@@ -134,5 +150,9 @@
     </div>
   </footer>
   <script src="js/permainan.js"></script>
+  <script src="js/briefing-gelombang.js"></script>
+  <script src="js/briefing.js"></script>
+  <script src="js/sidang-gelombang.js"></script>
+  <script src="js/sidang.js"></script>
 </body>
 </html>

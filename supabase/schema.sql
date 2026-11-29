@@ -27,6 +27,12 @@ create table if not exists public.progress (
   misses         integer not null default 0 check (misses >= 0),
   opened_at      timestamptz,
   solved_at      timestamptz,
+  -- Hasil sidang (tes akhir): nilai terbaik, terakhir, jumlah soal, percobaan, waktu
+  court_best     smallint check (court_best >= 0),
+  court_last     smallint check (court_last >= 0),
+  court_total    smallint check (court_total > 0),
+  court_attempts integer check (court_attempts >= 0),
+  court_at       timestamptz,
   updated_at     timestamptz not null default now(),
   primary key (user_id, case_id)
 );
