@@ -130,6 +130,7 @@ bonus tanpa salah deduksi +20, kesaksian sidang +10 (hanya jika melampaui nilai 
 
 | Tokoh saksi | ✅ Orang acak (pelajar/mahasiswa) setiap masuk sidang, ukuran sama dengan jaksa |
 | Briefing & Sidang tanpa emoji (unslop) | ✅ Tidak ada emoji yang tampil di briefing, sidang, maupun penanda tahap (diperiksa otomatis di 1366 & 375 px); rail memakai ikon garis & nomor bukti; tokoh sidang berupa siluet kertas SVG (jaksa, hakim, saksi acak); tidak ada glow; tidak meluber, halaman pas satu layar |
+| Beranda tamu (unslop) di 320, 375, 1440 px | ✅ Tanpa emoji & badge; tombol sudut 10 px tanpa glow; label tidak kapital; telur & catatan rumus tidak bergerak terus (telur bergoyang hanya saat disorot); contoh Kartu Detektif tampil; tidak meluber; tombol TKP tidak berubah; tanpa error console |
 
 ### Navigasi tahap (Briefing · TKP · Deduksi · Sidang)
 

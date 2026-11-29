@@ -468,7 +468,7 @@
     sec.className = "trial-lock container";
     sec.innerHTML =
       '<div class="trial-lock-card">' +
-      '<div class="lock-icon" aria-hidden="true">🔒</div>' +
+      '<div class="lock-icon" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>' +
       '<p class="eyebrow">Demo sudah dipakai</p>' +
       "<h1>Berkas ini masih tersegel.</h1>" +
       `<p>Kamu sudah memecahkan <b>Kasus ${CASES[t].no} (${esc(CASES[t].subject)})</b> sebagai tamu. Daftar gratis untuk membuka semua bidang. Hasil demomu ikut tersimpan.</p>` +
@@ -509,7 +509,7 @@
       card.classList.toggle("is-locked", locked);
       const btn = card.querySelector(".btn");
       if (btn && locked) {
-        btn.textContent = "🔒 Daftar untuk membuka";
+        btn.innerHTML = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg> Daftar untuk membuka';
         btn.href = "masuk.html#daftar";
       }
     });
