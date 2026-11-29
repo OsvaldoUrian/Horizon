@@ -307,7 +307,33 @@ button { font: inherit; cursor: pointer; }
 .controls { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 20px; }
 .control label { display: flex; justify-content: space-between; font-size: .9rem; color: var(--muted); margin-bottom: 8px; }
 .control label output { color: var(--yolk); font-weight: 700; font-variant-numeric: tabular-nums; }
-.control input[type="range"] { width: 100%; accent-color: var(--yolk); }
+.control input[type="range"] { width: 100%; }
+
+/* ---------- Slider (range) ----------
+   Diberi gaya sendiri agar tampil sama di semua browser, ekstensi, dan tema sistem.
+   Bagian yang sudah dilewati berwarna kuning: lewat --p (diisi js/main.js) di Chrome/Safari,
+   dan ::-moz-range-progress di Firefox. Tinggi tetap 24 px agar tata letak tidak bergeser. */
+input[type="range"] {
+  --p: 50%; --track: rgba(255, 247, 232, .16);
+  -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 24px; margin: 0;
+  background: transparent; cursor: pointer; touch-action: pan-y;
+}
+input[type="range"]::-webkit-slider-runnable-track {
+  height: 6px; border-radius: 3px; background: linear-gradient(to right, var(--yolk) var(--p), var(--track) var(--p));
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none; width: 18px; height: 18px; margin-top: -6px; border-radius: 50%;
+  background: var(--yolk); border: 3px solid #15120e; box-shadow: 0 0 0 1px rgba(255, 183, 3, .7), 0 2px 6px rgba(0, 0, 0, .45);
+  transition: transform .12s cubic-bezier(.22, 1, .36, 1);
+}
+input[type="range"]::-moz-range-track { height: 6px; border-radius: 3px; background: var(--track); }
+input[type="range"]::-moz-range-progress { height: 6px; border-radius: 3px; background: var(--yolk); }
+input[type="range"]::-moz-range-thumb {
+  width: 12px; height: 12px; border-radius: 50%;
+  background: var(--yolk); border: 3px solid #15120e; box-shadow: 0 0 0 1px rgba(255, 183, 3, .7), 0 2px 6px rgba(0, 0, 0, .45);
+}
+input[type="range"]:active::-webkit-slider-thumb { transform: scale(1.15); }
+input[type="range"]:disabled { cursor: not-allowed; opacity: .5; }
 .control select {
   width: 100%; padding: 9px 12px; border-radius: 10px; background: var(--bg-3); color: var(--text);
   border: 1px solid var(--line); font: inherit;

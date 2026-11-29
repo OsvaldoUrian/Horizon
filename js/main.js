@@ -314,3 +314,21 @@
     if (document.body.dataset.page === "home") initHome();
   });
 })();
+
+/* ---------- Slider: isian kuning mengikuti nilai ----------
+   Chrome/Safari tidak punya "progress" bawaan untuk slider, jadi persentasenya
+   dikirim ke CSS lewat variabel --p (lihat css/style.css). */
+(function () {
+  const isRange = (el) => el && el.matches && el.matches('input[type="range"]');
+  function paint(r) {
+    const min = r.min === "" ? 0 : +r.min, max = r.max === "" ? 100 : +r.max;
+    const p = max > min ? ((+r.value - min) / (max - min)) * 100 : 0;
+    r.style.setProperty("--p", Math.min(100, Math.max(0, p)) + "%");
+  }
+  const paintAll = () => document.querySelectorAll('input[type="range"]').forEach(paint);
+  document.addEventListener("input", (e) => { if (isRange(e.target)) paint(e.target); });
+  document.addEventListener("change", (e) => { if (isRange(e.target)) paint(e.target); });
+  // Slider di briefing dibuat ulang setiap pindah langkah, jadi warnai juga yang baru muncul
+  const start = () => { paintAll(); new MutationObserver(paintAll).observe(document.body, { childList: true, subtree: true }); };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+})();
