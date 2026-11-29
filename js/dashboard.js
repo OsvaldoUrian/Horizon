@@ -69,7 +69,7 @@
     const left = CASE_IDS.length - solvedCount;
     $("#xp-next").textContent = left
       ? `Pecahkan ${left === CASE_IDS.length ? "kasus pertamamu" : "1 kasus lagi"} untuk naik menjadi ${RANKS[solvedCount + 1]}.`
-      : "Semua kasus terpecahkan. Kasus baru akan segera hadir!";
+      : "Semua kasus terpecahkan. Kasus baru sedang disiapkan tim Cluegg.";
     Cluegg.setEgg(Cluegg.mountEgg($("#avatar-egg")), Math.min(3, solvedCount), solvedCount === CASE_IDS.length);
 
     // Jalur pangkat di Kartu Detektif
@@ -99,11 +99,6 @@
     $("#qs-solved").textContent = `${solvedCount}/3`;
     $("#qs-badges").textContent = `${earned}/${missions.length}`;
     $("#qs-fields").textContent = `${cases.filter((c) => c.opened).length}/3`;
-    const bar = (id, n, max) => { $(id).style.width = (Math.min(n, max) / max) * 100 + "%"; };
-    bar("#qs-clues-bar", clueCount, 9);
-    bar("#qs-solved-bar", solvedCount, 3);
-    bar("#qs-badges-bar", earned, missions.length);
-    bar("#qs-fields-bar", cases.filter((c) => c.opened).length, 3);
 
     // Ikon detektif dari sprite SVG di dashboard.html
     const ic = (id) => `<svg class="ic"><use href="#i-${id}"/></svg>`;
@@ -116,8 +111,8 @@
       return `
       <article class="course" style="--acc:${co.acc}">
         <div class="course-head">
-          <span class="course-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${co.icon}</svg></span>
-          <div><h3>${co.subject}</h3><p>${c.solved ? 1 : 0} dari 1 kasus terpecahkan</p></div>
+          <span class="course-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${co.icon}</svg></span>
+          <div><h3><span class="field-dot" aria-hidden="true"></span>${co.subject}</h3><p>${c.solved ? 1 : 0} dari 1 kasus terpecahkan</p></div>
         </div>
         <div class="course-bar"><i style="width:${c.solved ? 100 : (c.clues / 3) * 75}%"></i></div>
         <a class="lesson is-${c.status}" href="${c.file}">
@@ -125,9 +120,10 @@
           <span class="lesson-body">
             <small>Kasus ${c.no}</small>
             <b>${esc(c.title)}</b>
-            <span class="lesson-status">${statusText[c.status]} · ${c.clues}/3 petunjuk${c.court ? ` · ⚖️ Sidang ${c.court.best}/${c.court.total}` : ""}</span>
+            <span class="lesson-status">${statusText[c.status]} · ${c.clues}/3 petunjuk${c.court ? ` · Sidang ${c.court.best}/${c.court.total}` : ""}</span>
           </span>
           <span class="lesson-go">${btnText[c.status]}</span>
+          ${c.solved ? '<span class="lesson-stamp" aria-hidden="true">Terpecahkan</span>' : ""}
         </a>
         <div class="lesson is-soon" aria-disabled="true">
           <span class="soon-ico" aria-hidden="true">${ic("lock")}</span>
@@ -155,7 +151,7 @@
           <span>${ms.desc}</span>
           <span class="mission-bar"><i style="width:${(Math.min(ms.now, ms.goal) / ms.goal) * 100}%"></i></span>
         </span>
-        <span class="mission-state">${done ? "✓ Lencana didapat" : `${Math.min(ms.now, ms.goal)}/${ms.goal}`}</span>
+        <span class="mission-state">${done ? '<span class="mission-stamp">Didapat</span>' : `${Math.min(ms.now, ms.goal)}/${ms.goal}`}</span>
       </li>`;
     }).join("");
 
@@ -167,7 +163,7 @@
         <span><b>${c.no}</b> ${c.subject}</span>
         <span>${c.clues}/3</span>
         <span>${c.misses}</span>
-        <span class="st-${c.status}">${statusText[c.status]}${c.court ? `<small class="ct-court">⚖️ Sidang ${c.court.best}/${c.court.total}</small>` : ""}</span>
+        <span class="st-${c.status}">${statusText[c.status]}${c.court ? `<small class="ct-court">Sidang ${c.court.best}/${c.court.total}</small>` : ""}</span>
       </div>`).join("");
 
     // Riwayat: dari waktu membuka & memecahkan kasus
@@ -180,7 +176,7 @@
     events.sort((a, b) => (a.t < b.t ? 1 : -1));
     $("#timeline").innerHTML = events.length
       ? events.slice(0, 6).map((e) => `<li class="${e.kind}"><span>${e.txt}</span><time datetime="${e.t}">${fmtDate(e.t, true)}</time></li>`).join("")
-      : '<li class="empty">Belum ada aktivitas. Mulai kasus pertamamu!</li>';
+      : '<li class="empty">Belum ada aktivitas. Mulai dari kasus pertama di bagian Kursus.</li>';
   }
 
   // Tampilkan dulu dari data di browser, lalu perbarui setelah sinkron dengan cloud
@@ -251,10 +247,11 @@
     $("#acc-since").textContent = fmtDate((prof && prof.created_at) || user.created_at);
     render(compute(), name);
     if (res && res.error) {
-      sync.textContent = "⚠ Belum bisa tersinkron dengan cloud. Progres tetap aman di browser ini dan akan dikirim lagi nanti.";
+      sync.textContent = "Belum bisa tersinkron dengan cloud. Progres tetap aman di browser ini dan akan dikirim lagi nanti.";
       sync.classList.add("warn");
     } else {
-      sync.textContent = "✓ Progres tersinkron dengan akunmu.";
+      sync.textContent = "Progres tersinkron dengan akunmu";
+      sync.classList.add("ok");
     }
   });
 })();

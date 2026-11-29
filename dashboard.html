@@ -36,7 +36,6 @@
     <symbol id="i-key" viewBox="0 0 24 24"><circle cx="7.5" cy="16.5" r="4"/><path d="m10.4 13.6 9.1-9.1"/><path d="m16.2 7.8 2.6 2.6M13.6 10.4l1.8 1.8"/></symbol>
     <symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 4v16M7.5 20h9M5 7h14"/><path d="M5 7 2.5 13a2.5 2.5 0 0 0 5 0z"/><path d="m19 7-2.5 6a2.5 2.5 0 0 0 5 0z"/></symbol>
     <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/><path d="M12 15v2"/></symbol>
-    <symbol id="i-footprints" viewBox="0 0 24 24"><path d="M7 3c1.7 0 2.6 1.8 2.6 4.2S8.8 11 7.3 11 4.5 9.6 4.5 7.2 5.3 3 7 3z"/><path d="M5.3 13.4h3.9l-.3 2.1a1.7 1.7 0 0 1-3.3 0z"/><path d="M17 8.5c1.7 0 2.6 1.8 2.6 4.2s-.8 3.8-2.3 3.8-2.8-1.4-2.8-3.8.8-4.2 2.5-4.2z"/><path d="M15.3 18.9h3.9l-.3 2.1a1.7 1.7 0 0 1-3.3 0z"/></symbol>
   </svg>
   <a class="skip-link" href="#konten">Lewati ke konten utama</a>
 
@@ -62,24 +61,30 @@
   <main id="konten" class="container dash">
 
     <!-- ============ RINGKASAN ============ -->
-    <!-- Kartu Detektif: satu-satunya tempat telur, nama, pangkat, dan XP -->
-    <section class="id-card" id="ringkasan">
-      <span class="id-stamp" aria-hidden="true">KARTU DETEKTIF · CLUEGG</span>
-      <svg class="ic id-print" aria-hidden="true"><use href="#i-fingerprint"/></svg>
-      <div class="id-main">
-        <div class="id-egg"><div class="egg dash-avatar" id="avatar-egg"></div><span class="id-lens" aria-hidden="true"><svg class="ic"><use href="#i-magnifier"/></svg></span></div>
-        <div class="id-info">
-          <p class="eyebrow" id="greet">Selamat datang kembali</p>
-          <h1 id="detective-name">Detektif</h1>
-          <div class="id-chips">
-            <span class="chip chip-level" id="level-no">Level 1</span>
-            <span class="chip chip-rank" id="rank-title">Detektif Magang</span>
+    <!-- Kartu Detektif: objek kartu identitas kertas (satu-satunya tempat telur, nama, dan pangkat).
+         Pangkat ditampilkan sebagai cap tinta: cap hanya dipakai untuk hal yang sudah tercapai. -->
+    <section class="overview" id="ringkasan" aria-label="Ringkasan">
+      <article class="id-card">
+        <header class="idc-head">
+          <span id="greet">Kartu detektif</span>
+          <span class="idc-brand">Cluegg</span>
+        </header>
+        <div class="idc-body">
+          <div class="idc-photo"><div class="egg dash-avatar" id="avatar-egg"></div></div>
+          <div class="idc-fields">
+            <p class="idc-label">Nama</p>
+            <h1 id="detective-name">Detektif</h1>
+            <p class="idc-label">Tingkat</p>
+            <p class="idc-value" id="level-no">Level 1</p>
           </div>
         </div>
-      </div>
+        <p class="idc-stamp" id="rank-title">Detektif Magang</p>
+        <svg class="ic idc-print" aria-hidden="true"><use href="#i-fingerprint"/></svg>
+      </article>
 
-      <div class="id-xp">
-        <div class="xp-top"><span>Poin detektif</span><b><span id="xp-now">0</span><small> / <span id="xp-max">390</span> XP</small></b></div>
+      <div class="progress-panel">
+        <p class="pp-label">Poin detektif</p>
+        <p class="pp-figure"><b id="xp-now">0</b> <span>/ <span id="xp-max">390</span> XP</span></p>
         <div class="xp-bar"><i id="xp-bar"></i></div>
         <ol class="rank-track" id="rank-track" aria-label="Jalur pangkat">
           <li>Magang</li><li>Penyelidik</li><li>Inspektur</li><li>Master</li>
@@ -90,10 +95,10 @@
     </section>
 
     <div class="quick-stats">
-      <div class="qs" style="--acc:#ffb703"><span class="qs-ico" aria-hidden="true"><svg class="ic"><use href="#i-magnifier"/></svg></span><div class="qs-txt"><small>Petunjuk ditemukan</small><b id="qs-clues">0/9</b></div><span class="qs-bar"><i id="qs-clues-bar"></i></span></div>
-      <div class="qs" style="--acc:#57cc99"><span class="qs-ico" aria-hidden="true"><svg class="ic"><use href="#i-key"/></svg></span><div class="qs-txt"><small>Kasus terpecahkan</small><b id="qs-solved">0/3</b></div><span class="qs-bar"><i id="qs-solved-bar"></i></span></div>
-      <div class="qs" style="--acc:#4cc9f0"><span class="qs-ico" aria-hidden="true"><svg class="ic"><use href="#i-badge"/></svg></span><div class="qs-txt"><small>Lencana</small><b id="qs-badges">0/7</b></div><span class="qs-bar"><i id="qs-badges-bar"></i></span></div>
-      <div class="qs" style="--acc:#c77dff"><span class="qs-ico" aria-hidden="true"><svg class="ic"><use href="#i-binoculars"/></svg></span><div class="qs-txt"><small>Bidang dicoba</small><b id="qs-fields">0/3</b></div><span class="qs-bar"><i id="qs-fields-bar"></i></span></div>
+      <div class="qs"><small>Petunjuk ditemukan</small><b id="qs-clues">0/9</b></div>
+      <div class="qs"><small>Kasus terpecahkan</small><b id="qs-solved">0/3</b></div>
+      <div class="qs"><small>Lencana</small><b id="qs-badges">0/7</b></div>
+      <div class="qs"><small>Bidang dicoba</small><b id="qs-fields">0/3</b></div>
     </div>
 
     <!-- ============ KURSUS ============ -->
