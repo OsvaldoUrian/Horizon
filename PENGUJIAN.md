@@ -198,6 +198,20 @@ Kontras warna diukur dengan rumus WCAG 2.1 (minimal 4,5 : 1 untuk teks biasa).
 Tidak ada error JavaScript di semua halaman. Bagian Tim hanya memuat foto yang sudah ada,
 sehingga tidak ada lagi error 404 untuk foto anggota yang belum diunggah.
 
+## 9. Website setelah di-hosting
+
+Diuji pada 29 November 2026 di https://cluegg.vercel.app sebagai tamu, memakai browser berbasis Chromium
+dengan bantuan AI (Claude).
+
+| Uji | Hasil |
+|---|---|
+| File halaman, CSS, JavaScript, gambar, dan SQL yang tersaji dibandingkan dengan branch `main` (commit `500b1cd`) | ✅ Sama |
+| Beranda di 1280 px dan 375 px | ✅ Gambar dan font termuat, tidak meluber |
+| Kasus Informatika dari Briefing sampai Sidang | ✅ Selesai, vonis Saksi Ahli |
+| Membuka kasus lain setelah demo dipakai | ✅ Terkunci |
+| Dashboard tanpa login | ✅ Dialihkan ke halaman masuk |
+| Alamat yang tidak ada | ✅ Halaman 404 tampil |
+
 ## Belum diuji
 
 Dicatat jujur agar tim tahu apa yang masih perlu dicek:
@@ -206,4 +220,4 @@ Dicatat jujur agar tim tahu apa yang masih perlu dicek:
 - **Browser lain**: Firefox dan Safari belum dicoba.
 - **Pembaca layar** (NVDA/VoiceOver): belum dicoba langsung.
 - **Uji coba ke siswa** (dampak belajar): belum dilakukan.
-- **Website setelah di-hosting**: belum ada link hosting saat dokumen ini ditulis.
+- **Login di website online** (daftar, masuk, akun demo, sinkronisasi): belum dicatat hasilnya.
