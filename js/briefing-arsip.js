@@ -9,7 +9,6 @@
     outro: "Kamu sekarang tahu bahwa data terurut memungkinkan strategi yang lebih cerdas, bahwa mencari satu per satu bisa sangat lama, dan bahwa membagi dua memangkas kemungkinan dengan cepat. Di TKP, cari berkas di antara 100 laci dengan langkah sesedikit mungkin.",
     evidence: [
       {
-        icon: "🗄️",
         title: "Arsip yang Terurut",
         text:
           "<p>Petunjuk penjaga arsip hanya berbunyi <b>\"lebih besar\"</b> atau <b>\"lebih kecil\"</b>. Petunjuk seperti ini hanya berguna kalau nomor berkas <b>tersusun urut</b>.</p>" +
@@ -31,7 +30,7 @@
           box.innerHTML = `
             ${shelf("Rak A · terurut", A)}
             ${shelf("Rak B · acak", B)}
-            <div class="bw-row"><button type="button" class="bw-btn primary">✏️ Coret yang ≤ 19</button><button type="button" class="bw-btn" data-r>Ulangi</button></div>
+            <div class="bw-row"><button type="button" class="bw-btn primary">Coret yang ≤ 19</button><button type="button" class="bw-btn" data-r>Ulangi</button></div>
             <p class="bw-readout" aria-live="polite">Tekan tombol untuk mencoret berkas yang pasti bukan jawabannya.</p>`;
           const ro = box.querySelector(".bw-readout");
           box.querySelector(".primary").addEventListener("click", () => {
@@ -45,7 +44,6 @@
         }
       },
       {
-        icon: "🚶",
         title: "Cari Satu per Satu",
         text:
           "<p>Cara paling sederhana adalah <b>pencarian linear</b>: buka laci pertama, lalu kedua, lalu ketiga, dan seterusnya sampai berkas ketemu.</p>" +
@@ -66,7 +64,7 @@
           box.innerHTML = `
             <div class="bw-boxes" style="--n:10">${Array.from({ length: N }, (_, i) => `<button type="button" class="bw-box" data-i="${i + 1}" aria-label="Laci ${i + 1}">${i + 1}</button>`).join("")}</div>
             <p class="bw-readout" aria-live="polite"></p>
-            <div class="bw-row"><button type="button" class="bw-btn" data-r>🔄 Sembunyikan ulang</button></div>
+            <div class="bw-row"><button type="button" class="bw-btn" data-r>Sembunyikan ulang</button></div>
             <p class="bw-hint">Buka laci berurutan dari kiri, seperti pencarian linear.</p>`;
           const boxes = [...box.querySelectorAll(".bw-box")], ro = box.querySelector(".bw-readout");
           function reset() {
@@ -80,7 +78,7 @@
             steps++;
             b.disabled = true;
             if (i === secret) {
-              found = true; b.classList.add("hit"); b.textContent = "📁";
+              found = true; b.classList.add("hit"); b.innerHTML = '<svg class="ic" viewBox="0 0 24 24" aria-label="berkas"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>';
               ro.innerHTML = `Ketemu di laci ${i}! Langkah: <b>${steps}</b>. ${i === N ? "Laci terakhir: semua laci harus dibuka." : "Kalau berkasnya di laci terakhir, butuh " + N + " langkah."}`;
             } else {
               b.classList.add("open"); b.textContent = "∅";
@@ -93,7 +91,6 @@
         }
       },
       {
-        icon: "✂️",
         title: "Membagi Dua",
         text:
           "<p>Di arsip yang terurut, setiap petunjuk \"lebih besar/kecil\" bisa <b>membuang setengah</b> laci sekaligus, asalkan kita bertanya tepat di tengah.</p>" +
@@ -114,12 +111,12 @@
           box.innerHTML = `
             <div class="bw-boxes" style="--n:8">${Array.from({ length: N }, (_, i) => `<span class="bw-box" data-i="${i}">${i + 1}</span>`).join("")}</div>
             <p class="bw-readout" aria-live="polite"></p>
-            <div class="bw-row"><button type="button" class="bw-btn primary">✂️ Bagi dua</button><button type="button" class="bw-btn" data-r>Ulangi</button></div>`;
+            <div class="bw-row"><button type="button" class="bw-btn primary">Bagi dua</button><button type="button" class="bw-btn" data-r>Ulangi</button></div>`;
           const boxes = [...box.querySelectorAll(".bw-box")], ro = box.querySelector(".bw-readout"), cut = box.querySelector(".primary");
           function paint() {
             boxes.forEach((b, i) => { b.classList.toggle("out", i < lo || i > hi); b.classList.toggle("keep", i >= lo && i <= hi && hi > lo); });
             const left = hi - lo + 1;
-            ro.innerHTML = `Langkah: <b>${steps}</b> · Sisa laci: <b>${left}</b>${left === 1 ? " · Tinggal satu! 🎯" : ""}`;
+            ro.innerHTML = `Langkah: <b>${steps}</b> · Sisa laci: <b>${left}</b>${left === 1 ? " · Tinggal satu laci" : ""}`;
             cut.disabled = left === 1;
           }
           function reset() { lo = 0; hi = N - 1; steps = 0; paint(); }

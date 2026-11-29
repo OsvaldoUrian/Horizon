@@ -129,6 +129,8 @@ bonus tanpa salah deduksi +20, kesaksian sidang +10 (hanya jika melampaui nilai 
 | Dashboard | ✅ Total & rincian cocok dengan tabel (contoh: Briefing 50 + Petunjuk 40 + Kasus 70 + Sidang 20 = 180/480); rincian 2 kolom di HP tanpa luber |
 
 | Tokoh saksi | ✅ Orang acak (pelajar/mahasiswa) setiap masuk sidang, ukuran sama dengan jaksa |
+| Briefing & Sidang tanpa emoji (unslop) | ✅ Tidak ada emoji yang tampil di briefing, sidang, maupun penanda tahap (diperiksa otomatis di 1366 & 375 px); rail memakai ikon garis & nomor bukti; tokoh sidang berupa siluet kertas SVG (jaksa, hakim, saksi acak); tidak ada glow; tidak meluber, halaman pas satu layar |
+| Beranda tamu (unslop) di 320, 375, 1440 px | ✅ Tanpa emoji & badge; tombol sudut 10 px tanpa glow; label tidak kapital; telur & catatan rumus tidak bergerak terus (telur bergoyang hanya saat disorot); contoh Kartu Detektif tampil; tidak meluber; tombol TKP tidak berubah; tanpa error console |
 
 ### Navigasi tahap (Briefing · TKP · Deduksi · Sidang)
 
@@ -207,6 +209,8 @@ Kontras warna diukur dengan rumus WCAG 2.1 (minimal 4,5 : 1 untuk teks biasa).
 | Semua langkah briefing sudah tercentang saat baru dibuka | Status "sudah pernah selesai" dipakai sekaligus untuk membuka langkah dan mencentangnya | Dipisah: yang pernah selesai boleh membuka semua langkah, tetapi centang hanya muncul untuk bukti yang dijawab atau langkah yang dilewati di kunjungan ini; label rail tidak lagi tertimpa centang |
 | Centang dan jawaban hijau briefing hilang saat kasus dibuka lagi | Progres per bukti hanya disimpan di memori halaman | Disimpan per kasus di browser (`cluegg-briefing-steps-v1`); tetap ada setelah muat ulang dan saat kembali dari TKP, dihapus saat keluar akun |
 | Progress bar kursus di dashboard tidak bergerak selama briefing | Bar hanya menghitung petunjuk TKP, lalu langsung 100% saat terpecahkan | Bar naik per tahap: bukti briefing 10% x 3, petunjuk 15% x 3, terpecahkan 15%, sidang 10%; persen dan tahap saat ini ditampilkan (diuji 0 → 10 → 30 → 60 → 75 → 90 → 100%) |
+| Akun dihapus di perangkat A, perangkat B masih bisa membuka dashboard | Sesi hanya dibaca dari browser (`getSession`) tanpa dicek ke server; token tetap berlaku sampai kedaluwarsa | Sesi dicek ke server (`getUser`) saat halaman dibuka, saat tab aktif lagi, dan tiap 2 menit; bila akun tidak ada, keluar otomatis + data browser dihapus + pesan di halaman masuk. Gangguan jaringan tidak membuat keluar (diuji 5 skenario dengan Supabase tiruan) |
+| Tamu melihat "Demo selesai" padahal masih ada Sidang | Ajakan daftar dipasang di pop-up rahasia (setelah TKP) | Ajakan dipindah ke kartu vonis sidang khusus tamu, dengan tombol "Daftar & simpan hasil"; member tidak melihatnya. Kartu vonis diringkas (titik kemajuan dihapus, ikon disembunyikan di layar ≤ 800 px): muat tanpa gulir di 1366×768, 1536×864, 1920×1080 |
 | Nilai sidang hilang setelah keluar atau di perangkat lain | Nilai sidang hanya disimpan di browser dan dihapus saat keluar | Nilai sidang ikut disimpan ke akun (kolom baru `court_*`, lihat `supabase/migrasi-sidang.sql`) |
 | Perangkat bersama: pengguna berikutnya bisa melewati briefing | Status briefing tidak dihapus saat keluar | Dihapus bersama progres saat keluar |
 | Info "hanya satu kasus" tidak terlihat di HP | Bilah Mode demo terpotong | Teks pendek "Mode demo · 1 kasus gratis" di layar kecil |

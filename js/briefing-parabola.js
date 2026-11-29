@@ -10,7 +10,6 @@
     outro: "Kamu sekarang tahu bahwa sudut tembak membagi kecepatan menjadi gerak maju dan gerak naik, bahwa gravitasi menentukan lama bola melayang, dan bahwa jarak adalah hasil keduanya. Di TKP, uji sudut-sudut berbeda dan temukan sendiri sudut terjauhnya.",
     evidence: [
       {
-        icon: "🧭",
         title: "Gerak Dua Arah",
         text:
           "<p>Begitu ditembakkan, kecepatan bola terbagi menjadi <b>dua bagian</b>: bagian <b>mendatar</b> yang membawa bola maju, dan bagian <b>naik</b> yang membawa bola ke atas.</p>" +
@@ -59,7 +58,6 @@
         }
       },
       {
-        icon: "🌍",
         title: "Tarikan Gravitasi",
         text:
           "<p>Gravitasi terus menarik bola ke bawah. Gerak naiknya makin lambat, berhenti di puncak, lalu bola jatuh kembali.</p>" +
@@ -89,7 +87,7 @@
               <text data-k="tb" x="100" y="40" text-anchor="middle">0,0 s</text>
               <text data-k="tm" x="300" y="40" text-anchor="middle">0,0 s</text>
             </svg>
-            <div class="bw-row"><button type="button" class="bw-btn primary">🤾 Lempar ke atas (10 m/s)</button></div>
+            <div class="bw-row"><button type="button" class="bw-btn primary">Lempar ke atas (10 m/s)</button></div>
             <p class="bw-hint">Waktu diperlambat agar kedua lemparan terlihat.</p>`;
           const ball = { bumi: box.querySelector('[data-k="bumi"]'), bulan: box.querySelector('[data-k="bulan"]') };
           const lbl = { bumi: box.querySelector('[data-k="tb"]'), bulan: box.querySelector('[data-k="tm"]') };
@@ -102,7 +100,7 @@
                 const t = Math.min(s, T[k]);
                 const h = Math.max(0, V * t - 0.5 * G[k] * t * t);
                 ball[k].setAttribute("cy", BASE - 8 - h * SCALE);
-                lbl[k].textContent = num(t) + " s" + (s >= T[k] ? " ✓ mendarat" : "");
+                lbl[k].textContent = num(t) + " s" + (s >= T[k] ? " · mendarat" : "");
               });
               if (s < T.bulan) raf = requestAnimationFrame(frame(t0));
               else btn.disabled = false;
@@ -117,7 +115,6 @@
         }
       },
       {
-        icon: "📏",
         title: "Jarak = Kecepatan Mendatar × Waktu",
         text:
           "<p>Selama melayang, bola terus maju dengan bagian <b>mendatar</b> kecepatannya. Jadi jarak = <b>seberapa cepat bola maju</b> × <b>seberapa lama ia melayang</b>.</p>" +

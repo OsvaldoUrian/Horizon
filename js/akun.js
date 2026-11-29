@@ -95,6 +95,10 @@
           client = window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseKey);
           const { data } = await client.auth.getSession();
           session = data.session;
+          // getSession() hanya membaca sesi di browser. Pastikan ke server bahwa akunnya
+          // masih ada (misalnya belum dihapus dari perangkat lain).
+          if (session && (await sessionGone())) return forceLogout("dihapus");
+          watchSession();
         } catch (e) {
           client = null;
         }
@@ -108,6 +112,50 @@
       resolve();
     });
   });
+
+  /* ---------- Sesi yang sudah tidak sah ----------
+     Token login tetap tersimpan di browser walaupun akunnya sudah dihapus dari
+     perangkat lain. Karena itu sesi dicek ke server saat halaman dibuka, saat tab
+     aktif lagi, dan setiap 2 menit. Gangguan jaringan TIDAK membuat pengguna keluar. */
+  let leaving = false;
+  async function sessionGone() {
+    if (!client || !session) return false;
+    try {
+      const { error } = await client.auth.getUser();
+      if (!error) return false;
+      const msg = error.message || "";
+      if (/failed to fetch|network|load failed|timeout/i.test(msg)) return false;
+      return [401, 403, 404].includes(error.status) || /not found|does not exist|invalid|jwt|session/i.test(msg);
+    } catch (e) {
+      return false; // offline: biarkan tetap masuk
+    }
+  }
+  async function forceLogout(reason) {
+    if (leaving) return;
+    leaving = true;
+    try { await client.auth.signOut({ scope: "local" }); } catch (e) {}
+    const k = sessionKey();
+    if (k) remove(k);
+    clearLocal();
+    member = false;
+    session = null;
+    location.replace("masuk.html?keluar=" + encodeURIComponent(reason));
+  }
+  let lastCheck = 0;
+  async function recheck() {
+    if (!member || leaving || Date.now() - lastCheck < 30000) return;
+    lastCheck = Date.now();
+    if (await sessionGone()) forceLogout("dihapus");
+  }
+  function watchSession() {
+    if (!session) return;
+    lastCheck = Date.now();
+    document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") recheck(); });
+    window.addEventListener("focus", recheck);
+    setInterval(recheck, 120000);
+    // Supabase mengabarkan sesi berakhir (mis. token tidak bisa diperpanjang karena akun dihapus)
+    client.auth.onAuthStateChange((event) => { if (event === "SIGNED_OUT" && member && !leaving) forceLogout("sesi"); });
+  }
 
   const latest = (a, b) => (!a ? b || null : !b ? a : a > b ? a : b);
   const earliest = (a, b) => (!a ? b || null : !b ? a : a < b ? a : b);
@@ -333,6 +381,7 @@
 
   async function signOut() {
     await ready;
+    leaving = true;
     if (client) await client.auth.signOut();
     clearLocal();
     location.href = "index.html";
@@ -343,6 +392,7 @@
     if (!client || !session) return { error: "Belum masuk." };
     const { error } = await client.rpc("delete_my_account");
     if (error) return { error: translate(error) };
+    leaving = true;
     await client.auth.signOut();
     clearLocal();
     return {};
@@ -418,7 +468,7 @@
     sec.className = "trial-lock container";
     sec.innerHTML =
       '<div class="trial-lock-card">' +
-      '<div class="lock-icon" aria-hidden="true">🔒</div>' +
+      '<div class="lock-icon" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>' +
       '<p class="eyebrow">Demo sudah dipakai</p>' +
       "<h1>Berkas ini masih tersegel.</h1>" +
       `<p>Kamu sudah memecahkan <b>Kasus ${CASES[t].no} (${esc(CASES[t].subject)})</b> sebagai tamu. Daftar gratis untuk membuka semua bidang. Hasil demomu ikut tersimpan.</p>` +
@@ -433,15 +483,9 @@
   }
 
   // Setelah tamu memecahkan kasus: ajak mendaftar, dan tombol "Lanjut ke berkas berikutnya" diarahkan ke daftar.
+  // Ajakan "Demo selesai" tidak lagi muncul di pop-up rahasia (kasus masih berlanjut ke Sidang).
+  // Ajakan itu sekarang tampil di kartu vonis sidang untuk tamu (lihat js/sidang.js).
   function showTrialDone() {
-    const solved = document.getElementById("solved");
-    if (solved && !solved.querySelector(".trial-cta")) {
-      const box = document.createElement("div");
-      box.className = "trial-cta";
-      box.innerHTML = "<div><b>🎉 Demo selesai!</b> Daftar gratis supaya hasil ini tersimpan dan dua bidang lainnya terbuka.</div>"
-        + '<a class="btn btn-primary" href="masuk.html#daftar">Daftar &amp; simpan hasil</a>';
-      solved.querySelector(".solved-actions")?.before(box);
-    }
     document.querySelectorAll(".solved-actions a").forEach((a) => {
       if (/kasus-/.test(a.getAttribute("href"))) {
         a.href = "masuk.html#daftar";
@@ -459,7 +503,7 @@
       card.classList.toggle("is-locked", locked);
       const btn = card.querySelector(".btn");
       if (btn && locked) {
-        btn.textContent = "🔒 Daftar untuk membuka";
+        btn.innerHTML = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg> Daftar untuk membuka';
         btn.href = "masuk.html#daftar";
       }
     });

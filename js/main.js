@@ -257,7 +257,7 @@
       card.querySelector(".clue-count b").textContent = st.clues.length;
       if (st.solved) {
         solved++;
-        card.querySelector(".btn").textContent = "Buka Lagi";
+        card.querySelector(".btn").textContent = "Buka lagi";
       }
     });
 
