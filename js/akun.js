@@ -95,6 +95,10 @@
           client = window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseKey);
           const { data } = await client.auth.getSession();
           session = data.session;
+          // getSession() hanya membaca sesi di browser. Pastikan ke server bahwa akunnya
+          // masih ada (misalnya belum dihapus dari perangkat lain).
+          if (session && (await sessionGone())) return forceLogout("dihapus");
+          watchSession();
         } catch (e) {
           client = null;
         }
@@ -108,6 +112,50 @@
       resolve();
     });
   });
+
+  /* ---------- Sesi yang sudah tidak sah ----------
+     Token login tetap tersimpan di browser walaupun akunnya sudah dihapus dari
+     perangkat lain. Karena itu sesi dicek ke server saat halaman dibuka, saat tab
+     aktif lagi, dan setiap 2 menit. Gangguan jaringan TIDAK membuat pengguna keluar. */
+  let leaving = false;
+  async function sessionGone() {
+    if (!client || !session) return false;
+    try {
+      const { error } = await client.auth.getUser();
+      if (!error) return false;
+      const msg = error.message || "";
+      if (/failed to fetch|network|load failed|timeout/i.test(msg)) return false;
+      return [401, 403, 404].includes(error.status) || /not found|does not exist|invalid|jwt|session/i.test(msg);
+    } catch (e) {
+      return false; // offline: biarkan tetap masuk
+    }
+  }
+  async function forceLogout(reason) {
+    if (leaving) return;
+    leaving = true;
+    try { await client.auth.signOut({ scope: "local" }); } catch (e) {}
+    const k = sessionKey();
+    if (k) remove(k);
+    clearLocal();
+    member = false;
+    session = null;
+    location.replace("masuk.html?keluar=" + encodeURIComponent(reason));
+  }
+  let lastCheck = 0;
+  async function recheck() {
+    if (!member || leaving || Date.now() - lastCheck < 30000) return;
+    lastCheck = Date.now();
+    if (await sessionGone()) forceLogout("dihapus");
+  }
+  function watchSession() {
+    if (!session) return;
+    lastCheck = Date.now();
+    document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") recheck(); });
+    window.addEventListener("focus", recheck);
+    setInterval(recheck, 120000);
+    // Supabase mengabarkan sesi berakhir (mis. token tidak bisa diperpanjang karena akun dihapus)
+    client.auth.onAuthStateChange((event) => { if (event === "SIGNED_OUT" && member && !leaving) forceLogout("sesi"); });
+  }
 
   const latest = (a, b) => (!a ? b || null : !b ? a : a > b ? a : b);
   const earliest = (a, b) => (!a ? b || null : !b ? a : a < b ? a : b);
@@ -333,6 +381,7 @@
 
   async function signOut() {
     await ready;
+    leaving = true;
     if (client) await client.auth.signOut();
     clearLocal();
     location.href = "index.html";
@@ -343,6 +392,7 @@
     if (!client || !session) return { error: "Belum masuk." };
     const { error } = await client.rpc("delete_my_account");
     if (error) return { error: translate(error) };
+    leaving = true;
     await client.auth.signOut();
     clearLocal();
     return {};

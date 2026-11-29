@@ -75,6 +75,15 @@
     el.textContent = msg;
     el.className = "form-msg " + (ok ? "ok" : "error");
   }
+  // Dikeluarkan otomatis oleh js/akun.js (akun dihapus di perangkat lain / sesi berakhir)
+  const keluar = new URLSearchParams(location.search).get("keluar");
+  if (keluar) {
+    say($("#form-masuk"), keluar === "dihapus"
+      ? "Akun ini sudah dihapus dari perangkat lain, jadi kamu dikeluarkan otomatis. Daftar lagi atau masuk dengan akun lain."
+      : "Sesi login sudah berakhir. Silakan masuk lagi.", false);
+    history.replaceState(null, "", location.pathname + location.hash);
+  }
+
   function busy(form, on, label) {
     const b = form.querySelector("button[type=submit]");
     b.disabled = on;
