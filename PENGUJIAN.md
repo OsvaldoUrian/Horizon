@@ -158,11 +158,12 @@ Kontras warna diukur dengan rumus WCAG 2.1 (minimal 4,5 : 1 untuk teks biasa).
 | Baris "Memecahkan…" di Aktivitas terakhir tidak terbaca | Nama class `solved` bentrok dengan gaya pop-up rahasia | Class diganti `ev-solved` / `ev-opened` |
 | Tombol "Kembali ke lab" ambigu | Kata "lab" tidak sesuai alur | Diganti "Keliling TKP lagi" |
 | Pertanyaan sidang naik setelah dijawab | Kotak hasil yang tersembunyi tetap dihitung sebagai elemen terakhir, sehingga isi turun ke bawah lalu naik ke tengah saat hasil muncul | Saat tanya-jawab isi rata atas; posisi pertanyaan sama sebelum & sesudah menjawab (diukur di 375, 1280, 1820 px) |
+| Beranda bisa digeser ke samping 16 px di layar 320 px | Cap "TERPECAHKAN" yang masih tersembunyi diperbesar 1,8x dan melewati tepi layar | Bagian kasus memotong luapan horizontal (`overflow-x: clip`); lebar halaman kembali 320 px |
 
 ## 8. Console
 
-Tidak ada error JavaScript di semua halaman. Satu-satunya error yang tersisa adalah 404 untuk foto tim
-(`img/anggota-1.jpg` dst.) yang memang belum diunggah.
+Tidak ada error JavaScript di semua halaman. Bagian Tim hanya memuat foto yang sudah ada,
+sehingga tidak ada lagi error 404 untuk foto anggota yang belum diunggah.
 
 ## Belum diuji
 
