@@ -8,6 +8,7 @@ Dibuat untuk lomba **Horizon 2026 · Web Development**, tema **CRACK THE EGG**.
 
 | | |
 |---|---|
+| **Nama kelompok** | VibeCoders |
 | **Website** | https://cluegg.vercel.app |
 | **Akun demo juri** | Email: `admindemo@gmail.com` · Kata sandi: `akundemo` |
 | **Laporan pengujian** | [PENGUJIAN.md](PENGUJIAN.md) |
@@ -143,6 +144,8 @@ Tim meninjau hasilnya dan bertanggung jawab atas isi akhir.
 | Ferdinand Verlandy | Evaluasi belajar: pertanyaan cek pemahaman di Briefing dan tes akhir (Sidang) |
 
 ## Tim
+
+**Nama kelompok: VibeCoders**
 
 | Nama | NIM | Universitas |
 |---|---|---|
