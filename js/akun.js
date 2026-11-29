@@ -16,6 +16,8 @@
   const PROGRESS_KEY = "cluegg-progress-v1";
   const META_KEY = "cluegg-meta-v1";
   const QUIZ_KEY = "cluegg-quiz-v1";
+  const BRIEF_DONE_KEY = "cluegg-briefing-v2";        // { kasus: true } briefing selesai
+  const BRIEF_STEPS_KEY = "cluegg-briefing-steps-v1"; // { kasus: { answered, passed, step } }
   const CASES = {
     parabola: { no: "#01", file: "kasus-parabola.html", subject: "Fisika", title: "Misteri Tembakan Terjauh" },
     gelombang: { no: "#02", file: "kasus-gelombang.html", subject: "Matematika", title: "Sinyal Gelombang Misterius" },
@@ -163,6 +165,38 @@
     return { error };
   }
 
+  /* ---------- Progres briefing (kolom briefing_*) ----------
+     Dikirim terpisah dari progres kasus: upsert hanya mengubah kolom yang dikirim,
+     jadi petunjuk/sidang di cloud tidak tertimpa. Kolomnya baru ada setelah
+     supabase/migrasi-briefing.sql dijalankan; sebelum itu sinkron briefing dilewati. */
+  let briefOk = true;
+  const isMissingBriefCol = (err) => !!err && /briefing_/.test(err.message || "") && /column|schema cache/i.test(err.message || "");
+  const intList = (a) => (Array.isArray(a) ? a.filter(Number.isInteger) : []);
+  function briefRow(id) {
+    const st = read(BRIEF_STEPS_KEY)[id], done = !!read(BRIEF_DONE_KEY)[id];
+    if (!st && !done) return null;
+    return {
+      user_id: session.user.id, case_id: id,
+      briefing_answered: intList(st && st.answered).sort((a, b) => a - b),
+      briefing_passed: intList(st && st.passed).sort((a, b) => a - b),
+      briefing_step: Math.max(0, (st && st.step) || 0),
+      briefing_done: done
+    };
+  }
+  async function pushBriefing(ids) {
+    if (!client || !session || !briefOk) return { error: null };
+    const rows = ids.map(briefRow).filter(Boolean);
+    if (!rows.length) return { error: null };
+    const { error } = await client.from("progress").upsert(rows);
+    if (isMissingBriefCol(error)) {
+      briefOk = false;
+      console.warn("Cluegg: kolom briefing belum ada di database (jalankan supabase/migrasi-briefing.sql). Progres briefing hanya tersimpan di browser ini.");
+      return { error: null };
+    }
+    if (error) console.warn("Cluegg: progres briefing belum tersinkron", error.message);
+    return { error };
+  }
+
   // Gabungkan progres di cloud dengan progres di browser (tidak ada yang hilang):
   // petunjuk digabung, "terpecahkan" diambil yang true, jumlah salah diambil yang terbesar.
   async function pull() {
@@ -170,7 +204,16 @@
     const { data, error } = await client.from("progress").select("*");
     if (error) return { error };
     const p = read(PROGRESS_KEY), m = read(META_KEY), quiz = read(QUIZ_KEY);
+    const bSteps = read(BRIEF_STEPS_KEY), bDone = read(BRIEF_DONE_KEY);
     (data || []).forEach((r) => {
+      // Briefing: bukti terjawab & langkah terlewati digabung, langkah terjauh diambil yang terbesar
+      if (r.briefing_answered !== undefined) {
+        const lb = bSteps[r.case_id] || {};
+        const union = (a, b) => Array.from(new Set([...intList(a), ...intList(b)])).sort((x, y) => x - y);
+        const merged = { answered: union(lb.answered, r.briefing_answered), passed: union(lb.passed, r.briefing_passed), step: Math.max(lb.step || 0, r.briefing_step || 0) };
+        if (merged.answered.length || merged.passed.length || merged.step) bSteps[r.case_id] = merged;
+        if (r.briefing_done) bDone[r.case_id] = true;
+      }
       // Hasil sidang: nilai terbaik & jumlah percobaan diambil yang terbesar, nilai terakhir dari yang terbaru
       if (r.court_total) {
         const lq = quiz[r.case_id] || {};
@@ -199,13 +242,51 @@
     write(PROGRESS_KEY, p);
     write(META_KEY, m);
     write(QUIZ_KEY, quiz);
-    return push([...new Set([...Object.keys(p), ...Object.keys(quiz)])].filter((id) => CASES[id]));
+    write(BRIEF_STEPS_KEY, bSteps);
+    write(BRIEF_DONE_KEY, bDone);
+    const res = await push([...new Set([...Object.keys(p), ...Object.keys(quiz)])].filter((id) => CASES[id]));
+    await pushBriefing([...new Set([...Object.keys(bSteps), ...Object.keys(bDone)])].filter((id) => CASES[id]));
+    return res;
   }
 
   const timers = {};
+  /* ---------- Sinkron awal di halaman kasus ----------
+     Saat member membuka kasus (misalnya di HP lain), progres akun ditarik dulu.
+     Pengiriman menunggu tarikan ini selesai, supaya data lama di browser tidak
+     menimpa progres di akun. Jika ada progres baru untuk kasus ini, halaman dimuat
+     ulang sekali agar simulasi & briefing langsung menampilkan progres terbaru. */
+  const caseSnapshot = (id) => {
+    const p = read(PROGRESS_KEY)[id] || {}, b = read(BRIEF_STEPS_KEY)[id] || {};
+    return JSON.stringify([
+      intList(p.clues).sort(), !!p.solved, p.misses || 0,
+      intList(b.answered).sort(), intList(b.passed).sort(), b.step || 0, !!read(BRIEF_DONE_KEY)[id]
+    ]);
+  };
+  let synced = Promise.resolve();
+  if (page === "case" && member) {
+    synced = ready.then(async () => {
+      if (!session) return;
+      const before = caseSnapshot(currentCase);
+      const res = await pull();
+      if (res && res.error) return;
+      const flag = "cluegg-sync-reload-" + currentCase;
+      let recent = false;
+      try { recent = Date.now() - (+sessionStorage.getItem(flag) || 0) < 15000; } catch (e) {}
+      if (caseSnapshot(currentCase) !== before && !recent) {
+        try { sessionStorage.setItem(flag, String(Date.now())); } catch (e) {}
+        location.reload();
+      }
+    }).catch(() => {});
+  }
+
   function schedulePush(id) {
     clearTimeout(timers[id]);
-    timers[id] = setTimeout(() => push([id]), 600);
+    timers[id] = setTimeout(async () => { await synced; push([id]); }, 600);
+  }
+  const briefTimers = {};
+  function scheduleBriefingPush(id) {
+    clearTimeout(briefTimers[id]);
+    briefTimers[id] = setTimeout(async () => { await synced; pushBriefing([id]); }, 600);
   }
 
   /* ---------- Pesan error dalam bahasa Indonesia ---------- */
@@ -248,7 +329,7 @@
   // Saat keluar, progres di browser dibersihkan (sudah aman di cloud),
   // supaya pengguna berikutnya di perangkat yang sama mulai sebagai tamu baru.
   // Status briefing juga dihapus agar pengguna berikutnya tidak bisa melewati briefing.
-  function clearLocal() { [PROGRESS_KEY, META_KEY, QUIZ_KEY, "cluegg-briefing-v1", "cluegg-briefing-v2"].forEach(remove); }
+  function clearLocal() { [PROGRESS_KEY, META_KEY, QUIZ_KEY, "cluegg-briefing-v1", "cluegg-briefing-v2", "cluegg-briefing-steps-v1"].forEach(remove); }
 
   async function signOut() {
     await ready;
@@ -287,6 +368,11 @@
   });
 
   /* ---------- Hasil sidang baru dari sidang.js ---------- */
+  /* ---------- Progres briefing baru dari briefing.js ---------- */
+  document.addEventListener("cluegg:briefing", (e) => {
+    const { id } = e.detail || {};
+    if (CASES[id] && member && session) scheduleBriefingPush(id);
+  });
   document.addEventListener("cluegg:quiz", (e) => {
     const { id } = e.detail || {};
     if (CASES[id] && member && session) schedulePush(id);

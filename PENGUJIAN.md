@@ -145,6 +145,10 @@ Penanda tahap di bilah atas sekarang sekaligus tombol untuk berpindah tahap, seh
 | Sinkronisasi hasil Sidang (uji dengan Supabase tiruan di Node) | ✅ Nilai terbaik & jumlah percobaan diambil yang terbesar, nilai terakhir dari yang terbaru; hasil sidang langsung dikirim setelah vonis |
 | Kolom sidang belum dibuat di database | ✅ Progres biasa tetap terkirim tanpa nilai sidang (tidak ikut gagal), muncul peringatan di console |
 | Keluar akun | ✅ Progres, nilai sidang, dan status briefing di browser terhapus semua |
+| Progres briefing di dua perangkat (simulasi laptop + HP, Supabase tiruan) | ✅ Bukti yang dijawab di laptop muncul di HP; HP melanjutkan ke bukti 2, laptop ikut maju saat dibuka lagi; petunjuk di akun tidak tertimpa |
+| Halaman kasus dibuka langsung di perangkat baru | ✅ Progres akun ditarik dulu; pengiriman menunggu tarikan selesai; halaman dimuat ulang sekali bila ada progres baru (maksimal sekali per 15 detik) |
+| Kolom briefing belum dibuat di database | ✅ Tidak error; progres briefing hanya di browser, progres kasus tetap terkirim |
+| Melanjutkan briefing | ✅ Dibuka di langkah terjauh yang pernah dibuka (dijepit ke langkah yang boleh dibuka); briefing yang sudah selesai dibuka dari laporan misteri dengan tombol "Lewati ke TKP" |
 
 ## 6. Aksesibilitas
 
@@ -188,6 +192,7 @@ Kontras warna diukur dengan rumus WCAG 2.1 (minimal 4,5 : 1 untuk teks biasa).
 | Pertanyaan sidang naik setelah dijawab | Kotak hasil yang tersembunyi tetap dihitung sebagai elemen terakhir, sehingga isi turun ke bawah lalu naik ke tengah saat hasil muncul | Saat tanya-jawab isi rata atas; posisi pertanyaan sama sebelum & sesudah menjawab (diukur di 375, 1280, 1820 px) |
 | Memilih kasus langsung membuka TKP tanpa briefing | Briefing dianggap selesai bila kasus pernah terpecahkan, dan kasus yang briefing-nya selesai dibuka di TKP | Briefing selesai hanya jika benar-benar dibaca; kasus selalu dibuka dari briefing; Sidang juga terkunci sampai briefing selesai |
 | Semua langkah briefing sudah tercentang saat baru dibuka | Status "sudah pernah selesai" dipakai sekaligus untuk membuka langkah dan mencentangnya | Dipisah: yang pernah selesai boleh membuka semua langkah, tetapi centang hanya muncul untuk bukti yang dijawab atau langkah yang dilewati di kunjungan ini; label rail tidak lagi tertimpa centang |
+| Centang dan jawaban hijau briefing hilang saat kasus dibuka lagi | Progres per bukti hanya disimpan di memori halaman | Disimpan per kasus di browser (`cluegg-briefing-steps-v1`); tetap ada setelah muat ulang dan saat kembali dari TKP, dihapus saat keluar akun |
 | Nilai sidang hilang setelah keluar atau di perangkat lain | Nilai sidang hanya disimpan di browser dan dihapus saat keluar | Nilai sidang ikut disimpan ke akun (kolom baru `court_*`, lihat `supabase/migrasi-sidang.sql`) |
 | Perangkat bersama: pengguna berikutnya bisa melewati briefing | Status briefing tidak dihapus saat keluar | Dihapus bersama progres saat keluar |
 | Info "hanya satu kasus" tidak terlihat di HP | Bilah Mode demo terpotong | Teks pendek "Mode demo · 1 kasus gratis" di layar kecil |

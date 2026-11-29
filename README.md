@@ -91,7 +91,7 @@ Tanpa Supabase, kosongkan `supabaseUrl` dan `supabaseKey` di `js/config.js`. Web
 ### Menyiapkan Supabase
 
 1. Buat proyek di [supabase.com](https://supabase.com).
-2. Jalankan `supabase/schema.sql` di **SQL Editor**. Untuk database yang dibuat sebelum fitur Sidang, jalankan juga `supabase/migrasi-sidang.sql`.
+2. Jalankan `supabase/schema.sql` di **SQL Editor**. Untuk database yang dibuat sebelum fitur Sidang, jalankan juga `supabase/migrasi-sidang.sql` dan `supabase/migrasi-briefing.sql`.
 3. Isi **Project URL** dan **publishable/anon key** di `js/config.js`. Key ini aman untuk publik karena dilindungi RLS. **Jangan pernah** memasukkan `service_role`/secret key.
 4. Untuk lomba, matikan verifikasi email (Authentication → Providers → Email → *Confirm email*) agar juri bisa langsung masuk.
 
