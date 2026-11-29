@@ -9,16 +9,38 @@ Dibuat untuk lomba **Horizon 2026 · Web Development**, tema **CRACK THE EGG**.
 | | |
 |---|---|
 | **Website** | https://cluegg.vercel.app |
-| **Akun demo juri** | *(isi email & kata sandi akun demo di sini)* |
+| **Akun demo juri** | Email: `admindemo@gmail.com` · Kata sandi: `akundemo` |
 | **Laporan pengujian** | [PENGUJIAN.md](PENGUJIAN.md) |
 
 ---
 
-## Masalah yang diangkat
+## Latar belakang
 
 Hasil PISA 2022 menunjukkan sebagian besar siswa Indonesia usia 15 tahun belum mencapai kemampuan minimum di matematika dan sains. Konsep abstrak sulit dipahami kalau hanya dibaca. Cluegg membuat siswa **melihat dan mencoba** konsep itu sendiri, sejalan dengan **SDG 4: Pendidikan Berkualitas**. Angka dan sumbernya ada di bagian *Dampak* pada beranda.
 
-## Isi website
+## Tujuan
+
+1. Membantu pelajar memahami konsep abstrak lewat visualisasi dan simulasi yang bisa dicoba sendiri.
+2. Mengajak pemain menemukan konsep lewat petunjuk, bukan langsung menerima rumus.
+3. Memberi umpan balik: pertanyaan cek pemahaman, petunjuk bertahap saat jawaban salah, dan tes akhir di setiap kasus.
+4. Mendukung SDG 4 dengan media belajar gratis yang bisa dibuka dari browser, di HP maupun laptop.
+
+## Cara penggunaan
+
+1. Buka https://cluegg.vercel.app.
+2. Pilih cara bermain:
+   - **Coba demo** tanpa akun: pecahkan satu dari tiga kasus.
+   - **Masuk** dengan akun demo juri di atas, atau **Daftar gratis**, untuk membuka semua kasus dan dashboard.
+3. Pilih kasus Fisika, Matematika, atau Informatika.
+4. Di **Briefing**, kumpulkan 3 barang bukti dengan menjawab pertanyaannya.
+5. Di **TKP**, mainkan simulasi sampai 3 petunjuk terbuka.
+6. Di **Deduksi**, ajukan jawaban akhir. Kalau salah, ikuti petunjuk tambahan yang muncul.
+7. Di **Sidang**, jawab 3 pertanyaan untuk mendapat vonis.
+8. Pantau level, misi, dan riwayat di **dashboard** (khusus pengguna yang masuk).
+
+Akun demo dipakai bersama. Mohon jangan menghapus akun tersebut.
+
+## Fitur website
 
 ### Tiga kasus, tiga bidang
 
@@ -99,8 +121,26 @@ Ringkasan pengujian ada di [PENGUJIAN.md](PENGUJIAN.md). Isinya mencakup tampila
 
 ## Penggunaan AI
 
-*(Tim: tinjau dan sesuaikan kalimat ini sebelum dikumpulkan.)*
-Sebagian kode, teks, dan pengujian dikembangkan dengan bantuan asisten AI (Claude Code dari Anthropic). Ide, arah desain, keputusan isi materi, dan seluruh hasil akhir ditinjau serta diuji oleh tim.
+| Alat | Dipakai untuk |
+|---|---|
+| Claude Code (Anthropic) | Membantu menulis kode, teks, pengujian, dan dokumentasi |
+| ChatGPT dan Gemini | Mengedit foto anggota tim |
+
+Tim meninjau hasilnya dan bertanggung jawab atas isi akhir.
+
+## Proses pengerjaan
+
+- Versi awal website dibuat pada 27 November 2026, sebelum repositori disiapkan. Karena itu urutannya: *initial commit* kosong, lalu satu commit berisi versi awal.
+- Pengembangan berikutnya dilakukan pada 27–29 November 2026 dan tercatat di riwayat commit.
+- Ferdinand mengerjakan bagiannya di laptop Nevan, sehingga commit untuk bagian tersebut tercatat atas nama Nevan.
+
+## Pembagian kerja
+
+| Anggota | Bagian |
+|---|---|
+| Osvaldo Urian | Penyiapan repositori, perbaikan bug awal, menu navigasi HP, petunjuk adaptif, hosting, dan README |
+| Nevan Anderton Lie | Bagian SDG 4, data tim, indikator A, B, C, akun dan dashboard, tata letak permainan, aksesibilitas |
+| Ferdinand Verlandy | Evaluasi belajar: pertanyaan cek pemahaman di Briefing dan tes akhir (Sidang) |
 
 ## Tim
 
