@@ -115,6 +115,19 @@ dan simulasi binary search pada semua nomor: tebakan terburuk 100 laci = 7, 500 
 | Dashboard | ✅ XP 390/390 (termasuk 90 XP sidang), lencana 7/7 dengan misi "Saksi Ahli", skor sidang di kursus & tabel, riwayat "Bersaksi di sidang" |
 | Tata letak sidang di 1893×935 | ✅ Panel "Berkas Persidangan" di kanan (status tiap pertanyaan + bukti kunci dari rahasia kasus), tokoh yang sedang bicara menyala, isi tidak meluber; di bawah 1100 px panel disembunyikan |
 
+### XP dan pop-up XP
+
+Tabel XP (satu sumber di `js/main.js`, dipakai juga oleh dashboard): bukti briefing +10, petunjuk +10, kasus terpecahkan +50,
+bonus tanpa salah deduksi +20, kesaksian sidang +10 (hanya jika melampaui nilai terbaik). Maksimal 480 XP (3 kasus × 160).
+
+| Uji | Hasil |
+|---|---|
+| Briefing: jawaban salah lalu benar | ✅ Tidak ada XP saat salah; "+10 XP · Barang bukti #1 terkumpul" saat benar; tidak diberikan dua kali |
+| TKP Fisika: tembakan pertama, sudut 30° & 60°, planet lain | ✅ Tiga pop-up "+10 XP · Petunjuk ditemukan: …" |
+| Deduksi benar tanpa salah | ✅ "+50 XP · Kasus terpecahkan" lalu "+20 XP · Bonus deduksi sempurna" |
+| Sidang dengan rekor lama 1/3 | ✅ Jawaban benar pertama (menyamai rekor) tanpa XP, jawaban benar kedua "+10 XP · Kesaksian diterima di sidang" |
+| Dashboard | ✅ Total & rincian cocok dengan tabel (contoh: Briefing 50 + Petunjuk 40 + Kasus 70 + Sidang 20 = 180/480); rincian 2 kolom di HP tanpa luber |
+
 | Tokoh saksi | ✅ Orang acak (pelajar/mahasiswa) setiap masuk sidang, ukuran sama dengan jaksa |
 
 ### Navigasi tahap (Briefing · TKP · Deduksi · Sidang)

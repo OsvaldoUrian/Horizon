@@ -1,8 +1,9 @@
 /* =========================================================
    CLUEGG — dashboard detektif
    Semua angka dihitung dari progres pengguna (tidak ada data contoh):
-   - XP: 10 per petunjuk, 50 per kasus terpecahkan, +20 jika tanpa salah deduksi,
-     +10 per kesaksian yang diterima di sidang (nilai terbaik)
+   - XP (tabel di js/main.js, Cluegg.XP): 10 per bukti briefing, 10 per petunjuk,
+     50 per kasus terpecahkan, +20 jika tanpa salah deduksi, 10 per kesaksian
+     yang diterima di sidang (nilai terbaik)
    - Pangkat: sama dengan main.js, naik setiap satu kasus terpecahkan
    ========================================================= */
 (function () {
@@ -10,9 +11,8 @@
   const RANKS = Cluegg.RANKS;
   const $ = (s) => document.querySelector(s);
   const CASE_IDS = Object.keys(A.CASES);
-  // sidang: 10 XP per kesaksian yang diterima (nilai terbaik, maks 3 per kasus)
-  const XP = { clue: 10, solve: 50, perfect: 20, court: 10 };
-  const XP_MAX = CASE_IDS.length * (3 * XP.clue + XP.solve + XP.perfect + 3 * XP.court);
+  const XP = Cluegg.XP; // { evidence, clue, solve, perfect, court }
+  const XP_MAX = CASE_IDS.length * (3 * XP.evidence + 3 * XP.clue + XP.solve + XP.perfect + 3 * XP.court);
 
   const COURSES = [
     // acc = warna aksen bidang (ikon, bar progres, garis atas kartu)
@@ -54,7 +54,14 @@
     });
     const solvedCount = cases.filter((c) => c.solved).length;
     const clueCount = cases.reduce((s, c) => s + c.clues, 0);
-    const xp = cases.reduce((s, c) => s + c.clues * XP.clue + (c.solved ? XP.solve + (c.misses === 0 ? XP.perfect : 0) : 0) + (c.court ? c.court.best * XP.court : 0), 0);
+    // Asal XP per jenis kegiatan (ditampilkan sebagai rincian di Kartu Detektif)
+    const xpParts = {
+      briefing: cases.reduce((s, c) => s + c.evidence * XP.evidence, 0),
+      clues: clueCount * XP.clue,
+      cases: cases.reduce((s, c) => s + (c.solved ? XP.solve + (c.misses === 0 ? XP.perfect : 0) : 0), 0),
+      court: cases.reduce((s, c) => s + (c.court ? c.court.best * XP.court : 0), 0)
+    };
+    const xp = xpParts.briefing + xpParts.clues + xpParts.cases + xpParts.court;
     const missions = [
       { title: "Mata Elang", desc: "Temukan petunjuk pertamamu.", now: Math.min(1, clueCount), goal: 1, icon: "magnifier" },
       { title: "Cangkang Pertama", desc: "Pecahkan satu kasus.", now: Math.min(1, solvedCount), goal: 1, icon: "key" },
@@ -64,11 +71,11 @@
       { title: "Master Detektif", desc: "Pecahkan semua kasus.", now: solvedCount, goal: 3, icon: "badge" },
       { title: "Saksi Ahli", desc: "Raih nilai sempurna 3/3 di sidang salah satu kasus.", now: cases.some((c) => c.court && c.court.best === c.court.total) ? 1 : 0, goal: 1, icon: "scale" }
     ];
-    return { cases, solvedCount, clueCount, xp, missions };
+    return { cases, solvedCount, clueCount, xp, xpParts, missions };
   }
 
   function render(data, name) {
-    const { cases, solvedCount, clueCount, xp, missions } = data;
+    const { cases, solvedCount, clueCount, xp, xpParts, missions } = data;
 
     // Ringkasan
     if (name) $("#detective-name").textContent = name;
@@ -77,6 +84,13 @@
     $("#xp-now").textContent = xp;
     $("#xp-max").textContent = XP_MAX;
     $("#xp-bar").style.width = (xp / XP_MAX) * 100 + "%";
+    const per = CASE_IDS.length;
+    $("#xp-split").innerHTML = [
+      ["Briefing", xpParts.briefing, per * 3 * XP.evidence],
+      ["Petunjuk", xpParts.clues, per * 3 * XP.clue],
+      ["Kasus", xpParts.cases, per * (XP.solve + XP.perfect)],
+      ["Sidang", xpParts.court, per * 3 * XP.court]
+    ].map(([k, v, max]) => `<div><dt>${k}</dt><dd><b>${v}</b><small>/${max}</small></dd></div>`).join("");
     const left = CASE_IDS.length - solvedCount;
     $("#xp-next").textContent = left
       ? `Pecahkan ${left === CASE_IDS.length ? "kasus pertamamu" : "1 kasus lagi"} untuk naik menjadi ${RANKS[solvedCount + 1]}.`

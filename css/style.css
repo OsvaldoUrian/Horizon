@@ -431,6 +431,31 @@ input[type="range"]:disabled { cursor: not-allowed; opacity: .5; }
 }
 .toast.show { translate: -50% 0; }
 
+/* Pop-up XP: kanan atas di bawah header, bertumpuk maksimal 3 */
+.xp-stack {
+  position: fixed; top: 84px; right: 16px; z-index: 110; display: grid; justify-items: end; gap: 8px;
+  pointer-events: none; max-width: calc(100% - 32px);
+}
+.xp-pop {
+  display: flex; align-items: center; gap: 12px; padding: 8px 16px 8px 8px; border-radius: 12px;
+  background: #1c1a18; color: var(--text); border: 1px solid rgba(255, 183, 3, .35);
+  box-shadow: 0 12px 32px -12px rgba(0, 0, 0, .8); font-size: 14px; line-height: 20px;
+  opacity: 0; translate: 16px 0; transition: opacity .25s cubic-bezier(.22, 1, .36, 1), translate .35s cubic-bezier(.22, 1, .36, 1);
+}
+.xp-pop.show { opacity: 1; translate: 0 0; }
+.xp-pop b {
+  flex-shrink: 0; padding: 4px 10px; border-radius: 8px; background: var(--yolk); color: #15120e;
+  font-weight: 600; font-variant-numeric: tabular-nums;
+}
+.xp-pop span { min-width: 0; }
+body.game .xp-stack { top: 72px; }
+@media (max-width: 600px) {
+  .xp-stack { right: 12px; left: 12px; justify-items: stretch; }
+  body.game .xp-stack { top: 60px; }
+  .xp-pop { font-size: 13px; }
+}
+@media (prefers-reduced-motion: reduce) { .xp-pop { transition: opacity .2s; translate: 0 0; } }
+
 /* ---------- Responsive ---------- */
 @media (max-width: 980px) {
   .hero-grid { grid-template-columns: 1fr; text-align: left; }

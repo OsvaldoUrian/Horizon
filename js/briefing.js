@@ -184,7 +184,8 @@
           take.hidden = false;
           nextBtn.disabled = false;
           renderRail();
-          if (window.Cluegg) Cluegg.toast(`🔍 Barang bukti #${k + 1} terkumpul!`);
+          // XP hanya untuk bukti yang baru pertama kali dijawab (briefing lama yang sudah selesai tidak dihitung ulang)
+          if (window.Cluegg && !alreadyDone) Cluegg.xp(Cluegg.XP.evidence, `Barang bukti #${k + 1} terkumpul`);
         } else {
           b.classList.remove("wrong");
           void b.offsetWidth;

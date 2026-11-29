@@ -62,6 +62,9 @@
   const fileList = root.querySelector(".cf-list");
 
   let idx = 0, results = [], order = [], phase = "intro";
+  // XP sidang dihitung dari nilai terbaik: kesaksian benar hanya memberi XP jika melampaui rekor sebelumnya
+  let prevBest = 0;
+  const startAttempt = () => { idx = 0; results = []; prevBest = (read(KEY)[data.id] || {}).best || 0; ask(); };
 
   // Siapa yang sedang bicara di adegan (jaksa saat bertanya, hakim saat memutus)
   function speaker(who) {
@@ -99,7 +102,7 @@
     );
     const go = el("button", "btn btn-primary court-go", "⚖️ Mulai bersaksi");
     go.type = "button";
-    go.addEventListener("click", () => { idx = 0; results = []; ask(); });
+    go.addEventListener("click", startAttempt);
     const row = el("div", "court-actions");
     row.append(go);
     body.append(row);
@@ -138,6 +141,7 @@
     if (results[idx] !== undefined) return;
     const ok = !!choice.ok;
     results[idx] = ok;
+    if (ok && window.Cluegg && results.filter(Boolean).length > prevBest) Cluegg.xp(Cluegg.XP.court, "Kesaksian diterima di sidang");
     phase = "answered";
     speaker(ok ? "hakim" : "jaksa");
     grid.querySelectorAll(".court-choice").forEach((b, i) => {
@@ -190,7 +194,7 @@
     const acts = el("div", "court-actions");
     const again = el("button", "btn btn-ghost", "🔁 Ulangi sidang");
     again.type = "button";
-    again.addEventListener("click", () => { idx = 0; results = []; ask(); });
+    again.addEventListener("click", startAttempt);
     const done = el("a", "btn btn-primary", "Kembali ke papan kasus →");
     done.href = "index.html#kasus";
     // Untuk member, tautan papan kasus diarahkan ke dashboard (sama seperti akun.js)
