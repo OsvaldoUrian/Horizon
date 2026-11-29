@@ -266,7 +266,7 @@ body.game .solved.show.dismissed { display: none; }
   #panel-kontrol .meter { flex: 1 1 100%; }
 
   body.game .nav { height: 54px; }
-  body.game .guest-bar .container { flex-wrap: nowrap; padding: 6px 0; }
+  body.game .guest-bar .container { flex-wrap: nowrap; padding-block: 6px; } /* padding samping dari tata-letak.css */
   body.game .guest-bar span { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: .78rem; }
   /* Layar permainan sempit: pakai teks pendek agar info "1 kasus" tidak terpotong */
   body.game .guest-bar .gb-long { display: none; }
