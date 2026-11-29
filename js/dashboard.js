@@ -32,14 +32,25 @@
 
   function compute() {
     const p = A.readProgress(), m = A.readMeta(), quiz = A.readQuiz();
+    const brief = A.readBriefing ? A.readBriefing() : { steps: {}, done: {} };
     const cases = CASE_IDS.map((id) => {
       const st = p[id] || {}, meta = m[id] || {};
       const clues = (st.clues || []).length;
       const solved = !!st.solved, misses = st.misses || 0;
-      const opened = !!meta.opened_at || clues > 0 || solved;
-      const status = solved ? "solved" : clues > 0 || opened ? "active" : "new";
       const court = (quiz[id] && quiz[id].total) ? quiz[id] : null; // hasil sidang (js/sidang.js)
-      return { id, ...A.CASES[id], clues, solved, misses, opened, status, meta, court };
+      // Bukti briefing yang sudah dijawab (briefing selesai = ketiganya)
+      const briefDone = !!brief.done[id];
+      const evidence = briefDone ? 3 : Math.min(3, ((brief.steps[id] || {}).answered || []).length);
+      const opened = !!meta.opened_at || clues > 0 || solved || evidence > 0;
+      const status = solved ? "solved" : opened ? "active" : "new";
+      // Progres per tahap: briefing 3 x 10%, petunjuk 3 x 15%, terpecahkan 15%, sidang 10%
+      const pct = Math.min(100, evidence * 10 + clues * 15 + (solved ? 15 : 0) + (court ? 10 : 0));
+      const stage = solved ? (court ? `Sidang ${court.best}/${court.total}` : "Siap ke Sidang")
+        : clues >= 3 ? "Deduksi akhir"
+        : clues > 0 || briefDone ? `TKP · ${clues}/3 petunjuk`
+        : opened ? `Briefing · ${evidence}/3 bukti`
+        : "Mulai dari briefing";
+      return { id, ...A.CASES[id], clues, solved, misses, opened, status, meta, court, evidence, pct, stage };
     });
     const solvedCount = cases.filter((c) => c.solved).length;
     const clueCount = cases.reduce((s, c) => s + c.clues, 0);
@@ -115,14 +126,15 @@
         <div class="course-head">
           <span class="course-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${co.icon}</svg></span>
           <div><h3><span class="field-dot" aria-hidden="true"></span>${co.subject}</h3><p>${c.solved ? 1 : 0} dari 1 kasus terpecahkan</p></div>
+          <span class="course-pct">${c.pct}%</span>
         </div>
-        <div class="course-bar"><i style="width:${c.solved ? 100 : (c.clues / 3) * 75}%"></i></div>
+        <div class="course-bar" role="progressbar" aria-label="Progres ${co.subject}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${c.pct}"><i style="width:${c.pct}%"></i></div>
         <a class="lesson is-${c.status}" href="${c.file}">
           <span class="egg lesson-egg" data-case-egg="${c.id}"></span>
           <span class="lesson-body">
             <small>Kasus ${c.no}</small>
             <b>${esc(c.title)}</b>
-            <span class="lesson-status">${statusText[c.status]} · ${c.clues}/3 petunjuk${c.court ? ` · Sidang ${c.court.best}/${c.court.total}` : ""}</span>
+            <span class="lesson-status">${statusText[c.status]} · ${c.stage}</span>
           </span>
           <span class="lesson-go">${btnText[c.status]}</span>
           ${c.solved ? '<span class="lesson-stamp" aria-hidden="true">Terpecahkan</span>' : ""}

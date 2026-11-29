@@ -129,6 +129,8 @@ body[data-page="dashboard"] .btn-ghost:hover { border-color: rgba(239, 233, 222,
 .course-ico { width: 40px; height: 40px; flex-shrink: 0; display: grid; place-items: center; border-radius: 10px; background: var(--d-3); color: var(--t-2); }
 .course-ico svg { width: 20px; height: 20px; }
 .course-head h3 { display: flex; align-items: center; gap: 8px; font-size: 18px; line-height: 24px; }
+.course-head > div { min-width: 0; flex: 1; }
+.course-pct { font-family: var(--font-type); font-size: 14px; color: var(--yolk); font-variant-numeric: tabular-nums; }
 /* Warna bidang hanya sebagai titik kecil */
 .field-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--acc); flex-shrink: 0; }
 .course-head p { font-size: 13px; line-height: 20px; color: var(--t-3); }
