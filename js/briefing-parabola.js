@@ -64,7 +64,7 @@
         text:
           "<p>Gravitasi terus menarik bola ke bawah. Gerak naiknya makin lambat, berhenti di puncak, lalu bola jatuh kembali.</p>" +
           "<p>Lamanya bola melayang bergantung pada <b>bagian naik</b> dan <b>besarnya gravitasi</b> (g). Bandingkan Bumi (g = 9,8 m/s²) dengan Bulan (g = 1,62 m/s²).</p>",
-        takeaway: "Waktu melayang = 2 × bagian naik ÷ g. Gravitasi kecil membuat bola melayang lebih lama.",
+        takeaway: "Waktu melayang = 2 × bagian naik ÷ g. Makin kuat gravitasi, makin singkat bola melayang.",
         question: {
           prompt: "Bola dilempar lurus ke atas dengan kecepatan yang <b>sama</b> di Bumi dan di Bulan. Di mana bola melayang lebih lama?",
           choices: [
@@ -120,16 +120,16 @@
         icon: "📏",
         title: "Jarak = Kecepatan Mendatar × Waktu",
         text:
-          "<p>Selama melayang, bola terus maju dengan bagian <b>mendatar</b> kecepatannya. Jadi jarak tembak dihitung dari dua hal: <b>seberapa cepat bola maju</b> dan <b>seberapa lama ia melayang</b>.</p>" +
-          "<p>Coba atur keduanya dan lihat jaraknya.</p>",
-        takeaway: "Jarak = mendatar × waktu melayang. Keduanya harus cukup besar untuk tembakan yang jauh.",
+          "<p>Selama melayang, bola terus maju dengan bagian <b>mendatar</b> kecepatannya. Jadi jarak = <b>seberapa cepat bola maju</b> × <b>seberapa lama ia melayang</b>.</p>" +
+          "<p><b>Kecepatan awal</b> berpengaruh <b>dua kali</b>: bola maju lebih cepat <b>dan</b> melayang lebih lama.</p>",
+        takeaway: "Jarak = mendatar × waktu melayang. Kecepatan awal menaikkan keduanya sekaligus.",
         question: {
-          prompt: "Sudut tembak dibuat <b>sangat kecil</b> (hampir mendatar). Apa yang terjadi pada bola?",
+          prompt: "Kecepatan awal dijadikan <b>3 kali lipat</b>: bola maju 3× lebih cepat <b>dan</b> melayang 3× lebih lama. Jaraknya menjadi…",
           choices: [
-            { t: "Maju cepat, tapi cepat jatuh, jadi jaraknya pendek", ok: true },
-            { t: "Melayang lama dan terbang sangat jauh", why: "Sudut kecil berarti bagian naiknya kecil (Bukti #1), jadi waktu melayangnya singkat (Bukti #2)." },
-            { t: "Tidak bergerak sama sekali", why: "Bola tetap maju karena bagian mendatarnya besar." },
-            { t: "Naik lurus ke atas", why: "Itu terjadi kalau sudutnya mendekati 90°, bukan sudut kecil." }
+            { t: "9 kali", ok: true },
+            { t: "3 kali", why: "Itu baru menghitung gerak majunya. Bola juga melayang 3× lebih lama, jadi jaraknya 3 × 3." },
+            { t: "6 kali", why: "Kedua pengaruh dikalikan, bukan dijumlahkan: 3 × 3, bukan 3 + 3. Coba di kalkulator: 5 × 1 lalu 15 × 3." },
+            { t: "Tetap sama", why: "Kecepatan awal menambah gerak maju dan waktu melayang sekaligus. Naikkan kedua slider 3 kali lalu bandingkan." }
           ]
         },
         widget(box) {

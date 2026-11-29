@@ -97,8 +97,8 @@
         title: "Membagi Dua",
         text:
           "<p>Di arsip yang terurut, setiap petunjuk \"lebih besar/kecil\" bisa <b>membuang setengah</b> laci sekaligus, asalkan kita bertanya tepat di tengah.</p>" +
-          "<p>Tekan <b>Bagi dua</b> berulang kali pada 16 laci di samping, lalu hitung berapa langkah sampai tersisa satu laci.</p>",
-        takeaway: "Membagi dua memangkas kemungkinan dengan sangat cepat. Simpan cara menghitung ini untuk deduksi akhir.",
+          "<p>Tekan <b>Bagi dua</b> pada 16 laci di samping dan hitung langkahnya. Jika tidak habis dibagi, <b>bulatkan ke atas</b>: 40 → 20 → 10 → 5 → 3 → 2 → 1 = 6 langkah.</p>",
+        takeaway: "Banyak langkah = berapa kali dibagi dua sampai tersisa 1 laci (bulatkan ke atas).",
         question: {
           prompt: "Mulai dari <b>16 laci</b>, berapa kali harus dibagi dua sampai tersisa <b>1 laci</b>?",
           choices: [

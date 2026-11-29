@@ -63,16 +63,31 @@ Ketiga kasus dimainkan dari laporan misteri sampai masuk TKP, termasuk mencoba j
 | Fisika | Sudut 70°, v = 20 m/s → mendatar 6,8 m/s, naik 18,8 m/s | ✅ Sesuai 20·cos 70° dan 20·sin 70° |
 | Fisika | Lemparan 10 m/s: Bumi 2,0 s, Bulan 12,3 s | ✅ Sesuai rumus t = 2v/g |
 | Fisika | Kalkulator jarak 15 m/s × 3 s | ✅ 45 m |
+| Fisika | Soal bukti 3: kecepatan awal 3× → jarak 9× (5 × 1 = 5 m vs 15 × 3 = 45 m) | ✅ Sesuai R = v²·sin(2θ)/g (rasio 9,000); v 2× → 4×, g 2× → ½ juga dicek |
 | Matematika | Bukti A: y = A · sin(x) untuk A = 0,5–3 | ✅ Puncak = A dan lembah = −A; lingkaran berjari-jari A; soal 2,5 · sin(x) → 2,5 |
 | Matematika | Bukti B: periode y = sin(Bx) untuk B = 0,5; 1; 2; 3; 4 | ✅ T = 4π, 2π, π, 2π/3, π/2 (dicek: sin 4x berulang tiap π/2, tidak tiap π/4) |
 | Matematika | Bukti C: y = sin(x + C) untuk C = −π … π | ✅ Puncak di x = π/2 − C; C positif ke kiri, negatif ke kanan; soal sin(x − π/4) → kanan π/4 (puncak 3π/4) |
 | Matematika | Kartu Rumus A/B/C di akhir briefing | ✅ Tampil di 1366×768 tanpa luber; label TKP kini "B · Frekuensi sudut" |
 | Informatika | Coret berkas ≤ 19 di rak urut vs acak | ✅ Rak urut tercoret rapi di satu sisi, rak acak tersebar |
 | Informatika | 16 laci dibagi dua | ✅ Tepat 4 langkah |
+| Informatika | Contoh dibulatkan ke atas: 40 laci | ✅ 40 → 20 → 10 → 5 → 3 → 2 → 1 = 6 langkah |
 | Semua | Jawaban salah → penjelasan; jawaban benar → bukti berikutnya terbuka | ✅ |
 | Semua | Masuk TKP → ukuran canvas | ✅ Ukuran tampilan = ukuran gambar canvas (mis. 982 × 463) |
 | Semua | Buka ulang halaman → langsung TKP; tombol Briefing & "Lewati ke TKP" | ✅ |
-| Semua | Kartu bukti mengisi layar tanpa isi meluber: 3 kasus × 3 bukti × 7 ukuran layar (1280×720, 1366×768, 1440×900, 1536×864, 1600×850, 1686×927, 1920×1080) | ✅ 63 dari 63 tanpa luber; panel percobaan mengisi tinggi kartu (sisa bawah 8–16 px) |
+| Semua | Kartu bukti mengisi layar tanpa isi meluber: 3 kasus × 3 bukti × 7 ukuran layar (1280×720, 1366×768, 1440×900, 1536×864, 1600×850, 1686×927, 1920×1080), diukur **sebelum dan sesudah** menjawab | ✅ 63 dari 63 tanpa luber setelah teks baru dipadatkan (sempat meluber 7–110 px setelah menjawab; diperbaiki); Kartu Rumus Matematika juga muat |
+
+**Audit keselarasan briefing ↔ sidang (29 Nov).** Setiap soal sidang dipetakan ke materi yang mengajarkannya,
+yaitu bukti di briefing atau rahasia yang terbuka saat kasus terpecahkan:
+
+| Kasus | Soal sidang | Diajarkan di |
+|---|---|---|
+| Fisika | 20° ↔ 70° jarak sama | Rahasia kasus (pasangan sudut 30° & 60°, sin 2θ) |
+| Fisika | Kecepatan 2× → jarak 4× | **Baru:** Bukti 3 (kecepatan berpengaruh dua kali; soal 3× → 9×) |
+| Fisika | Gravitasi 2× → jarak ½ | Bukti 2 (waktu = 2 × naik ÷ g) + rahasia kasus (g di penyebut) |
+| Matematika | Puncak, periode, fase | **Baru:** Bukti A, B, C |
+| Informatika | Tebak di tengah | Bukti 3 + rahasia kasus |
+| Informatika | 500 laci → 9 langkah | Bukti 3 (**baru:** bulatkan ke atas, contoh 40 laci) + rahasia kasus (⌈log₂ n⌉) |
+| Informatika | Data tidak terurut | Bukti 1 |
 
 Briefing Matematika dirombak setelah pengujian oleh tim: briefing lama hanya mengajarkan dasar sinus,
 padahal sidang menguji A, B, dan C. Sekarang setiap soal sidang punya bukti yang mengajarkannya, dengan angka

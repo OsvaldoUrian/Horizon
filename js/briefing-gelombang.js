@@ -161,16 +161,16 @@
         icon: "↔️",
         title: "Pergeseran Sinyal: Huruf C",
         text:
-          "<p>Pada <b>y = sin(x + C)</b>, bentuk gelombangnya sama persis, hanya <b>bergeser ke samping</b>.</p>" +
-          "<p>Arahnya sering terbalik dari dugaan. sin(x) mencapai puncak saat x = π/2. Pada sin(x + C), puncak tercapai saat <b>x + C = π/2</b>, yaitu x = π/2 − C. Jadi <b>C positif</b> membuat puncak datang lebih awal (<b>geser ke kiri</b>), sedangkan <b>C negatif</b> menggeser ke <b>kanan</b>.</p>",
-        takeaway: "C positif → geser ke kiri sejauh C. C negatif → geser ke kanan. (Jika ada B, jarak gesernya C / B.)",
+          "<p>Pada <b>y = sin(x + C)</b>, bentuk gelombangnya sama, hanya <b>bergeser ke samping</b>.</p>" +
+          "<p>Arahnya sering terbalik dari dugaan. Puncak sin(x) ada di x = π/2, sedangkan puncak sin(x + C) tercapai saat <b>x + C = π/2</b>, yaitu x = π/2 − C. Jadi <b>C positif → geser ke kiri</b> (puncak datang lebih awal), <b>C negatif → ke kanan</b>.</p>",
+        takeaway: "C positif → geser kiri sejauh C; C negatif → geser kanan. (Dengan B, jaraknya C / B.)",
         question: {
           prompt: "Ke mana grafik y = sin(x − π/4) bergeser dibandingkan y = sin(x)?",
           choices: [
             { t: "Ke kanan sejauh π/4", ok: true },
             { t: "Ke kiri sejauh π/4", why: "Di sini C = −π/4 (negatif). Puncaknya tercapai saat x − π/4 = π/2, yaitu x = 3π/4: lebih lambat, jadi ke kanan." },
             { t: "Ke kanan sejauh π/2", why: "Arahnya benar, tetapi jarak gesernya sama dengan besar C, yaitu π/4." },
-            { t: "Tidak bergeser, hanya lebih rendah", why: "Angka yang ditambah atau dikurangi di dalam sinus menggeser ke samping. Yang mengubah tinggi adalah A." }
+            { t: "Hanya jadi lebih rendah", why: "Angka yang ditambah atau dikurangi di dalam sinus menggeser ke samping. Yang mengubah tinggi adalah A." }
           ]
         },
         widget(box) {
