@@ -191,6 +191,7 @@ Kontras warna diukur dengan rumus WCAG 2.1 (minimal 4,5 : 1 untuk teks biasa).
 | Nilai sidang hilang setelah keluar atau di perangkat lain | Nilai sidang hanya disimpan di browser dan dihapus saat keluar | Nilai sidang ikut disimpan ke akun (kolom baru `court_*`, lihat `supabase/migrasi-sidang.sql`) |
 | Perangkat bersama: pengguna berikutnya bisa melewati briefing | Status briefing tidak dihapus saat keluar | Dihapus bersama progres saat keluar |
 | Info "hanya satu kasus" tidak terlihat di HP | Bilah Mode demo terpotong | Teks pendek "Mode demo · 1 kasus gratis" di layar kecil |
+| Slider tampil polos tanpa kenop di sebagian browser (ditemukan di website online) | Slider memakai tampilan bawaan browser (hanya `accent-color`), yang bisa berubah karena tema sistem atau ekstensi | Slider diberi gaya sendiri: jalur 6 px, bagian terlewati kuning, kenop bulat kuning; tinggi tetap 24 px sehingga tata letak tidak bergeser (dicek di briefing & TKP) |
 | Beranda bisa digeser ke samping 16 px di layar 320 px | Cap "TERPECAHKAN" yang masih tersembunyi diperbesar 1,8x dan melewati tepi layar | Bagian kasus memotong luapan horizontal (`overflow-x: clip`); lebar halaman kembali 320 px |
 
 ## 8. Console

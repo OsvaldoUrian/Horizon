@@ -118,7 +118,7 @@
 .bw-control { display: grid; gap: 4px; font-size: .85rem; color: var(--muted); }
 .bw-control > span { display: flex; justify-content: space-between; }
 .bw-control output { color: var(--yolk); font-weight: 700; font-variant-numeric: tabular-nums; }
-.bw-control input[type="range"] { width: 100%; accent-color: var(--yolk); }
+.bw-control input[type="range"] { width: 100%; }
 .bw-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
 .bw-btn {
   border: 1px solid var(--line); background: var(--bg-3); color: var(--text); border-radius: 999px;
