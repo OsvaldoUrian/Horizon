@@ -31,13 +31,16 @@ html.trial-locked main { display: none; }
 .trial-back { display: inline-block; margin-top: 22px; color: var(--muted); font-size: .9rem; }
 .trial-back:hover { color: var(--yolk); }
 
-/* Ajakan daftar setelah demo selesai (di panel "Rahasia di dalam cangkang") */
+/* Ajakan daftar setelah demo selesai (di kartu vonis sidang, khusus tamu) */
 .trial-cta {
   display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
   margin-top: 22px; padding: 16px 18px; border-radius: 12px; background: var(--bg); color: var(--text);
 }
 .trial-cta b { color: var(--yolk); }
 .trial-cta .btn { box-shadow: none; }
+/* Catatan "Demo selesai" di kartu vonis sidang (khusus tamu) */
+.verdict-cta { margin-top: 4px; padding: 8px 12px; border-radius: 8px; background: rgba(42, 36, 28, .08); color: var(--ink); font-size: .92rem; }
+.verdict-cta b { color: #a34700; }
 
 /* Kartu kasus terkunci di beranda */
 .case-card.is-locked { filter: saturate(.3); }

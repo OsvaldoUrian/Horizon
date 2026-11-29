@@ -216,7 +216,7 @@
     setTimeout(() => root.classList.remove("gavel-hit"), 900);
     body.innerHTML = "";
     body.classList.remove("is-ask");
-    body.append(progress());
+    // Skor sudah tertulis di kartu vonis, jadi titik kemajuan tidak ditampilkan lagi di sini
     const card = el("div", "court-verdict");
     card.innerHTML = `
       <p class="eyebrow">Vonis pengadilan</p>
@@ -238,6 +238,13 @@
       brief.type = "button";
       brief.addEventListener("click", () => document.querySelector('.game-stepper [data-s="briefing"] .step-btn')?.click());
       acts.append(brief);
+    }
+    // Tamu: demo baru benar-benar selesai setelah sidang. Ajakan mendaftar muncul di sini
+    // (bukan di pop-up rahasia), dan tombol utamanya menjadi "Daftar & simpan hasil".
+    if (!document.documentElement.classList.contains("is-member")) {
+      card.append(el("p", "verdict-cta", "<b>Demo selesai.</b> Daftar gratis untuk menyimpan hasil ini dan membuka dua bidang lain."));
+      done.href = "masuk.html#daftar";
+      done.textContent = "Daftar & simpan hasil →";
     }
     acts.append(again, done);
     card.append(acts);

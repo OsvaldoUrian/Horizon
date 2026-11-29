@@ -138,8 +138,8 @@
 
 /* ---------- Vonis ---------- */
 .court-verdict {
-  max-width: 640px; align-self: center; text-align: center; display: grid; justify-items: center; gap: 8px;
-  padding: 26px 28px; border-radius: 20px; background: var(--paper); color: var(--ink); box-shadow: var(--shadow);
+  max-width: 640px; align-self: center; text-align: center; display: grid; justify-items: center; gap: 6px;
+  padding: 20px 24px; border-radius: 20px; background: var(--paper); color: var(--ink); box-shadow: var(--shadow);
   animation: court-in .4s;
 }
 .court-verdict .eyebrow { color: #a34700; margin: 0; }
@@ -148,7 +148,7 @@
 .court-verdict h2:focus { outline: none; }
 .court-verdict p { color: var(--ink-soft); }
 .verdict-icon {
-  width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; font-size: 32px;
+  width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; font-size: 26px;
   color: var(--ink); border: 2px solid rgba(42, 36, 28, .25); animation: stamp .5s cubic-bezier(.3, 1.6, .5, 1);
 }
 .verdict-score { font-size: 1.05rem; }
@@ -156,6 +156,8 @@
 .court-verdict .court-actions { justify-content: center; margin-top: 8px; }
 .court-verdict .btn-ghost { border-color: rgba(42, 36, 28, .35); color: var(--ink); }
 .court-verdict .btn-primary { background: var(--ink); color: var(--paper); }
+/* Layar pendek: ikon timbangan disembunyikan agar vonis muat tanpa digulir */
+@media (max-height: 800px) { .verdict-icon { display: none; } }
 
 /* Layar sedang: berkas persidangan disembunyikan, pertanyaan memakai lebar penuh */
 @media (max-width: 1099px) {

@@ -483,15 +483,9 @@
   }
 
   // Setelah tamu memecahkan kasus: ajak mendaftar, dan tombol "Lanjut ke berkas berikutnya" diarahkan ke daftar.
+  // Ajakan "Demo selesai" tidak lagi muncul di pop-up rahasia (kasus masih berlanjut ke Sidang).
+  // Ajakan itu sekarang tampil di kartu vonis sidang untuk tamu (lihat js/sidang.js).
   function showTrialDone() {
-    const solved = document.getElementById("solved");
-    if (solved && !solved.querySelector(".trial-cta")) {
-      const box = document.createElement("div");
-      box.className = "trial-cta";
-      box.innerHTML = "<div><b>🎉 Demo selesai!</b> Daftar gratis supaya hasil ini tersimpan dan dua bidang lainnya terbuka.</div>"
-        + '<a class="btn btn-primary" href="masuk.html#daftar">Daftar &amp; simpan hasil</a>';
-      solved.querySelector(".solved-actions")?.before(box);
-    }
     document.querySelectorAll(".solved-actions a").forEach((a) => {
       if (/kasus-/.test(a.getAttribute("href"))) {
         a.href = "masuk.html#daftar";

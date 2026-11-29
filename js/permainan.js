@@ -176,7 +176,7 @@
   if (solved) {
     const backdrop = el("div", "solved-backdrop");
     // Menutup pop-up dan kembali menyelidik di TKP (kasus tidak diulang dari awal)
-    const closeBtn = button("btn btn-ghost solved-close", "🔦 Keliling TKP lagi");
+    const closeBtn = button("btn btn-ghost solved-close", "Keliling TKP lagi");
     const dismiss = () => solved.classList.add("dismissed");
     closeBtn.addEventListener("click", dismiss);
     backdrop.addEventListener("click", dismiss);
