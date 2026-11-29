@@ -8,7 +8,7 @@ Dibuat untuk lomba **Horizon 2026 · Web Development**, tema **CRACK THE EGG**.
 
 | | |
 |---|---|
-| **Website** | *(isi link hosting di sini)* |
+| **Website** | https://cluegg.vercel.app |
 | **Akun demo juri** | *(isi email & kata sandi akun demo di sini)* |
 | **Laporan pengujian** | [PENGUJIAN.md](PENGUJIAN.md) |
 
