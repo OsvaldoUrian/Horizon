@@ -21,8 +21,9 @@
   const write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
   const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
 
-  const progress = read("cluegg-progress-v1")[data.id] || {};
-  const alreadyDone = !!(read(KEY)[data.id] || progress.solved);
+  // Briefing dianggap selesai HANYA jika pernah dibaca sampai akhir di browser ini.
+  // (Kasus yang sudah terpecahkan tidak otomatis melewati briefing.)
+  const alreadyDone = !!read(KEY)[data.id];
   const ev = data.evidence;
   // Langkah: 0 = laporan misteri, 1..n = barang bukti, n+1 = penutup
   const LAST = ev.length + 1;
@@ -300,9 +301,14 @@
   const solvedEl = document.getElementById("solved");
   if (solvedEl) new MutationObserver(updateStepper).observe(solvedEl, { attributes: true, attributeFilter: ["class"] });
 
-  /* ---------- Mulai ---------- */
+  // Dipakai js/sidang.js: Sidang juga terkunci sampai briefing selesai
+  window.ClueggBriefing = { isDone: () => briefDone };
+
+  /* ---------- Mulai ----------
+     Setiap kasus selalu dibuka dari Ruang Briefing. Jika briefing sudah pernah
+     dibaca, tombol "Lewati ke TKP" dan langkah TKP di bar atas langsung aktif. */
   const lockedTrial = document.documentElement.classList.contains("trial-locked");
-  if (!alreadyDone && !lockedTrial) enterBriefing(0);
+  if (!lockedTrial) enterBriefing(0);
   else updateStepper();
   document.addEventListener("DOMContentLoaded", updateStepper);
 })();

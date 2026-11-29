@@ -73,7 +73,10 @@ Ketiga kasus dimainkan dari laporan misteri sampai masuk TKP, termasuk mencoba j
 | Informatika | Contoh dibulatkan ke atas: 40 laci | ✅ 40 → 20 → 10 → 5 → 3 → 2 → 1 = 6 langkah |
 | Semua | Jawaban salah → penjelasan; jawaban benar → bukti berikutnya terbuka | ✅ |
 | Semua | Masuk TKP → ukuran canvas | ✅ Ukuran tampilan = ukuran gambar canvas (mis. 982 × 463) |
-| Semua | Buka ulang halaman → langsung TKP; tombol Briefing & "Lewati ke TKP" | ✅ |
+| Semua | Membuka kasus (dari beranda/dashboard atau muat ulang) | ✅ Selalu mulai di Ruang Briefing |
+| Semua | Briefing belum pernah dibaca, termasuk akun lama yang kasusnya sudah terpecahkan | ✅ TKP, Deduksi, Sidang terkunci; tidak ada tombol "Lewati ke TKP" |
+| Semua | Briefing sudah dibaca | ✅ Tombol "Lewati ke TKP" muncul dan TKP/Deduksi terbuka; Sidang terbuka jika kasus juga terpecahkan |
+| Semua | Akun lama menyelesaikan briefing | ✅ TKP, Deduksi, dan Sidang langsung terbuka |
 | Semua | Kartu bukti mengisi layar tanpa isi meluber: 3 kasus × 3 bukti × 7 ukuran layar (1280×720, 1366×768, 1440×900, 1536×864, 1600×850, 1686×927, 1920×1080), diukur **sebelum dan sesudah** menjawab | ✅ 63 dari 63 tanpa luber setelah teks baru dipadatkan (sempat meluber 7–110 px setelah menjawab; diperbaiki); Kartu Rumus Matematika juga muat |
 
 **Audit keselarasan briefing ↔ sidang (29 Nov).** Setiap soal sidang dipetakan ke materi yang mengajarkannya,
@@ -179,6 +182,7 @@ Kontras warna diukur dengan rumus WCAG 2.1 (minimal 4,5 : 1 untuk teks biasa).
 | Baris "Memecahkan…" di Aktivitas terakhir tidak terbaca | Nama class `solved` bentrok dengan gaya pop-up rahasia | Class diganti `ev-solved` / `ev-opened` |
 | Tombol "Kembali ke lab" ambigu | Kata "lab" tidak sesuai alur | Diganti "Keliling TKP lagi" |
 | Pertanyaan sidang naik setelah dijawab | Kotak hasil yang tersembunyi tetap dihitung sebagai elemen terakhir, sehingga isi turun ke bawah lalu naik ke tengah saat hasil muncul | Saat tanya-jawab isi rata atas; posisi pertanyaan sama sebelum & sesudah menjawab (diukur di 375, 1280, 1820 px) |
+| Memilih kasus langsung membuka TKP tanpa briefing | Briefing dianggap selesai bila kasus pernah terpecahkan, dan kasus yang briefing-nya selesai dibuka di TKP | Briefing selesai hanya jika benar-benar dibaca; kasus selalu dibuka dari briefing; Sidang juga terkunci sampai briefing selesai |
 | Beranda bisa digeser ke samping 16 px di layar 320 px | Cap "TERPECAHKAN" yang masih tersembunyi diperbesar 1,8x dan melewati tepi layar | Bagian kasus memotong luapan horizontal (`overflow-x: clip`); lebar halaman kembali 320 px |
 
 ## 8. Console

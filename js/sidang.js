@@ -213,8 +213,10 @@
   /* ---------- Masuk / keluar ruang sidang ---------- */
   const solvedEl = document.getElementById("solved");
   const isSolved = () => !!(solvedEl && solvedEl.classList.contains("show"));
+  const briefed = () => !window.ClueggBriefing || window.ClueggBriefing.isDone();
+  const canEnter = () => isSolved() && briefed();
   function enter() {
-    if (!isSolved()) return;
+    if (!canEnter()) return;
     if (solvedEl) solvedEl.classList.add("dismissed");
     main.classList.remove("stage-briefing");
     main.classList.add("stage-sidang");
@@ -253,8 +255,8 @@
     const inCourt = main.classList.contains("stage-sidang");
     const rec = read(KEY)[data.id];
     li.className = inCourt ? "current" : rec ? "done" : "";
-    stepBtn.disabled = !isSolved();
-    stepBtn.title = isSolved() ? "Masuk ruang sidang" : "Terkunci: pecahkan kasus dulu";
+    stepBtn.disabled = !canEnter();
+    stepBtn.title = canEnter() ? "Masuk ruang sidang" : !briefed() ? "Selesaikan briefing dulu" : "Terkunci: pecahkan kasus dulu";
     stepBtn.setAttribute("aria-label", `4. Sidang: ${stepBtn.title}`);
     if (inCourt) stepBtn.setAttribute("aria-current", "step"); else stepBtn.removeAttribute("aria-current");
   }
