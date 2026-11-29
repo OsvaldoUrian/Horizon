@@ -33,6 +33,11 @@ create table if not exists public.progress (
   court_total    smallint check (court_total > 0),
   court_attempts integer check (court_attempts >= 0),
   court_at       timestamptz,
+  -- Progres Ruang Briefing: bukti terjawab, langkah terlewati, langkah terjauh, selesai
+  briefing_answered smallint[] not null default '{}',
+  briefing_passed   smallint[] not null default '{}',
+  briefing_step     smallint   not null default 0 check (briefing_step >= 0),
+  briefing_done     boolean    not null default false,
   updated_at     timestamptz not null default now(),
   primary key (user_id, case_id)
 );

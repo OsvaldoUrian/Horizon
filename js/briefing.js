@@ -35,10 +35,15 @@
   const valid = (arr, max) => (Array.isArray(arr) ? arr : []).filter((i) => Number.isInteger(i) && i >= 0 && i <= max);
   const answered = new Set(valid(saved.answered, ev.length - 1));
   const passed = new Set(valid(saved.passed, ev.length));
+  // Langkah terjauh yang pernah dibuka: briefing dilanjutkan dari sini (juga di perangkat lain)
+  let maxStep = Math.min(Math.max(0, Number.isInteger(saved.step) ? saved.step : 0), ev.length + 1);
+  // Beri tahu js/akun.js agar progres briefing ikut tersimpan ke akun
+  const announce = () => document.dispatchEvent(new CustomEvent("cluegg:briefing", { detail: { id: data.id } }));
   function saveSteps() {
     const all = read(STEPS_KEY);
-    all[data.id] = { answered: [...answered].sort(), passed: [...passed].sort() };
+    all[data.id] = { answered: [...answered].sort((a, b) => a - b), passed: [...passed].sort((a, b) => a - b), step: maxStep };
     write(STEPS_KEY, all);
+    announce();
   }
   let idx = 0, cleanup = null;
 
@@ -89,7 +94,10 @@
   /* ---------- Isi tiap langkah ---------- */
   function go(i) {
     if (cleanup) { try { cleanup(); } catch (e) {} cleanup = null; }
-    if (i > idx && !passed.has(idx)) { passed.add(idx); saveSteps(); } // maju = langkah sebelumnya sudah dilewati
+    let changed = false;
+    if (i > idx && !passed.has(idx)) { passed.add(idx); changed = true; } // maju = langkah sebelumnya sudah dilewati
+    if (i > maxStep) { maxStep = i; changed = true; }
+    if (changed) saveSteps();
     idx = i;
     stage.innerHTML = "";
     stage.dataset.step = i === 0 ? "intro" : i === LAST ? "outro" : "evidence";
@@ -228,6 +236,7 @@
     const done = read(KEY);
     done[data.id] = true;
     write(KEY, done);
+    announce();
     briefDone = true;
     if (cleanup) { try { cleanup(); } catch (e) {} cleanup = null; }
     main.classList.remove("stage-briefing", "stage-sidang");
@@ -323,7 +332,9 @@
      Setiap kasus selalu dibuka dari Ruang Briefing. Jika briefing sudah pernah
      dibaca, tombol "Lewati ke TKP" dan langkah TKP di bar atas langsung aktif. */
   const lockedTrial = document.documentElement.classList.contains("trial-locked");
-  if (!lockedTrial) enterBriefing(0);
+  // Briefing yang belum selesai dilanjutkan dari langkah terjauh yang sudah dibuka
+  const resumeAt = alreadyDone ? 0 : Math.min(maxStep, frontier() + 1, LAST);
+  if (!lockedTrial) enterBriefing(resumeAt);
   else updateStepper();
   document.addEventListener("DOMContentLoaded", updateStepper);
 })();

@@ -23,6 +23,7 @@ js/masuk.js           Form masuk / daftar
 js/*.js               Simulasi tiap kasus
 supabase/schema.sql   Tabel database + aturan keamanan (RLS)
 supabase/migrasi-sidang.sql  Tambahan kolom nilai sidang (jalankan sekali di database lama)
+supabase/migrasi-briefing.sql  Tambahan kolom progres briefing (jalankan sekali di database lama)
 404.html              Halaman "berkas tidak ditemukan" (GitHub Pages)
 img/og-cluegg.png     Gambar pratinjau tautan (Open Graph)
 img/logo.svg          Logo Cluegg

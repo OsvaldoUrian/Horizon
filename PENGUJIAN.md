@@ -145,6 +145,10 @@ Penanda tahap di bilah atas sekarang sekaligus tombol untuk berpindah tahap, seh
 | Sinkronisasi hasil Sidang (uji dengan Supabase tiruan di Node) | ✅ Nilai terbaik & jumlah percobaan diambil yang terbesar, nilai terakhir dari yang terbaru; hasil sidang langsung dikirim setelah vonis |
 | Kolom sidang belum dibuat di database | ✅ Progres biasa tetap terkirim tanpa nilai sidang (tidak ikut gagal), muncul peringatan di console |
 | Keluar akun | ✅ Progres, nilai sidang, dan status briefing di browser terhapus semua |
+| Progres briefing di dua perangkat (simulasi laptop + HP, Supabase tiruan) | ✅ Bukti yang dijawab di laptop muncul di HP; HP melanjutkan ke bukti 2, laptop ikut maju saat dibuka lagi; petunjuk di akun tidak tertimpa |
+| Halaman kasus dibuka langsung di perangkat baru | ✅ Progres akun ditarik dulu; pengiriman menunggu tarikan selesai; halaman dimuat ulang sekali bila ada progres baru (maksimal sekali per 15 detik) |
+| Kolom briefing belum dibuat di database | ✅ Tidak error; progres briefing hanya di browser, progres kasus tetap terkirim |
+| Melanjutkan briefing | ✅ Dibuka di langkah terjauh yang pernah dibuka (dijepit ke langkah yang boleh dibuka); briefing yang sudah selesai dibuka dari laporan misteri dengan tombol "Lewati ke TKP" |
 
 ## 6. Aksesibilitas
 
