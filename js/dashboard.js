@@ -95,10 +95,12 @@
     }
 
     const earned = missions.filter((ms) => ms.now >= ms.goal).length;
-    $("#qs-clues").textContent = `${clueCount}/9`;
-    $("#qs-solved").textContent = `${solvedCount}/3`;
-    $("#qs-badges").textContent = `${earned}/${missions.length}`;
-    $("#qs-fields").textContent = `${cases.filter((c) => c.opened).length}/3`;
+    // Angka yang dicapai berwarna aksen, totalnya redup
+    const of = (n, max) => `${n}<span class="qs-of">/${max}</span>`;
+    $("#qs-clues").innerHTML = of(clueCount, 9);
+    $("#qs-solved").innerHTML = of(solvedCount, 3);
+    $("#qs-badges").innerHTML = of(earned, missions.length);
+    $("#qs-fields").innerHTML = of(cases.filter((c) => c.opened).length, 3);
 
     // Ikon detektif dari sprite SVG di dashboard.html
     const ic = (id) => `<svg class="ic"><use href="#i-${id}"/></svg>`;

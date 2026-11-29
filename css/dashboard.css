@@ -49,10 +49,12 @@ body[data-page="dashboard"] .btn-ghost:hover { border-color: rgba(239, 233, 222,
 /* Momen 1: kartu identitas kertas */
 .id-card {
   position: relative; overflow: hidden; isolation: isolate;
-  background: var(--paper); color: var(--ink); border-radius: 16px; padding: 20px 24px 24px;
+  background: var(--paper); color: var(--ink); border-radius: 16px; padding: 28px 24px 24px;
   box-shadow: 0 1px 0 rgba(255, 255, 255, .5) inset, 0 16px 40px -20px rgba(0, 0, 0, .7);
   rotate: -.6deg;
 }
+/* Pita warna Cluegg di atas kartu, seperti kartu identitas resmi */
+.id-card::before { content: ""; position: absolute; inset: 0 0 auto; height: 8px; background: var(--yolk); }
 .idc-head {
   display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
   padding-bottom: 12px; margin-bottom: 20px; border-bottom: 1.5px solid rgba(42, 36, 28, .2);
@@ -90,7 +92,7 @@ body[data-page="dashboard"] .btn-ghost:hover { border-color: rgba(239, 233, 222,
 }
 .pp-label { font-size: 14px; color: var(--t-2); }
 .pp-figure { margin: 4px 0 16px; color: var(--t-3); font-size: 16px; font-variant-numeric: tabular-nums; }
-.pp-figure b { font-size: 40px; line-height: 1.1; font-weight: 500; letter-spacing: -0.02em; color: var(--t-1); }
+.pp-figure b { font-size: 40px; line-height: 1.1; font-weight: 500; letter-spacing: -0.02em; color: var(--yolk); }
 .xp-bar { height: 8px; border-radius: 4px; background: var(--d-3); overflow: hidden; }
 .xp-bar i { display: block; height: 100%; width: 0; border-radius: 4px; background: var(--yolk); }
 .rank-track { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; margin: 12px 0 16px; font-size: 13px; line-height: 20px; color: var(--t-3); }
@@ -107,12 +109,13 @@ body[data-page="dashboard"] .btn-ghost:hover { border-color: rgba(239, 233, 222,
 .quick-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 24px; }
 .qs { display: grid; gap: 8px; background: var(--d-2); border: 1px solid var(--hair); border-radius: 12px; padding: 16px 20px; }
 .qs small { font-size: 13px; line-height: 20px; color: var(--t-2); }
-.qs b { font-size: 28px; line-height: 1; font-weight: 500; font-variant-numeric: tabular-nums; color: var(--t-1); }
+.qs b { font-size: 28px; line-height: 1; font-weight: 500; font-variant-numeric: tabular-nums; color: var(--yolk); }
+.qs-of { color: var(--t-3); font-size: 20px; }
 
 /* ---------- Bagian ---------- */
 .dash-section { margin-top: 64px; }
 .dash-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px 24px; flex-wrap: wrap; margin-bottom: 20px; }
-.dash-head .eyebrow { font-family: var(--font-type); text-transform: none; letter-spacing: 0; font-size: 14px; line-height: 20px; color: var(--t-3); margin-bottom: 4px; }
+.dash-head .eyebrow { font-family: var(--font-type); text-transform: none; letter-spacing: 0; font-size: 14px; line-height: 20px; color: var(--yolk); margin-bottom: 4px; }
 .dash-head h2 { font-size: 28px; line-height: 1.2; letter-spacing: -0.01em; }
 .dash-sub { color: var(--t-2); font-size: 14px; line-height: 20px; max-width: 420px; }
 .panel { background: var(--d-2); border: 1px solid var(--hair); border-radius: 16px; padding: 24px; }
@@ -130,7 +133,7 @@ body[data-page="dashboard"] .btn-ghost:hover { border-color: rgba(239, 233, 222,
 .field-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--acc); flex-shrink: 0; }
 .course-head p { font-size: 13px; line-height: 20px; color: var(--t-3); }
 .course-bar { height: 4px; border-radius: 2px; background: var(--d-3); overflow: hidden; }
-.course-bar i { display: block; height: 100%; border-radius: 2px; background: var(--t-2); }
+.course-bar i { display: block; height: 100%; border-radius: 2px; background: var(--yolk); }
 
 /* Momen 2: map berkas kasus */
 .lesson {
@@ -163,13 +166,13 @@ a.lesson:hover { background: #f8f0df; }
 .missions { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .mission { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; align-items: center; gap: 16px; background: var(--d-2); border: 1px solid var(--hair); border-radius: 12px; padding: 16px; }
 .badge-ico { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; font-size: 20px; color: var(--t-3); border: 1px dashed rgba(239, 233, 222, .2); }
-/* Lencana yang didapat: koin kertas bertinta */
-.mission.done .badge-ico { color: var(--ink); background: var(--paper); border: 0; box-shadow: inset 0 0 0 3px #e8dcc2; }
+/* Lencana yang didapat: koin emas */
+.mission.done .badge-ico { color: #15120e; background: var(--yolk); border: 0; box-shadow: inset 0 0 0 3px rgba(255, 255, 255, .28); }
 .mission-body { display: grid; gap: 4px; min-width: 0; }
 .mission-body b { font-size: 15px; line-height: 20px; font-weight: 500; }
 .mission-body > span:not(.mission-bar) { color: var(--t-2); font-size: 13px; line-height: 20px; }
 .mission-bar { height: 4px; border-radius: 2px; background: var(--d-3); overflow: hidden; margin-top: 4px; }
-.mission-bar i { display: block; height: 100%; background: var(--t-2); border-radius: 2px; }
+.mission-bar i { display: block; height: 100%; background: var(--yolk); border-radius: 2px; }
 .mission.done .mission-bar { display: none; }
 .mission-state { font-family: var(--font-type); font-size: 13px; color: var(--t-3); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .mission-stamp {
@@ -195,6 +198,7 @@ a.lesson:hover { background: #f8f0df; }
 .timeline li::before { content: ""; position: absolute; left: 0; top: 18px; width: 8px; height: 8px; border-radius: 50%; background: var(--d-3); border: 1px solid rgba(239, 233, 222, .2); }
 .timeline li.ev-solved::before { background: var(--ok); border-color: var(--ok); }
 .timeline li.ev-court::before { background: var(--t-2); border-color: var(--t-2); }
+.timeline li.ev-opened::before { background: var(--yolk); border-color: var(--yolk); }
 .timeline li b { color: var(--t-1); font-weight: 500; }
 .timeline time { white-space: nowrap; font-family: var(--font-type); font-size: 13px; color: var(--t-3); }
 .timeline li.empty { padding-left: 0; }
@@ -240,8 +244,12 @@ body[data-page="dashboard"] .btn.danger:hover { border-color: rgba(229, 72, 77, 
     color: var(--t-2); transition: background-color .15s var(--ease), color .15s var(--ease);
   }
   body[data-page="dashboard"] .nav-links a:hover { background: var(--d-2); color: var(--t-1); }
+  body[data-page="dashboard"] .nav-links a { position: relative; }
   body[data-page="dashboard"] .nav-links a[aria-current="true"] {
     background: var(--d-3); color: var(--t-1); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06);
+  }
+  body[data-page="dashboard"] .nav-links a[aria-current="true"]::before {
+    content: ""; position: absolute; left: 0; top: 8px; bottom: 8px; width: 3px; border-radius: 0 2px 2px 0; background: var(--yolk);
   }
   .nl-ico { display: inline-grid; place-items: center; width: 18px; font-size: 18px; color: var(--t-3); }
   body[data-page="dashboard"] .nav-links a[aria-current="true"] .nl-ico { color: var(--yolk); }
@@ -253,7 +261,7 @@ body[data-page="dashboard"] .btn.danger:hover { border-color: rgba(229, 72, 77, 
   }
   .side-avatar {
     width: 36px; height: 36px; border-radius: 50%; flex-shrink: 0; display: grid; place-items: center;
-    background: var(--d-3); color: var(--t-1); font-weight: 500; font-size: 15px;
+    background: var(--yolk); color: #15120e; font-weight: 600; font-size: 15px;
   }
   .side-user > div { min-width: 0; }
   .side-user b { display: block; font-size: 14px; line-height: 20px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
