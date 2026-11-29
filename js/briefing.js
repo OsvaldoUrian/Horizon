@@ -191,7 +191,8 @@
       el("p", "eyebrow", "Briefing selesai"),
       el("h2", "", "Semua barang bukti terkumpul."),
       el("p", "brief-lead", data.outro),
-      list
+      // Kartu Rumus (opsional, data.formula) menggantikan daftar ringkasan agar tidak dobel
+      data.formula ? el("div", "brief-formula", data.formula) : list
     );
     card.querySelector("h2").tabIndex = -1;
     stage.append(card, nav("🔦 Menuju TKP", true, finish));

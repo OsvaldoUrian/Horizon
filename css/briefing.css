@@ -93,6 +93,21 @@
 .brief-takeaway { margin-top: 6px; background: #fff9ea; border-left: 4px solid var(--yolk); border-radius: 8px; padding: 10px 12px; font-size: .9rem; animation: brief-in .35s; }
 .brief-takeaway[hidden] { display: none; }
 
+/* Kartu Rumus di akhir briefing (opsional, lewat data.formula) */
+.brief-formula {
+  max-width: 680px; background: var(--bg); color: var(--text); border-radius: 14px; padding: 16px 18px;
+  box-shadow: 0 10px 24px -14px rgba(0, 0, 0, .6);
+}
+.bf-title { font-family: var(--font-type); color: var(--yolk); font-size: .95rem; margin-bottom: 10px; }
+.brief-formula dl { display: grid; gap: 8px; }
+.brief-formula dl > div { display: grid; grid-template-columns: 36px 1fr; align-items: center; gap: 12px; }
+.brief-formula dt {
+  width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center;
+  background: var(--yolk); color: var(--bg); font-family: var(--font-type); font-size: 1.15rem; font-weight: 700;
+}
+.brief-formula dd { font-size: .93rem; color: var(--muted); line-height: 1.4; }
+.brief-formula dd b { color: var(--text); }
+
 /* Panel percobaan (interaksi) */
 .brief-widget {
   background: var(--bg); color: var(--text); border-radius: 14px; padding: 14px;
