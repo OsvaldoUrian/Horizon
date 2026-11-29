@@ -115,6 +115,19 @@ dan simulasi binary search pada semua nomor: tebakan terburuk 100 laci = 7, 500 
 | Dashboard | ✅ XP 390/390 (termasuk 90 XP sidang), lencana 7/7 dengan misi "Saksi Ahli", skor sidang di kursus & tabel, riwayat "Bersaksi di sidang" |
 | Tata letak sidang di 1893×935 | ✅ Panel "Berkas Persidangan" di kanan (status tiap pertanyaan + bukti kunci dari rahasia kasus), tokoh yang sedang bicara menyala, isi tidak meluber; di bawah 1100 px panel disembunyikan |
 
+### XP dan pop-up XP
+
+Tabel XP (satu sumber di `js/main.js`, dipakai juga oleh dashboard): bukti briefing +10, petunjuk +10, kasus terpecahkan +50,
+bonus tanpa salah deduksi +20, kesaksian sidang +10 (hanya jika melampaui nilai terbaik). Maksimal 480 XP (3 kasus × 160).
+
+| Uji | Hasil |
+|---|---|
+| Briefing: jawaban salah lalu benar | ✅ Tidak ada XP saat salah; "+10 XP · Barang bukti #1 terkumpul" saat benar; tidak diberikan dua kali |
+| TKP Fisika: tembakan pertama, sudut 30° & 60°, planet lain | ✅ Tiga pop-up "+10 XP · Petunjuk ditemukan: …" |
+| Deduksi benar tanpa salah | ✅ "+50 XP · Kasus terpecahkan" lalu "+20 XP · Bonus deduksi sempurna" |
+| Sidang dengan rekor lama 1/3 | ✅ Jawaban benar pertama (menyamai rekor) tanpa XP, jawaban benar kedua "+10 XP · Kesaksian diterima di sidang" |
+| Dashboard | ✅ Total & rincian cocok dengan tabel (contoh: Briefing 50 + Petunjuk 40 + Kasus 70 + Sidang 20 = 180/480); rincian 2 kolom di HP tanpa luber |
+
 | Tokoh saksi | ✅ Orang acak (pelajar/mahasiswa) setiap masuk sidang, ukuran sama dengan jaksa |
 
 ### Navigasi tahap (Briefing · TKP · Deduksi · Sidang)
@@ -193,6 +206,7 @@ Kontras warna diukur dengan rumus WCAG 2.1 (minimal 4,5 : 1 untuk teks biasa).
 | Memilih kasus langsung membuka TKP tanpa briefing | Briefing dianggap selesai bila kasus pernah terpecahkan, dan kasus yang briefing-nya selesai dibuka di TKP | Briefing selesai hanya jika benar-benar dibaca; kasus selalu dibuka dari briefing; Sidang juga terkunci sampai briefing selesai |
 | Semua langkah briefing sudah tercentang saat baru dibuka | Status "sudah pernah selesai" dipakai sekaligus untuk membuka langkah dan mencentangnya | Dipisah: yang pernah selesai boleh membuka semua langkah, tetapi centang hanya muncul untuk bukti yang dijawab atau langkah yang dilewati di kunjungan ini; label rail tidak lagi tertimpa centang |
 | Centang dan jawaban hijau briefing hilang saat kasus dibuka lagi | Progres per bukti hanya disimpan di memori halaman | Disimpan per kasus di browser (`cluegg-briefing-steps-v1`); tetap ada setelah muat ulang dan saat kembali dari TKP, dihapus saat keluar akun |
+| Progress bar kursus di dashboard tidak bergerak selama briefing | Bar hanya menghitung petunjuk TKP, lalu langsung 100% saat terpecahkan | Bar naik per tahap: bukti briefing 10% x 3, petunjuk 15% x 3, terpecahkan 15%, sidang 10%; persen dan tahap saat ini ditampilkan (diuji 0 → 10 → 30 → 60 → 75 → 90 → 100%) |
 | Nilai sidang hilang setelah keluar atau di perangkat lain | Nilai sidang hanya disimpan di browser dan dihapus saat keluar | Nilai sidang ikut disimpan ke akun (kolom baru `court_*`, lihat `supabase/migrasi-sidang.sql`) |
 | Perangkat bersama: pengguna berikutnya bisa melewati briefing | Status briefing tidak dihapus saat keluar | Dihapus bersama progres saat keluar |
 | Info "hanya satu kasus" tidak terlihat di HP | Bilah Mode demo terpotong | Teks pendek "Mode demo · 1 kasus gratis" di layar kecil |

@@ -1,8 +1,9 @@
 /* =========================================================
    CLUEGG — dashboard detektif
    Semua angka dihitung dari progres pengguna (tidak ada data contoh):
-   - XP: 10 per petunjuk, 50 per kasus terpecahkan, +20 jika tanpa salah deduksi,
-     +10 per kesaksian yang diterima di sidang (nilai terbaik)
+   - XP (tabel di js/main.js, Cluegg.XP): 10 per bukti briefing, 10 per petunjuk,
+     50 per kasus terpecahkan, +20 jika tanpa salah deduksi, 10 per kesaksian
+     yang diterima di sidang (nilai terbaik)
    - Pangkat: sama dengan main.js, naik setiap satu kasus terpecahkan
    ========================================================= */
 (function () {
@@ -10,9 +11,8 @@
   const RANKS = Cluegg.RANKS;
   const $ = (s) => document.querySelector(s);
   const CASE_IDS = Object.keys(A.CASES);
-  // sidang: 10 XP per kesaksian yang diterima (nilai terbaik, maks 3 per kasus)
-  const XP = { clue: 10, solve: 50, perfect: 20, court: 10 };
-  const XP_MAX = CASE_IDS.length * (3 * XP.clue + XP.solve + XP.perfect + 3 * XP.court);
+  const XP = Cluegg.XP; // { evidence, clue, solve, perfect, court }
+  const XP_MAX = CASE_IDS.length * (3 * XP.evidence + 3 * XP.clue + XP.solve + XP.perfect + 3 * XP.court);
 
   const COURSES = [
     // acc = warna aksen bidang (ikon, bar progres, garis atas kartu)
@@ -32,18 +32,36 @@
 
   function compute() {
     const p = A.readProgress(), m = A.readMeta(), quiz = A.readQuiz();
+    const brief = A.readBriefing ? A.readBriefing() : { steps: {}, done: {} };
     const cases = CASE_IDS.map((id) => {
       const st = p[id] || {}, meta = m[id] || {};
       const clues = (st.clues || []).length;
       const solved = !!st.solved, misses = st.misses || 0;
-      const opened = !!meta.opened_at || clues > 0 || solved;
-      const status = solved ? "solved" : clues > 0 || opened ? "active" : "new";
       const court = (quiz[id] && quiz[id].total) ? quiz[id] : null; // hasil sidang (js/sidang.js)
-      return { id, ...A.CASES[id], clues, solved, misses, opened, status, meta, court };
+      // Bukti briefing yang sudah dijawab (briefing selesai = ketiganya)
+      const briefDone = !!brief.done[id];
+      const evidence = briefDone ? 3 : Math.min(3, ((brief.steps[id] || {}).answered || []).length);
+      const opened = !!meta.opened_at || clues > 0 || solved || evidence > 0;
+      const status = solved ? "solved" : opened ? "active" : "new";
+      // Progres per tahap: briefing 3 x 10%, petunjuk 3 x 15%, terpecahkan 15%, sidang 10%
+      const pct = Math.min(100, evidence * 10 + clues * 15 + (solved ? 15 : 0) + (court ? 10 : 0));
+      const stage = solved ? (court ? `Sidang ${court.best}/${court.total}` : "Siap ke Sidang")
+        : clues >= 3 ? "Deduksi akhir"
+        : clues > 0 || briefDone ? `TKP · ${clues}/3 petunjuk`
+        : opened ? `Briefing · ${evidence}/3 bukti`
+        : "Mulai dari briefing";
+      return { id, ...A.CASES[id], clues, solved, misses, opened, status, meta, court, evidence, pct, stage };
     });
     const solvedCount = cases.filter((c) => c.solved).length;
     const clueCount = cases.reduce((s, c) => s + c.clues, 0);
-    const xp = cases.reduce((s, c) => s + c.clues * XP.clue + (c.solved ? XP.solve + (c.misses === 0 ? XP.perfect : 0) : 0) + (c.court ? c.court.best * XP.court : 0), 0);
+    // Asal XP per jenis kegiatan (ditampilkan sebagai rincian di Kartu Detektif)
+    const xpParts = {
+      briefing: cases.reduce((s, c) => s + c.evidence * XP.evidence, 0),
+      clues: clueCount * XP.clue,
+      cases: cases.reduce((s, c) => s + (c.solved ? XP.solve + (c.misses === 0 ? XP.perfect : 0) : 0), 0),
+      court: cases.reduce((s, c) => s + (c.court ? c.court.best * XP.court : 0), 0)
+    };
+    const xp = xpParts.briefing + xpParts.clues + xpParts.cases + xpParts.court;
     const missions = [
       { title: "Mata Elang", desc: "Temukan petunjuk pertamamu.", now: Math.min(1, clueCount), goal: 1, icon: "magnifier" },
       { title: "Cangkang Pertama", desc: "Pecahkan satu kasus.", now: Math.min(1, solvedCount), goal: 1, icon: "key" },
@@ -53,11 +71,11 @@
       { title: "Master Detektif", desc: "Pecahkan semua kasus.", now: solvedCount, goal: 3, icon: "badge" },
       { title: "Saksi Ahli", desc: "Raih nilai sempurna 3/3 di sidang salah satu kasus.", now: cases.some((c) => c.court && c.court.best === c.court.total) ? 1 : 0, goal: 1, icon: "scale" }
     ];
-    return { cases, solvedCount, clueCount, xp, missions };
+    return { cases, solvedCount, clueCount, xp, xpParts, missions };
   }
 
   function render(data, name) {
-    const { cases, solvedCount, clueCount, xp, missions } = data;
+    const { cases, solvedCount, clueCount, xp, xpParts, missions } = data;
 
     // Ringkasan
     if (name) $("#detective-name").textContent = name;
@@ -66,6 +84,13 @@
     $("#xp-now").textContent = xp;
     $("#xp-max").textContent = XP_MAX;
     $("#xp-bar").style.width = (xp / XP_MAX) * 100 + "%";
+    const per = CASE_IDS.length;
+    $("#xp-split").innerHTML = [
+      ["Briefing", xpParts.briefing, per * 3 * XP.evidence],
+      ["Petunjuk", xpParts.clues, per * 3 * XP.clue],
+      ["Kasus", xpParts.cases, per * (XP.solve + XP.perfect)],
+      ["Sidang", xpParts.court, per * 3 * XP.court]
+    ].map(([k, v, max]) => `<div><dt>${k}</dt><dd><b>${v}</b><small>/${max}</small></dd></div>`).join("");
     const left = CASE_IDS.length - solvedCount;
     $("#xp-next").textContent = left
       ? `Pecahkan ${left === CASE_IDS.length ? "kasus pertamamu" : "1 kasus lagi"} untuk naik menjadi ${RANKS[solvedCount + 1]}.`
@@ -115,14 +140,15 @@
         <div class="course-head">
           <span class="course-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${co.icon}</svg></span>
           <div><h3><span class="field-dot" aria-hidden="true"></span>${co.subject}</h3><p>${c.solved ? 1 : 0} dari 1 kasus terpecahkan</p></div>
+          <span class="course-pct">${c.pct}%</span>
         </div>
-        <div class="course-bar"><i style="width:${c.solved ? 100 : (c.clues / 3) * 75}%"></i></div>
+        <div class="course-bar" role="progressbar" aria-label="Progres ${co.subject}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${c.pct}"><i style="width:${c.pct}%"></i></div>
         <a class="lesson is-${c.status}" href="${c.file}">
           <span class="egg lesson-egg" data-case-egg="${c.id}"></span>
           <span class="lesson-body">
             <small>Kasus ${c.no}</small>
             <b>${esc(c.title)}</b>
-            <span class="lesson-status">${statusText[c.status]} · ${c.clues}/3 petunjuk${c.court ? ` · Sidang ${c.court.best}/${c.court.total}` : ""}</span>
+            <span class="lesson-status">${statusText[c.status]} · ${c.stage}</span>
           </span>
           <span class="lesson-go">${btnText[c.status]}</span>
           ${c.solved ? '<span class="lesson-stamp" aria-hidden="true">Terpecahkan</span>' : ""}

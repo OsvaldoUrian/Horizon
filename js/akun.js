@@ -500,6 +500,7 @@
     readProgress: () => read(PROGRESS_KEY),
     readMeta: () => read(META_KEY),
     readQuiz: () => read(QUIZ_KEY),
+    readBriefing: () => ({ steps: read(BRIEF_STEPS_KEY), done: read(BRIEF_DONE_KEY) }),
     trialCase, signUp, signIn, signOut, deleteAccount, profile, pull
   };
 })();

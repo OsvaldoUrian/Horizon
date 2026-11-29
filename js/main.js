@@ -92,6 +92,33 @@
     }, 2600);
   }
 
+  /* ---------- XP ----------
+     Satu tabel untuk semua halaman (dashboard menghitung total dari tabel yang sama).
+     Setiap XP yang didapat langsung ditampilkan sebagai pop-up beserta sumbernya. */
+  const XP = { evidence: 10, clue: 10, solve: 50, perfect: 20, court: 10 };
+  let xpStack;
+  function xp(amount, reason) {
+    if (!amount) return;
+    if (!xpStack) {
+      xpStack = document.createElement("div");
+      xpStack.className = "xp-stack";
+      xpStack.setAttribute("role", "status");
+      xpStack.setAttribute("aria-live", "polite");
+      document.body.appendChild(xpStack);
+    }
+    const pop = document.createElement("div");
+    pop.className = "xp-pop";
+    const amt = document.createElement("b");
+    amt.textContent = `+${amount} XP`;
+    const why = document.createElement("span");
+    why.textContent = reason;
+    pop.append(amt, why);
+    xpStack.appendChild(pop);
+    while (xpStack.children.length > 3) xpStack.firstElementChild.remove();
+    requestAnimationFrame(() => requestAnimationFrame(() => pop.classList.add("show")));
+    setTimeout(() => { pop.classList.remove("show"); setTimeout(() => pop.remove(), 400); }, 3200);
+  }
+
   /* ---------- Petunjuk adaptif ---------- */
   // Muncul bertahap saat deduksi akhir salah: kesalahan ke-2 membuka petunjuk pertama,
   // kesalahan ke-3 membuka langkah konkret. Jawabannya tidak disebut langsung.
@@ -170,7 +197,7 @@
         render();
         shakeEgg(egg);
         const title = clueEls[i] ? clueEls[i].querySelector("h4").textContent.trim() : "";
-        toast("🔍 Petunjuk ditemukan: " + title);
+        xp(XP.clue, "Petunjuk ditemukan: " + title);
         if (st.clues.length === total && !st.solved) toast("🧠 Semua petunjuk terkumpul — saatnya deduksi akhir!");
       },
       solve() {
@@ -178,7 +205,8 @@
         st.solved = true;
         persist();
         render();
-        toast("🥚 Cangkang pecah! Kasus terpecahkan.");
+        xp(XP.solve, "Kasus terpecahkan");
+        if (!(st.misses > 0)) setTimeout(() => xp(XP.perfect, "Bonus deduksi sempurna (tanpa salah)"), 600);
         setTimeout(() => solvedEl && solvedEl.scrollIntoView({ behavior: "smooth", block: "start" }), 900);
       },
       say(msg) { if (feedback) feedback.textContent = msg; }
@@ -306,7 +334,7 @@
     setOpen(false);
   }
 
-  window.Cluegg = { mountEgg, setEgg, toast, initCase, load, RANKS };
+  window.Cluegg = { mountEgg, setEgg, toast, xp, XP, initCase, load, RANKS };
 
   document.addEventListener("DOMContentLoaded", () => {
     initMenu();

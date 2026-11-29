@@ -95,6 +95,13 @@ body[data-page="dashboard"] .btn-ghost:hover { border-color: rgba(239, 233, 222,
 .pp-figure b { font-size: 40px; line-height: 1.1; font-weight: 500; letter-spacing: -0.02em; color: var(--yolk); }
 .xp-bar { height: 8px; border-radius: 4px; background: var(--d-3); overflow: hidden; }
 .xp-bar i { display: block; height: 100%; width: 0; border-radius: 4px; background: var(--yolk); }
+/* Rincian asal XP */
+.xp-split { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 12px 0 0; }
+.xp-split div { min-width: 0; padding: 8px 12px; border-radius: 8px; background: var(--d-3); }
+.xp-split dt { font-size: 12px; line-height: 16px; color: var(--t-3); }
+.xp-split dd { margin: 2px 0 0; font-variant-numeric: tabular-nums; }
+.xp-split dd b { font-size: 16px; font-weight: 500; color: var(--t-1); }
+.xp-split dd small { font-size: 12px; color: var(--t-3); }
 .rank-track { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; margin: 12px 0 16px; font-size: 13px; line-height: 20px; color: var(--t-3); }
 .rank-track li { display: flex; align-items: center; gap: 8px; min-width: 0; }
 .rank-track li::before { content: ""; width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; border: 1px solid rgba(239, 233, 222, .24); }
@@ -129,6 +136,8 @@ body[data-page="dashboard"] .btn-ghost:hover { border-color: rgba(239, 233, 222,
 .course-ico { width: 40px; height: 40px; flex-shrink: 0; display: grid; place-items: center; border-radius: 10px; background: var(--d-3); color: var(--t-2); }
 .course-ico svg { width: 20px; height: 20px; }
 .course-head h3 { display: flex; align-items: center; gap: 8px; font-size: 18px; line-height: 24px; }
+.course-head > div { min-width: 0; flex: 1; }
+.course-pct { font-family: var(--font-type); font-size: 14px; color: var(--yolk); font-variant-numeric: tabular-nums; }
 /* Warna bidang hanya sebagai titik kecil */
 .field-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--acc); flex-shrink: 0; }
 .course-head p { font-size: 13px; line-height: 20px; color: var(--t-3); }
@@ -285,6 +294,7 @@ body[data-page="dashboard"] .btn.danger:hover { border-color: rgba(229, 72, 77, 
   .missions, .stats-grid { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 640px) {
+  .xp-split { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .dash { padding-top: 24px; }
   .id-card { padding: 16px 16px 20px; rotate: 0deg; }
   .idc-body { gap: 16px; align-items: flex-start; }
