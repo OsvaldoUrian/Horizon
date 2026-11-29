@@ -248,7 +248,7 @@
   // Saat keluar, progres di browser dibersihkan (sudah aman di cloud),
   // supaya pengguna berikutnya di perangkat yang sama mulai sebagai tamu baru.
   // Status briefing juga dihapus agar pengguna berikutnya tidak bisa melewati briefing.
-  function clearLocal() { [PROGRESS_KEY, META_KEY, QUIZ_KEY, "cluegg-briefing-v1", "cluegg-briefing-v2"].forEach(remove); }
+  function clearLocal() { [PROGRESS_KEY, META_KEY, QUIZ_KEY, "cluegg-briefing-v1", "cluegg-briefing-v2", "cluegg-briefing-steps-v1"].forEach(remove); }
 
   async function signOut() {
     await ready;

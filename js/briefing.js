@@ -27,11 +27,19 @@
   const ev = data.evidence;
   // Langkah: 0 = laporan misteri, 1..n = barang bukti, n+1 = penutup
   const LAST = ev.length + 1;
-  // answered: bukti yang dijawab benar di kunjungan ini; passed: langkah yang sudah dilewati.
-  // Centang hanya untuk keduanya. Yang sudah pernah menyelesaikan briefing boleh membuka
-  // semua langkah, tetapi centangnya tetap mulai dari kosong.
-  const answered = new Set();
-  const passed = new Set();
+  // answered: bukti yang sudah dijawab benar; passed: langkah yang sudah dilewati.
+  // Keduanya disimpan per kasus di browser (STEPS_KEY), jadi centang dan jawaban hijau
+  // tetap ada saat halaman dibuka lagi. Centang hanya muncul untuk yang benar-benar dibaca.
+  const STEPS_KEY = "cluegg-briefing-steps-v1";
+  const saved = read(STEPS_KEY)[data.id] || {};
+  const valid = (arr, max) => (Array.isArray(arr) ? arr : []).filter((i) => Number.isInteger(i) && i >= 0 && i <= max);
+  const answered = new Set(valid(saved.answered, ev.length - 1));
+  const passed = new Set(valid(saved.passed, ev.length));
+  function saveSteps() {
+    const all = read(STEPS_KEY);
+    all[data.id] = { answered: [...answered].sort(), passed: [...passed].sort() };
+    write(STEPS_KEY, all);
+  }
   let idx = 0, cleanup = null;
 
   /* ---------- Kerangka ---------- */
@@ -81,7 +89,7 @@
   /* ---------- Isi tiap langkah ---------- */
   function go(i) {
     if (cleanup) { try { cleanup(); } catch (e) {} cleanup = null; }
-    if (i > idx) passed.add(idx); // maju = langkah sebelumnya dianggap sudah dilewati
+    if (i > idx && !passed.has(idx)) { passed.add(idx); saveSteps(); } // maju = langkah sebelumnya sudah dilewati
     idx = i;
     stage.innerHTML = "";
     stage.dataset.step = i === 0 ? "intro" : i === LAST ? "outro" : "evidence";
@@ -162,6 +170,7 @@
         if (c.ok) {
           b.classList.add("right");
           answered.add(k);
+          saveSteps();
           fb.textContent = "✔ Tepat!";
           fb.className = "brief-feedback ok";
           take.hidden = false;
