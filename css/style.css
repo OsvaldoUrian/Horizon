@@ -519,13 +519,10 @@ body.game .xp-stack { top: 72px; }
 /* =========================================================
    Polish halaman luar (beranda, masuk, privasi) — panduan unslop
    (Damir Sokolovsky, CC BY 4.0). Warna tetap; yang dirapikan hanya
-   glow, cahaya latar, gerakan berulang, tombol pil, dan label kapital.
+   glow, gerakan berulang, tombol pil, dan label kapital. Latar halaman
+   (cahaya kuning & biru + pola titik) sengaja dipertahankan seperti semula.
    Hanya berlaku di beranda, masuk, dan privasi (dashboard & kasus punya aturan sendiri).
    ========================================================= */
-body:is([data-page="home"], [data-page="masuk"], [data-page="privasi"]) {
-  background-image: radial-gradient(rgba(255, 247, 232, 0.04) 1px, transparent 1px);
-  background-size: 24px 24px;
-}
 body:is([data-page="home"], [data-page="masuk"], [data-page="privasi"]) h1, body:is([data-page="home"], [data-page="masuk"], [data-page="privasi"]) h2 { font-weight: 600; }
 body:is([data-page="home"], [data-page="masuk"], [data-page="privasi"]) .eyebrow { text-transform: none; letter-spacing: 0; font-size: .95rem; }
 
