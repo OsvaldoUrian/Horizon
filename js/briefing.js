@@ -27,7 +27,11 @@
   const ev = data.evidence;
   // Langkah: 0 = laporan misteri, 1..n = barang bukti, n+1 = penutup
   const LAST = ev.length + 1;
-  const answered = new Set(alreadyDone ? ev.map((_, i) => i) : []);
+  // answered: bukti yang dijawab benar di kunjungan ini; passed: langkah yang sudah dilewati.
+  // Centang hanya untuk keduanya. Yang sudah pernah menyelesaikan briefing boleh membuka
+  // semua langkah, tetapi centangnya tetap mulai dari kosong.
+  const answered = new Set();
+  const passed = new Set();
   let idx = 0, cleanup = null;
 
   /* ---------- Kerangka ---------- */
@@ -50,7 +54,8 @@
   ];
   // Langkah bisa dibuka jika semua bukti sebelumnya sudah terjawab benar
   function frontier() { let n = 0; while (n < ev.length && answered.has(n)) n++; return n; }
-  const reachable = (i) => i <= frontier() + 1;
+  const reachable = (i) => alreadyDone || i <= frontier() + 1;
+  const isDone = (i) => passed.has(i) || (i >= 1 && i <= ev.length && answered.has(i - 1));
 
   function renderRail() {
     rail.innerHTML = "";
@@ -59,13 +64,13 @@
       const li = el("li");
       const b = el("button", "brief-step");
       b.type = "button";
-      const isDone = i === 0 ? idx > 0 : (i <= ev.length ? answered.has(i - 1) : false);
+      const done = i < LAST && isDone(i);
       const locked = !reachable(i);
-      b.classList.toggle("done", isDone);
+      b.classList.toggle("done", done);
       b.classList.toggle("current", i === idx);
       b.disabled = locked;
       if (i === idx) b.setAttribute("aria-current", "step");
-      b.innerHTML = `<span class="bs-ico" aria-hidden="true">${locked ? "🔒" : s.icon}</span><span class="bs-label">${s.label}</span>${isDone ? '<span class="bs-check" aria-label="selesai">✓</span>' : ""}`;
+      b.innerHTML = `<span class="bs-ico" aria-hidden="true">${locked ? "🔒" : s.icon}</span><span class="bs-label">${s.label}</span>${done ? '<span class="bs-check" aria-label="selesai">✓</span>' : ""}`;
       b.addEventListener("click", () => go(i));
       li.append(b);
       ol.append(li);
@@ -76,6 +81,7 @@
   /* ---------- Isi tiap langkah ---------- */
   function go(i) {
     if (cleanup) { try { cleanup(); } catch (e) {} cleanup = null; }
+    if (i > idx) passed.add(idx); // maju = langkah sebelumnya dianggap sudah dilewati
     idx = i;
     stage.innerHTML = "";
     stage.dataset.step = i === 0 ? "intro" : i === LAST ? "outro" : "evidence";
@@ -95,7 +101,7 @@
     prev.addEventListener("click", () => go(idx - 1));
     const dots = el("span", "brief-dots");
     dots.setAttribute("aria-hidden", "true");
-    for (let k = 1; k <= ev.length; k++) dots.append(el("i", answered.has(k - 1) ? "on" : k === idx ? "cur" : ""));
+    for (let k = 1; k <= ev.length; k++) dots.append(el("i", isDone(k) ? "on" : k === idx ? "cur" : ""));
     const next = el("button", "btn btn-primary btn-sm brief-next", nextLabel);
     next.type = "button";
     next.disabled = !canNext;
@@ -178,7 +184,7 @@
     const widget = el("div", "brief-widget");
     body.append(widget, textCol);
     card.append(head, body);
-    const navEl = nav(k === ev.length - 1 ? "Selesai briefing →" : "Bukti berikutnya →", answered.has(k));
+    const navEl = nav(k === ev.length - 1 ? "Selesai briefing →" : "Bukti berikutnya →", answered.has(k) || alreadyDone);
     const nextBtn = navEl.querySelector(".brief-next");
     stage.append(card, navEl);
     cleanup = e.widget(widget) || null;
