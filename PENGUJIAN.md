@@ -142,6 +142,9 @@ Penanda tahap di bilah atas sekarang sekaligus tombol untuk berpindah tahap, seh
 | Tamu memecahkan 1 kasus → buka kasus lain | ✅ Layar "Berkas ini masih tersegel"; kartu di beranda terkunci |
 | Tamu menyelesaikan demo | ✅ Ajakan "Daftar & simpan hasil" muncul di pop-up rahasia |
 | Halaman kasus tidak punya jalan pintas ke kasus lain | ✅ Tidak ada link ke halaman kasus lain (dicek di desktop & HP) |
+| Sinkronisasi hasil Sidang (uji dengan Supabase tiruan di Node) | ✅ Nilai terbaik & jumlah percobaan diambil yang terbesar, nilai terakhir dari yang terbaru; hasil sidang langsung dikirim setelah vonis |
+| Kolom sidang belum dibuat di database | ✅ Progres biasa tetap terkirim tanpa nilai sidang (tidak ikut gagal), muncul peringatan di console |
+| Keluar akun | ✅ Progres, nilai sidang, dan status briefing di browser terhapus semua |
 
 ## 6. Aksesibilitas
 
@@ -185,6 +188,9 @@ Kontras warna diukur dengan rumus WCAG 2.1 (minimal 4,5 : 1 untuk teks biasa).
 | Pertanyaan sidang naik setelah dijawab | Kotak hasil yang tersembunyi tetap dihitung sebagai elemen terakhir, sehingga isi turun ke bawah lalu naik ke tengah saat hasil muncul | Saat tanya-jawab isi rata atas; posisi pertanyaan sama sebelum & sesudah menjawab (diukur di 375, 1280, 1820 px) |
 | Memilih kasus langsung membuka TKP tanpa briefing | Briefing dianggap selesai bila kasus pernah terpecahkan, dan kasus yang briefing-nya selesai dibuka di TKP | Briefing selesai hanya jika benar-benar dibaca; kasus selalu dibuka dari briefing; Sidang juga terkunci sampai briefing selesai |
 | Semua langkah briefing sudah tercentang saat baru dibuka | Status "sudah pernah selesai" dipakai sekaligus untuk membuka langkah dan mencentangnya | Dipisah: yang pernah selesai boleh membuka semua langkah, tetapi centang hanya muncul untuk bukti yang dijawab atau langkah yang dilewati di kunjungan ini; label rail tidak lagi tertimpa centang |
+| Nilai sidang hilang setelah keluar atau di perangkat lain | Nilai sidang hanya disimpan di browser dan dihapus saat keluar | Nilai sidang ikut disimpan ke akun (kolom baru `court_*`, lihat `supabase/migrasi-sidang.sql`) |
+| Perangkat bersama: pengguna berikutnya bisa melewati briefing | Status briefing tidak dihapus saat keluar | Dihapus bersama progres saat keluar |
+| Info "hanya satu kasus" tidak terlihat di HP | Bilah Mode demo terpotong | Teks pendek "Mode demo · 1 kasus gratis" di layar kecil |
 | Beranda bisa digeser ke samping 16 px di layar 320 px | Cap "TERPECAHKAN" yang masih tersembunyi diperbesar 1,8x dan melewati tepi layar | Bagian kasus memotong luapan horizontal (`overflow-x: clip`); lebar halaman kembali 320 px |
 
 ## 8. Console

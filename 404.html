@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Berkas Tidak Ditemukan · Cluegg</title>
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=Special+Elite&display=swap" rel="stylesheet">
+  <!-- Halaman 404 untuk GitHub Pages. Semua gaya ditulis di sini (tanpa file CSS terpisah)
+       karena halaman ini bisa tampil di alamat bertingkat mana pun, dan tautan relatif ke CSS bisa putus. -->
+  <style>
+    :root { --bg: #161513; --paper: #f3ead7; --ink: #2a241c; --ink-soft: #6b5f4c; --yolk: #ffb703; --text: #efe9de; --muted: #aaa398; --stamp: #b3261e; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh; display: grid; place-items: center; padding: 24px;
+      background: var(--bg); color: var(--text); font-family: "Space Grotesk", system-ui, sans-serif; line-height: 1.5;
+    }
+    main { width: min(560px, 100%); text-align: center; }
+    .brand { display: inline-block; font-weight: 600; font-size: 20px; margin-bottom: 32px; color: var(--text); text-decoration: none; }
+    .brand b { color: var(--yolk); font-weight: 600; }
+    .card {
+      position: relative; overflow: hidden; background: var(--paper); color: var(--ink); border-radius: 16px;
+      padding: 40px 32px 32px; box-shadow: 0 16px 40px -20px rgba(0, 0, 0, .7); rotate: -.6deg;
+    }
+    .card::before { content: ""; position: absolute; inset: 0 0 auto; height: 8px; background: var(--yolk); }
+    .label { font-family: "Special Elite", "Courier New", monospace; font-size: 14px; color: var(--ink-soft); }
+    h1 { font-size: 32px; line-height: 1.15; font-weight: 500; letter-spacing: -0.02em; margin: 8px 0 12px; }
+    p { color: var(--ink-soft); }
+    .stamp {
+      display: inline-block; margin: 24px 0 4px; rotate: -6deg; padding: 8px 16px; border: 2px solid currentColor; border-radius: 6px;
+      color: var(--stamp); font-family: "Special Elite", "Courier New", monospace; font-size: 18px; letter-spacing: .08em; text-transform: uppercase;
+    }
+    .actions { margin-top: 32px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; height: 44px; padding: 0 20px; border-radius: 10px; font-weight: 500;
+      text-decoration: none; transition: background-color .15s cubic-bezier(.22, 1, .36, 1);
+    }
+    .btn-primary { background: var(--yolk); color: #15120e; }
+    .btn-primary:hover { background: #ffc533; }
+    .btn-ghost { color: var(--text); border: 1px solid rgba(239, 233, 222, .14); }
+    .btn-ghost:hover { background: #262421; }
+    a:focus-visible { outline: 3px solid var(--yolk); outline-offset: 3px; }
+    @media (max-width: 480px) { .card { padding: 32px 20px 24px; rotate: 0deg; } h1 { font-size: 26px; } .btn { flex: 1; justify-content: center; } }
+  </style>
+</head>
+<body>
+  <main>
+    <a class="brand home-link" href="./">Clu<b>egg</b></a>
+    <div class="card">
+      <p class="label">Laporan arsip · Kode 404</p>
+      <h1>Berkas ini tidak ditemukan</h1>
+      <p>Alamat yang kamu buka tidak ada di lemari arsip kami. Mungkin tautannya salah ketik, atau berkasnya sudah dipindahkan.</p>
+      <span class="stamp" aria-hidden="true">Tidak ditemukan</span>
+    </div>
+    <div class="actions">
+      <a class="btn btn-primary home-link" href="./">Kembali ke beranda</a>
+      <a class="btn btn-ghost home-link" data-to="dashboard.html" href="./dashboard.html">Buka dashboard</a>
+    </div>
+  </main>
+  <script>
+    // Di GitHub Pages proyek (user.github.io/nama-repo/...), arahkan tautan ke folder repo, bukan ke akar domain
+    (function () {
+      var seg = location.pathname.split("/").filter(Boolean);
+      var base = location.hostname.endsWith("github.io") && seg.length ? "/" + seg[0] + "/" : "/";
+      document.querySelectorAll(".home-link").forEach(function (a) { a.href = base + (a.getAttribute("data-to") || ""); });
+    })();
+  </script>
+</body>
+</html>

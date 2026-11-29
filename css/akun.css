@@ -9,6 +9,12 @@
 .guest-bar span { color: var(--muted); }
 .guest-bar b { color: var(--text); }
 .guest-bar a { color: var(--yolk); font-weight: 600; white-space: nowrap; }
+/* Teks pendek untuk layar kecil agar info "1 kasus" tetap terbaca */
+.guest-bar .gb-short { display: none; }
+@media (max-width: 600px) {
+  .guest-bar .gb-long { display: none; }
+  .guest-bar .gb-short { display: inline; }
+}
 
 /* ---------- Kasus terkunci untuk tamu ---------- */
 html.trial-locked main { display: none; }
